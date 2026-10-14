@@ -1,0 +1,7 @@
+PASS for sampled native fan motion, source 551b9fb6b1ee8f2bcbdc868f5098058a667509f66bd773e60f051221f705db90.
+
+The cap seating and proportions were accepted in four game views. Feet remain planted through both waves and their transitions. Actual approach input produces a greeting. Bark transfers the cap and produces a second wave, followed by a visible neutral return. The flower remains attached after transfer.
+
+Evidence: contact sheet and frames 0, 50, 80, 110, 120, 150, 190 and 230 from 240 native frames at 30 fps. Eleven native state checks pass. Foot world displacement across 24 samples is at most 1.4e-17 m. Frame 110 still shows the first wave settling; neutral arms are established later.
+
+Limits: precise lateral gaze tracking is not established by this view. Birds and reward effects briefly obscure the fan; they are not animation defects.

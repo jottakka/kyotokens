@@ -1,0 +1,24 @@
+{
+  "version": "20261014quality3",
+  "affectedMeshes": 3,
+  "originalVertices": 31325,
+  "equippedVertices": 31325,
+  "originalTriangles": 40042,
+  "equippedTriangles": 31716,
+  "orderedOriginalFaces": true,
+  "nonfinite": 0,
+  "maxWeightError": 5.2619725465774536e-8,
+  "restored": true,
+  "reequipped": true,
+  "noStencil": true,
+  "fit": {
+    "vertices": 10431,
+    "moved": 9376,
+    "maximumDisplacement": 0.3499182,
+    "meanDisplacement": 0.0773684,
+    "originalTriangles": 40042,
+    "removedTriangles": 8326,
+    "retainedTriangles": 31716,
+    "naturalUndersideRestoredFaces": 4500
+  }
+}

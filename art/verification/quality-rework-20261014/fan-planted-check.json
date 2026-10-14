@@ -1,0 +1,12 @@
+{
+  "sourceHatSHA": "551b9fb6b1ee8f2bcbdc868f5098058a667509f66bd773e60f051221f705db90",
+  "nativeFrames": 240,
+  "fps": 30,
+  "maxFootWorldDisplacement": 1.3877787807814457e-17,
+  "approachInput": "KeyW toward NPC; native greeting activated as distance passed6m",
+  "startDistance": 12.165525060596435,
+  "nearDistance": 2.5254187881298376,
+  "beforeOwned": false,
+  "afterOwned": true,
+  "returnedToIdle": true
+}

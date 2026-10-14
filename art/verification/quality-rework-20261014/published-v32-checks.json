@@ -1,0 +1,22 @@
+{
+  "zipSHA256": "ab9de5fc2f236642e2fedfa7a6b952ac510536aa12cb80f51e40484f52db5faf",
+  "files": {
+    "src/feat_hoodie.js": {
+      "bytes": 2762218,
+      "sha256": "840457e55bea6656b00a6c2e4b4f1254061b3512563e641de6bf91318759e382",
+      "exactLocalBytes": true
+    },
+    "src/feat_hat.js": {
+      "bytes": 17110,
+      "sha256": "551b9fb6b1ee8f2bcbdc868f5098058a667509f66bd773e60f051221f705db90",
+      "exactLocalBytes": true
+    },
+    "index.html": {
+      "servedSHA256": "266a5a56d3c829d2a6ab97f6b59e5ea1e681ae8907cffe589cf004686cc1fa23",
+      "unwrappedLocalSHA256": "944d512b67bc985bfa834732bf5415437a57a9ecf4ee9caa3617053a2ef40526",
+      "exactLocalHtmlContained": true,
+      "newCacheTokenCount": 29,
+      "oldCacheTokenCount": 0
+    }
+  }
+}

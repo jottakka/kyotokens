@@ -1,0 +1,7 @@
+PASS for 55 frozen native pose images, source 840457e55bea6656b00a6c2e4b4f1254061b3512563e641de6bf91318759e382.
+
+The four former cuff leak locations are visibly clean. Across front, sides, rear and three-quarter views, the reviewer found no new fur penetrating opaque cloth. Belly coverage stays continuous. The curved hem avoids the previous hanging strip and box shape. Cuffs retain coherent openings and intact exposed legs through walk, run, jump and sit. The sit-back patch remains resolved. Hood and emblem remain readable.
+
+PASS for six integrated native game screenshots: normal movement, sprint, jump, landing, and two combined home views. No additional visible correction was identified. Both combined views show the cap seated, eyes clear, the flower retained, and a readable greeting pose.
+
+Limits: sampled visual acceptance, not proof of every intermediate animation frame, global geometric clearance, or hosted state.

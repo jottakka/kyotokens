@@ -1,0 +1,22 @@
+{
+  "subsetErrors": 0,
+  "omittedClassErrors": 0,
+  "sourceVertices": 31325,
+  "outputVertices": 31325,
+  "sourceTriangles": 40042,
+  "outputTriangles": 31716,
+  "indexByteIdentical": false,
+  "originalAttributeErrors": 0,
+  "untouchedErrors": 0,
+  "fringeUntouchedErrors": 0,
+  "coloredIndexIdentical": true,
+  "originalInkIndexUnchanged": true,
+  "inkTriangles": 28517,
+  "removedEquippedInkTriangles": 3199,
+  "nonfinite": 0,
+  "maxWeightError": 1.3224780559539795e-7,
+  "restored": true,
+  "reequipped": true,
+  "noStencil": true,
+  "buildMs": 289
+}
