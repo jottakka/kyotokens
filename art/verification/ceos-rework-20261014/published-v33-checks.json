@@ -1,0 +1,19 @@
+{
+  "zipSHA256": "068908ca1faf9d635ca0ac8e699e0a7f94ccad40f853b29a7974c36c106277dd",
+  "version": 33,
+  "versionId": "1792008750-ab5d",
+  "files": {
+    "src/feat_ceos.js": {
+      "sha256": "a362ed501d0692353fe9d5de3664eba3f3555f055866ef83dcfa799b2e4474ae",
+      "exactLocalBytes": true,
+      "bytes": 39793
+    },
+    "index.html": {
+      "servedSHA256": "d6642bd7a0fd38409abbd3181b5653921b479150e5137d385d0f15db792f214a",
+      "unwrappedLocalSHA256": "b6577d0cc26a16960af5435c5cbb8764f3005733d5046f04c9dd172a0341dd26",
+      "exactLocalHtmlContained": true,
+      "newCacheTokens": 29,
+      "oldCacheTokens": 0
+    }
+  }
+}

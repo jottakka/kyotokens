@@ -1,0 +1,16 @@
+artifact: https://claude.ai/artifact/Xt7w9RygtqKaSxX92AwrpS
+version: 33
+version_id: 1792008750-ab5d
+published_file_count: 186 (2 changed, 184 unchanged)
+baseline: v32 1792007081-d7be (feat_ceos.js ecdd55c04b12308b2f4a7c7f39ebcefb0732bc9b41c5d9e7101a6aeced1339b5)
+replacement source: kyotokens-ceos5-deploy.zip 5779c27755ca2d8ccd1c595f2ec1ad7db5ac606d935de9bc5f6af553c6eb0cc9
+K.VER: 20261014ceos5
+note: index.html is the published file as served, including the artifact service outer wrapper; unwrapped page sha256 b6577d0cc26a16960af5435c5cbb8764f3005733d5046f04c9dd172a0341dd26
+preserved (read back from v33):
+  840457e55bea6656b00a6c2e4b4f1254061b3512563e641de6bf91318759e382  src/feat_hoodie.js
+  551b9fb6b1ee8f2bcbdc868f5098058a667509f66bd773e60f051221f705db90  src/feat_hat.js
+  6f6eef1df95a96091772bc25bd9e718e4b1d548166f72f3e970f10abc4631ffa  src/core.js
+  58de6c71532177b1dd444fbf7c7c3da41f24c1442b20627b37d7e26095441f3a  src/main.js
+  85cb550f05729a2db1d97fec2be9de0d7ae46a1f8f130b21730e6f906bc4bfd0  models/kyoto.json
+  f28fbb65826993d78f30a1cb5df0802aeca83bea71d2ea1cc274e1117a7f7509  src/feat_japantown.js
+  e0ba8225dc17c37d2ef1d98c897c928189eee5f74a6cb1ba84058e0f9bd85d47  art/japantown/kyoto-bronze.gltf.json

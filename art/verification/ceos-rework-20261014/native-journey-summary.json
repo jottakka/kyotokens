@@ -1,0 +1,12 @@
+{
+  "frames": 150,
+  "fps": 30,
+  "simulationHz": 60,
+  "normalGameCameraAllFrames": true,
+  "preBarkAllActive": true,
+  "keyboardBarkScaresAllThree": true,
+  "barkTokenIncrease": 3082,
+  "rocketDropped": true,
+  "endActorsInactive": true,
+  "rocketPersists": true
+}

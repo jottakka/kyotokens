@@ -152,25 +152,107 @@ function loadCutArt() {
   return cutBusy;
 }
 api.preloadCutArt = loadCutArt;
+const CEO_STYLE = {
+  sam: { build: [1.30, .97, 1.17], head: .58, shirt: '#e4e7df', trousers: '#435966', shoes: '#ece4d4', accent: '#247d78', detail: 'hoodie' },
+  dario: { build: [1.24, 1.00, 1.14], head: .57, shirt: '#203958', trousers: '#b29a78', shoes: '#554d43', accent: '#dbc58e', detail: 'cardigan' },
+  elon: { build: [1.48, 1.03, 1.25], head: .59, shirt: '#323842', trousers: '#596373', shoes: '#d3d4cf', accent: '#f0c7a0', detail: 'rocket tee' }
+};
+const ceoLinear = hex => new T.Color(hex).convertSRGBToLinear();
+function bonePoint(a, name) {
+  const bone = a.rig.model.getObjectByName(name); a.root.updateMatrixWorld(true);
+  return a.root.worldToLocal(bone.getWorldPosition(new T.Vector3()));
+}
+function actorSurface(a, m) {
+  m.skeleton && m.skeleton.update(); const points = [], p = m.geometry.attributes.position;
+  for (let i = 0; i < p.count; i++) { const v = new T.Vector3().fromBufferAttribute(p, i); if (m.isSkinnedMesh) m.boneTransform(i, v); m.localToWorld(v); a.root.worldToLocal(v); points.push(v); }
+  return points;
+}
+function dressActor(a) {
+  const style = CEO_STYLE[a.id], skin = ceoLinear('#e9bd9c'), shirt = ceoLinear(style.shirt), accent = ceoLinear(style.accent), cream = ceoLinear('#e9e0ca');
+  const chest = bonePoint(a, 'Chest'), torso = bonePoint(a, 'Torso'), meshes = [];
+  a.rig.model.traverse(m => { if (m.isSkinnedMesh && !m.userData.ink && !/head/i.test(m.name + ' ' + m.parent.name)) meshes.push(m); });
+  let reference = null, patches = 0;
+  for (const m of meshes) {
+    const name = (m.name + ' ' + m.parent.name).toLowerCase();
+    if (/legs/.test(name)) { m.material = K.toon(ceoLinear(style.trousers), { skinning: true }); continue; }
+    if (/feet/.test(name)) { m.material = K.toon(ceoLinear(style.shoes), { skinning: true }); continue; }
+    if (!/body/.test(name)) continue;
+    reference = reference || m; const points = actorSurface(a, m), sourceSkin = /skin|npc_sleeves/i.test(m.material.name);
+    const shirtHemY = !sourceSkin ? Math.min(...points.map(v => v.y)) : -Infinity;
+    const g = m.geometry.clone(), colors = new Float32Array(points.length * 3), weights = g.attributes.skinWeight, joints = g.attributes.skinIndex;
+    for (let i = 0; i < points.length; i++) {
+      const v = points[i]; let hand = 0;
+      for (let j = 0; j < 4; j++) if (/wrist|index|thumb|middle|ring|pinky/i.test(m.skeleton.bones[joints.array[i * 4 + j]].name)) hand += weights.array[i * 4 + j];
+      const bare = sourceSkin && (a.id === 'elon' || hand > .35); let color = bare ? skin : shirt;
+      if (!bare && a.id === 'sam' && ((!sourceSkin && v.y < shirtHemY + .08) || (sourceSkin && hand > .16))) color = accent;
+      if (!bare && a.id === 'dario' && v.z > chest.z + .055 && v.y > torso.y - .22 && Math.abs(v.x) < .055 + Math.max(0, v.y - torso.y) * .22) color = cream;
+      colors.set([color.r, color.g, color.b], i * 3);
+    }
+    g.setAttribute('color', new T.Float32BufferAttribute(colors, 3)); m.geometry = g; m.material = K.toon('#ffffff', { skinning: true, vertexColors: true });
+    if (!sourceSkin && a.id !== 'sam') {
+      const cx = -.15, cy = chest.y - .11, width = .22, height = .25, indices = [], original = g.index.array;
+      for (let f = 0; f < original.length; f += 3) {
+        const tri = [points[original[f]], points[original[f + 1]], points[original[f + 2]]], center = tri[0].clone().add(tri[1]).add(tri[2]).multiplyScalar(1 / 3);
+        if (center.z > chest.z + .045 && tri.some(v => Math.abs(v.x - cx) < width && Math.abs(v.y - cy) < height)) indices.push(original[f], original[f + 1], original[f + 2]);
+      }
+      const geo = g.clone(); geo.setIndex(indices); const uv = new Float32Array(points.length * 2);
+      points.forEach((v, i) => { uv[i * 2] = (v.x - cx) / width + .5; uv[i * 2 + 1] = (v.y - cy) / height + .5; }); geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+      const texture = K.canvasTex(128, 128, c => {
+        c.clearRect(0, 0, 128, 128); c.strokeStyle = a.id === 'dario' ? '#e5cd94' : '#f0e9dc'; c.fillStyle = c.strokeStyle; c.lineWidth = 6; c.lineJoin = c.lineCap = 'round';
+        if (a.id === 'dario') { c.beginPath(); c.moveTo(64, 88); c.lineTo(64, 40); c.quadraticCurveTo(43, 27, 21, 38); c.lineTo(21, 84); c.quadraticCurveTo(44, 75, 64, 88); c.quadraticCurveTo(85, 75, 107, 84); c.lineTo(107, 38); c.quadraticCurveTo(85, 27, 64, 40); c.stroke(); }
+        else { c.beginPath(); c.moveTo(64, 21); c.quadraticCurveTo(88, 46, 78, 85); c.lineTo(50, 85); c.quadraticCurveTo(40, 46, 64, 21); c.fill(); c.fillStyle = '#566880'; c.beginPath(); c.arc(64, 52, 9, 0, Math.PI * 2); c.fill(); c.fillStyle = '#d39770'; c.beginPath(); c.moveTo(50, 66); c.lineTo(35, 91); c.lineTo(50, 84); c.moveTo(78, 66); c.lineTo(93, 91); c.lineTo(78, 84); c.moveTo(57, 92); c.lineTo(64, 109); c.lineTo(71, 92); c.fill(); }
+      });
+      texture.wrapS = texture.wrapT = T.ClampToEdgeWrapping;
+      const material = new T.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, skinning: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      material.onBeforeCompile = shader => { shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', 'if(vUv.x<0. || vUv.x>1. || vUv.y<0. || vUv.y>1.) discard;\n#include <map_fragment>'); }; material.customProgramCacheKey = () => 'ceo_sewn_emblem_uv';
+      const patch = new T.SkinnedMesh(geo, material); patch.name = 'ceo_' + a.id + '_sewn_emblem'; patch.position.copy(m.position); patch.quaternion.copy(m.quaternion); patch.scale.copy(m.scale); m.parent.add(patch); patch.bind(m.skeleton, m.bindMatrix); patch.frustumCulled = false; patches++;
+    }
+  }
+  a.styleStats = { build: style.build, headWidth: 2.05 * style.head, foamThickness: .123, shirt: style.shirt, trousers: style.trousers, detail: style.detail, surfaceBoundPatches: patches };
+  if (a.id === 'sam' && reference) sewHood(a, reference);
+}
+function sewHood(a, reference) {
+  const neck = bonePoint(a, 'Neck'), chest = bonePoint(a, 'Chest'), skeleton = reference.skeleton;
+  const chestIndex = skeleton.bones.findIndex(b => b.name === 'Chest'), neckIndex = skeleton.bones.findIndex(b => b.name === 'Neck');
+  const weights = [.80, .20, 0, 0], bones = [chestIndex, neckIndex, 0, 0], p = [], indices = [], si = [], sw = [];
+  a.root.updateMatrixWorld(true); skeleton.update(); const mix = new T.Matrix4(); mix.elements.fill(0);
+  for (let j = 0; j < 2; j++) { const matrix = new T.Matrix4().fromArray(skeleton.boneMatrices, bones[j] * 16); for (let k = 0; k < 16; k++) mix.elements[k] += matrix.elements[k] * weights[j]; }
+  mix.premultiply(reference.bindMatrixInverse).multiply(reference.bindMatrix).invert();
+  const vert = v => { a.root.localToWorld(v); reference.worldToLocal(v); v.applyMatrix4(mix); p.push(v.x, v.y, v.z); si.push(...bones); sw.push(...weights); return p.length / 3 - 1; };
+  for (let row = 0; row <= 5; row++) for (let j = 0; j <= 32; j++) {
+    const t = row / 5, angle = j / 32 * Math.PI * 2, radius = .11 + t * .21;
+    vert(new T.Vector3(Math.sin(angle) * radius, neck.y - .13 + Math.cos(angle) * radius * .50, neck.z - .15 - t * .10));
+  }
+  for (let row = 0; row < 5; row++) for (let j = 0; j < 32; j++) { const x = row * 33 + j; indices.push(x, x + 33, x + 1, x + 1, x + 33, x + 34); }
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(p, 3)); geo.setAttribute('skinIndex', new T.Uint16BufferAttribute(si, 4)); geo.setAttribute('skinWeight', new T.Float32BufferAttribute(sw, 4)); geo.setIndex(indices); geo.computeVertexNormals();
+  const hood = new T.SkinnedMesh(geo, K.toon(ceoLinear('#d2dbd4'), { skinning: true, side: T.DoubleSide })); hood.name = 'sam_soft_folded_hood'; hood.position.copy(reference.position); hood.quaternion.copy(reference.quaternion); hood.scale.copy(reference.scale); reference.parent.add(hood); hood.bind(skeleton, reference.bindMatrix); hood.frustumCulled = false; hood.castShadow = true;
+}
+function syncVisuals(a) {
+  a.root.updateMatrixWorld(true); const head = a.rig.model.getObjectByName('Head');
+  a.root.worldToLocal(head.getWorldPosition(a.visualPosition)); head.getWorldQuaternion(a.visualRotation); a.root.getWorldQuaternion(a.visualRootRotation).invert(); a.visualRotation.premultiply(a.visualRootRotation).multiply(a.headBindInverse);
+  a.plaque.position.copy(a.visualPosition).add(a.visualOffset.copy(a.headOffset).applyQuaternion(a.visualRotation)); a.plaque.quaternion.copy(a.visualRotation);
+}
+api.syncVisuals = syncVisuals;
 function makeActor(id) {
   const root = new T.Group(); root.name = 'ceos_' + id; K.scene.add(root);
-  const rig = A.person({ model: 'casual_character', headless: true, longSleeves: id !== 'elon', shirt: id === 'sam' ? '#a7a9b0' : id === 'dario' ? '#233f69' : '#22232b', pants: '#283449', shoes: '#eeeae0', skin: '#eac1a0', scale: .84 });
-  root.add(rig.root); const body = rig.root;
-  if (id === 'sam') {
-    const hood = mesh(body, new T.TorusGeometry(.24, .10, 8, 16), K.toon('#a7a9b0'), 0, 2.58, -.13); hood.rotation.x = Math.PI / 2; hood.scale.z = .7;
-    for (const x of [-.12, .12]) mesh(body, new T.CylinderGeometry(.018, .018, .25, 5), mats.white, x, 2.28, .27);
-  }
-  const plaque = new T.Group(); plaque.position.y = 3.20; root.add(plaque);
-  mesh(root, new T.CylinderGeometry(.045, .045, .64, 7), mats.foam, 0, 2.35, 0);
+  const style = CEO_STYLE[id];
+  const rig = A.person({ model: 'casual_character', headless: true, longSleeves: id !== 'elon', shirt: style.shirt, pants: style.trousers, shoes: style.shoes, skin: '#e9bd9c', scale: 1 });
+  root.add(rig.root); const body = rig.root; body.scale.set(...style.build); root.updateMatrixWorld(true);
+  const plaque = new T.Group(); plaque.scale.set(style.head, style.head, 1); root.add(plaque);
   const fallbacks = {}; MOODS.forEach(m => fallbacks[m] = fallback(id, m));
   const face = mesh(plaque, new T.PlaneGeometry(2.05, 2.05), new T.MeshBasicMaterial({ map: fallbacks.happy, alphaTest: .45, side: T.FrontSide }), 0, 0, .064);
   const back = mesh(plaque, new T.CircleGeometry(1.005, 48), new T.MeshBasicMaterial({ color: '#483c35', side: T.FrontSide, alphaTest: .45 }), 0, 0, -.064); back.rotation.y = Math.PI;
   // Back plane is full-sized for the silhouette alpha texture when cut art arrives.
   back.geometry.dispose(); back.geometry = new T.PlaneGeometry(2.05, 2.05);
   back.material.alphaMap = K.canvasTex(128, 128, c => { c.fillStyle = '#000'; c.fillRect(0, 0, 128, 128); c.fillStyle = '#fff'; c.beginPath(); c.arc(64, 64, 62, 0, 7); c.fill(); });
-  const tag = A.tag(root, id.toUpperCase(), 'cameo', 4.45, 48); tag.n.style.background = COLORS[id]; tag.n.style.color = '#222438';
+  const tag = A.tag(root, id.toUpperCase(), 'cameo', 3.88, 48); tag.n.style.background = COLORS[id]; tag.n.style.color = '#222438';
   const a = { id, root, body, rig, plaque, face, back, tag, fallbacks, mood: 'happy', active: false, fleeing: false, x: 0, z: 0, y: 0, heading: 0, age: 0, phase: id === 'dario' ? 1.8 : 0, fleeT: 0, dropT: 0 };
   setFoam(a, circleOutline());
+  const head = rig.model.getObjectByName('Head'); root.updateMatrixWorld(true);
+  const rootRotation = root.getWorldQuaternion(new T.Quaternion()).invert(), headRotation = head.getWorldQuaternion(new T.Quaternion()).premultiply(rootRotation);
+  a.headBindInverse = headRotation.clone().invert(); a.headOffset = new T.Vector3(0, .29, .05); a.visualPosition = new T.Vector3(); a.visualOffset = new T.Vector3(); a.visualRotation = new T.Quaternion(); a.visualRootRotation = new T.Quaternion();
+  dressActor(a); syncVisuals(a);
+
   if (id === 'dario') {
     const glasses = new T.Group(); glasses.position.set(0, .12, .08); plaque.add(glasses);
     for (const x of [-.30, .30]) { const lens = mesh(glasses, new T.TorusGeometry(.225, .021, 6, 24), mats.ink, x, 0, 0); lens.scale.y = .77; }
@@ -308,8 +390,7 @@ function updateActor(a, dt) {
   a.root.rotation.y = a.heading;
   a.rig.play(a.fleeing ? 'run' : a.moving ? 'walk' : a.age < 1.2 ? 'walk' : a.tag.bt > 0 ? 'talk' : 'idle', .22, a.fleeing ? 1.35 : .85);
   if (!far) a.rig.mixer.update(dt);
-  a.plaque.position.y = 3.20 + Math.sin(phase) * (a.fleeing ? .055 : .014);
-  a.plaque.rotation.z = Math.sin(phase * .7) * (a.fleeing ? .075 : .012);
+  syncVisuals(a);
 }
 function updateRocket(dt) {
   if (!rocket.root.visible) return;

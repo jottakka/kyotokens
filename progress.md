@@ -16,7 +16,7 @@ Evidence: `art/verification/quality-rework-20261014/`. Rebuild inputs and helper
 
 Bulky trials, full pose sets, reference copies, videos, provider review transcripts and deployment ZIPs were moved intact to `/Users/fjll/Documents/Codex/2026-10-14/kyotokens-quality-evidence/`. The prior full progress history is archived there. Compact final evidence remains in the checkout. Unrelated `teaser/` work is preserved and excluded from task commits.
 
-## Active: Sam, Elon and Dario
+## Completed: Sam, Elon and Dario (v33)
 
 User requested better proportions and more visual interest, plus cleanup and proper commits. Existing expressive face art and encounter behavior must remain intact.
 
@@ -28,4 +28,18 @@ Acceptance checks:
 
 Bound: one complete candidate plus two focused corrections, then reassess concrete remaining defects. Native writer owns `src/feat_ceos.js`; coordinator owns integration/captures; separate critic reviews frozen images.
 
-State: baseline saved; implementation in progress. CEO changes are not yet published. Next: capture native candidate angles/motion, run existing interaction checks, review, update cache and commit.
+State: source accepted, final native verification complete, and v33 publication independently checked from downloaded files.
+
+- Reduced illustrated head width from 2.05 to 1.17–1.21 units, broadened/differentiated bodies, and anchored heads to animated head bones. Preserved all existing expressive faces and physical non-billboarding profile.
+- Sam: pale hoodie, teal hem/cuffs, skinned folded hood. Dario: navy/cream cardigan, tan trousers and sewn book motif. Elon: broader charcoal tee with rocket motif. Outfit details follow the existing skeleton.
+- Independent visual review: PASS across 11 corrected front/side/rear and idle/talk/walk/run samples. Initial crowded jaws were corrected; diagnostic label projection was repaired without changing production UI.
+- Existing checks: 14 gameplay checks plus 13 face-art checks PASS. Native 150-frame/30fps sequence stepped the real game at 60Hz with W and B input, normal camera throughout. All three fled after bark; token increase 3,082 includes existing nearby pickups, rocket dropped and persisted after encounter cleanup. No unexpected browser warnings or errors.
+- Final source SHA256 `a362ed501d0692353fe9d5de3664eba3f3555f055866ef83dcfa799b2e4474ae`; index cache version `20261014ceos5`. Original dog/model/core/main and accepted hoodie/fan source hashes unchanged.
+
+Evidence: `art/verification/ceos-rework-20261014/` retains final poses, source hashes, existing check results, native journey summary/video and independent review. Intermediate frames/candidates are archived with the earlier quality evidence. First repair commit: `55d3460`.
+
+Publication: same URL, v33 ID `1792008750-ab5d`, 186 files (2 changed, 184 unchanged). Downloaded `src/feat_ceos.js` exactly matches accepted local bytes; published HTML contains the exact local page, all 29 new cache tokens and no prior token. Readback ZIP SHA256 `068908ca1faf9d635ca0ac8e699e0a7f94ccad40f853b29a7974c36c106277dd`. Publication report records unchanged hoodie/hat/core/main/model hashes.
+
+Normal local preview is ready at `http://127.0.0.1:8874/?mute=1`, state title, no review camera or frozen fixture. Stopped the owned obsolete staging server on port 8875. Fresh navigation to v33 reached the same artifact and sharing state, then displayed the host loading-timeout message. `published-v33-viewer.jpg` records this. Hosted playback remains unverified.
+
+Source, native acceptance, publication byte verification and cleanup are complete. No required implementation remains. Local commits contain the two logical changes; no Git push was requested. Unrelated `teaser/` remains untracked and untouched.

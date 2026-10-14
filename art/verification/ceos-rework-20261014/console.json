@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "level": "warn",
+      "message": "STANDEE_CHECK [\"sam cut textures and outline loaded\",\"sam separate alpha back texture\",\"sam six-percent foam thickness\",\"sam imported body\",\"dario cut textures and outline loaded\",\"dario separate alpha back texture\",\"dario six-percent foam thickness\",\"dario imported body\",\"elon cut textures and outline loaded\",\"elon separate alpha back texture\",\"elon six-percent foam thickness\",\"elon imported body\",\"camera movement does not billboard heads\"]",
+      "timestamp": "2026-10-14T20:04:28.908Z",
+      "url": "http://127.0.0.1:8874/src/feat_ceos.js?v=20261014ceos4"
+    },
+    {
+      "level": "warn",
+      "message": "STANDEE_CHECK [\"sam cut textures and outline loaded\",\"sam separate alpha back texture\",\"sam six-percent foam thickness\",\"sam imported body\",\"dario cut textures and outline loaded\",\"dario separate alpha back texture\",\"dario six-percent foam thickness\",\"dario imported body\",\"elon cut textures and outline loaded\",\"elon separate alpha back texture\",\"elon six-percent foam thickness\",\"elon imported body\",\"camera movement does not billboard heads\"]",
+      "timestamp": "2026-10-14T20:08:44.781Z",
+      "url": "http://127.0.0.1:8874/src/feat_ceos.js?v=20261014ceos5"
+    }
+  ],
+  "unexpected": []
+}
