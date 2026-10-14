@@ -1,0 +1,12 @@
+{
+  "version": 34,
+  "versionId": "1792014237-71c5",
+  "zipSHA256": "299c3b6009ca733836c810fa8c18ef28fa250529e167c29f0c7a1c9f65be3106",
+  "sourceSHA256": "749820cd961a6d98ac8f31d3cd1af5888c105f8809144b50775a7c9a6875713a",
+  "exactLocalSource": true,
+  "exactLocalHtmlContained": true,
+  "unwrappedIndexSHA256": "4814b3d580fe05183d72bfd3d786de002e407aef43e34401e0d7f12ffac19fe9",
+  "servedIndexSHA256": "7de63233b659318a192f02517c823d63acab1102750bc10aeeb697b4d3297b48",
+  "newTokens": 29,
+  "oldTokens": 0
+}

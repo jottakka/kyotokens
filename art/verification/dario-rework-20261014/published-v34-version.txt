@@ -1,0 +1,13 @@
+artifact: https://claude.ai/artifact/Xt7w9RygtqKaSxX92AwrpS
+version: 34
+version_id: 1792014237-71c5
+published_file_count: 186 (2 changed, 184 unchanged)
+baseline: v33 1792008750-ab5d (feat_ceos.js a362ed501d0692353fe9d5de3664eba3f3555f055866ef83dcfa799b2e4474ae)
+replacement source: kyotokens-dario8-deploy.zip 69254869789511e82341ae4d05c5f8584969d1f2e61eac9b510e8c5fadd3df96
+K.VER: 20261014dario8
+note: index.html is the published file as served, including the artifact service outer wrapper; unwrapped page sha256 4814b3d580fe05183d72bfd3d786de002e407aef43e34401e0d7f12ffac19fe9
+preserved (read back from v34):
+  840457e55bea6656b00a6c2e4b4f1254061b3512563e641de6bf91318759e382  src/feat_hoodie.js
+  6f6eef1df95a96091772bc25bd9e718e4b1d548166f72f3e970f10abc4631ffa  src/core.js
+  58de6c71532177b1dd444fbf7c7c3da41f24c1442b20627b37d7e26095441f3a  src/main.js
+  85cb550f05729a2db1d97fec2be9de0d7ae46a1f8f130b21730e6f906bc4bfd0  models/kyoto.json

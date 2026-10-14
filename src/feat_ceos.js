@@ -154,7 +154,7 @@ function loadCutArt() {
 api.preloadCutArt = loadCutArt;
 const CEO_STYLE = {
   sam: { build: [1.30, .97, 1.17], head: .58, shirt: '#e4e7df', trousers: '#435966', shoes: '#ece4d4', accent: '#247d78', detail: 'hoodie' },
-  dario: { build: [1.24, 1.00, 1.14], head: .57, shirt: '#203958', trousers: '#b29a78', shoes: '#554d43', accent: '#dbc58e', detail: 'cardigan' },
+  dario: { build: [1.24, 1.00, 1.14], head: .57, shirt: '#314d67', trousers: '#b29a78', shoes: '#554d43', accent: '#dbc58e', detail: 'navy shirt' },
   elon: { build: [1.48, 1.03, 1.25], head: .59, shirt: '#323842', trousers: '#596373', shoes: '#d3d4cf', accent: '#f0c7a0', detail: 'rocket tee' }
 };
 const ceoLinear = hex => new T.Color(hex).convertSRGBToLinear();
@@ -168,8 +168,8 @@ function actorSurface(a, m) {
   return points;
 }
 function dressActor(a) {
-  const style = CEO_STYLE[a.id], skin = ceoLinear('#e9bd9c'), shirt = ceoLinear(style.shirt), accent = ceoLinear(style.accent), cream = ceoLinear('#e9e0ca');
-  const chest = bonePoint(a, 'Chest'), torso = bonePoint(a, 'Torso'), meshes = [];
+  const style = CEO_STYLE[a.id], skin = ceoLinear('#e9bd9c'), shirt = ceoLinear(style.shirt), accent = ceoLinear(style.accent);
+  const chest = bonePoint(a, 'Chest'), meshes = [];
   a.rig.model.traverse(m => { if (m.isSkinnedMesh && !m.userData.ink && !/head/i.test(m.name + ' ' + m.parent.name)) meshes.push(m); });
   let reference = null, patches = 0;
   for (const m of meshes) {
@@ -185,11 +185,10 @@ function dressActor(a) {
       for (let j = 0; j < 4; j++) if (/wrist|index|thumb|middle|ring|pinky/i.test(m.skeleton.bones[joints.array[i * 4 + j]].name)) hand += weights.array[i * 4 + j];
       const bare = sourceSkin && (a.id === 'elon' || hand > .35); let color = bare ? skin : shirt;
       if (!bare && a.id === 'sam' && ((!sourceSkin && v.y < shirtHemY + .08) || (sourceSkin && hand > .16))) color = accent;
-      if (!bare && a.id === 'dario' && v.z > chest.z + .055 && v.y > torso.y - .22 && Math.abs(v.x) < .055 + Math.max(0, v.y - torso.y) * .22) color = cream;
       colors.set([color.r, color.g, color.b], i * 3);
     }
     g.setAttribute('color', new T.Float32BufferAttribute(colors, 3)); m.geometry = g; m.material = K.toon('#ffffff', { skinning: true, vertexColors: true });
-    if (!sourceSkin && a.id !== 'sam') {
+    if (!sourceSkin && a.id === 'elon') {
       const cx = -.15, cy = chest.y - .11, width = .22, height = .25, indices = [], original = g.index.array;
       for (let f = 0; f < original.length; f += 3) {
         const tri = [points[original[f]], points[original[f + 1]], points[original[f + 2]]], center = tri[0].clone().add(tri[1]).add(tri[2]).multiplyScalar(1 / 3);
@@ -198,9 +197,8 @@ function dressActor(a) {
       const geo = g.clone(); geo.setIndex(indices); const uv = new Float32Array(points.length * 2);
       points.forEach((v, i) => { uv[i * 2] = (v.x - cx) / width + .5; uv[i * 2 + 1] = (v.y - cy) / height + .5; }); geo.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
       const texture = K.canvasTex(128, 128, c => {
-        c.clearRect(0, 0, 128, 128); c.strokeStyle = a.id === 'dario' ? '#e5cd94' : '#f0e9dc'; c.fillStyle = c.strokeStyle; c.lineWidth = 6; c.lineJoin = c.lineCap = 'round';
-        if (a.id === 'dario') { c.beginPath(); c.moveTo(64, 88); c.lineTo(64, 40); c.quadraticCurveTo(43, 27, 21, 38); c.lineTo(21, 84); c.quadraticCurveTo(44, 75, 64, 88); c.quadraticCurveTo(85, 75, 107, 84); c.lineTo(107, 38); c.quadraticCurveTo(85, 27, 64, 40); c.stroke(); }
-        else { c.beginPath(); c.moveTo(64, 21); c.quadraticCurveTo(88, 46, 78, 85); c.lineTo(50, 85); c.quadraticCurveTo(40, 46, 64, 21); c.fill(); c.fillStyle = '#566880'; c.beginPath(); c.arc(64, 52, 9, 0, Math.PI * 2); c.fill(); c.fillStyle = '#d39770'; c.beginPath(); c.moveTo(50, 66); c.lineTo(35, 91); c.lineTo(50, 84); c.moveTo(78, 66); c.lineTo(93, 91); c.lineTo(78, 84); c.moveTo(57, 92); c.lineTo(64, 109); c.lineTo(71, 92); c.fill(); }
+        c.clearRect(0, 0, 128, 128); c.strokeStyle = '#f0e9dc'; c.fillStyle = c.strokeStyle; c.lineWidth = 6; c.lineJoin = c.lineCap = 'round';
+        c.beginPath(); c.moveTo(64, 21); c.quadraticCurveTo(88, 46, 78, 85); c.lineTo(50, 85); c.quadraticCurveTo(40, 46, 64, 21); c.fill(); c.fillStyle = '#566880'; c.beginPath(); c.arc(64, 52, 9, 0, Math.PI * 2); c.fill(); c.fillStyle = '#d39770'; c.beginPath(); c.moveTo(50, 66); c.lineTo(35, 91); c.lineTo(50, 84); c.moveTo(78, 66); c.lineTo(93, 91); c.lineTo(78, 84); c.moveTo(57, 92); c.lineTo(64, 109); c.lineTo(71, 92); c.fill();
       });
       texture.wrapS = texture.wrapT = T.ClampToEdgeWrapping;
       const material = new T.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, skinning: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });

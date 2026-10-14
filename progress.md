@@ -43,3 +43,14 @@ Publication: same URL, v33 ID `1792008750-ab5d`, 186 files (2 changed, 184 uncha
 Normal local preview is ready at `http://127.0.0.1:8874/?mute=1`, state title, no review camera or frozen fixture. Stopped the owned obsolete staging server on port 8875. Fresh navigation to v33 reached the same artifact and sharing state, then displayed the host loading-timeout message. `published-v33-viewer.jpg` records this. Hosted playback remains unverified.
 
 Source, native acceptance, publication byte verification and cleanup are complete. No required implementation remains. Local commits contain the two logical changes; no Git push was requested. Unrelated `teaser/` remains untracked and untouched.
+
+
+## Dario clothing correction
+
+The user rejected Dario's clothing in v33. The high-contrast cream area is a vertex-color wedge on the original torso, which reads as a blocky exposed chest rather than a clean layered outfit. Replace it with a simple navy shirt; keep his tan trousers, brown shoes, face, proportions, rig and interactions.
+
+Acceptance: (1) no cream chest wedge or scarf-like block; clean readable neckline, (2) front/three-quarter/side and talk/walk/run remain coherent, (3) unaffected actors and game behavior preserved, current native console clean; commit and update same artifact after visual review. Bound: one candidate plus one focused correction, then reassess.
+
+Local result: removed the high-contrast cream vertex-color wedge and book badge; Dario now wears a plain softer navy shirt with the existing tan trousers/brown shoes. No body geometry, rig, face or encounter logic changed. The final source is `749820cd961a6d98ac8f31d3cd1af5888c105f8809144b50775a7c9a6875713a`, cache version `20261014dario8`. Seven native views independently accepted; all 14 existing interaction checks pass and the current browser console is empty. Sam and Elon retain their previous styling. Published as v34 (`1792014237-71c5`) at the same URL, 186 files (2 changed, 184 unchanged). Downloaded source exactly matches the local bytes; served index contains the exact local HTML and all 29 new cache tokens. Publication evidence is in `art/verification/dario-rework-20261014/published-v34-checks.json`.
+
+Final state: local preview restored to title with version `20261014dario8`, freeze false and no review camera. Fresh v34 public viewer still reports its loading timeout; screenshot saved. Source, local visuals/interactions and published byte readback are verified, hosted playback is not. Clothing correction is complete and committed separately; unrelated `teaser/` remains untouched.
