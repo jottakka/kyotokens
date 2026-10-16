@@ -1,0 +1,155 @@
+{
+  "artifact_url": "https://claude.ai/artifact/Xt7w9RygtqKaSxX92AwrpS",
+  "version_number": 35,
+  "version_id": "1792170661-4bb2",
+  "runtime_version": "20261016scent4",
+  "publisher_model": "Sonnet 5.5",
+  "served_file_count_reported": 189,
+  "readback_zip_sha256": "9df1ad32f96ebfdf8a1351e4c9a26592063150ba792975b99dbfe9ca363f77c2",
+  "all_22_runtime_files_verified": true,
+  "files": [
+    {
+      "path": "index.html",
+      "served_sha256": "88cbb12e5c14f9dfbdc58598f6ce4421f1ee2e8c7a46c21ba9139c8ddb36754a",
+      "expected_sha256": "263f72b7ecea82bdfe8abf1e8002b449d6283e2831e489985b28a3763e1e8189",
+      "exact_match": false,
+      "exact_inner_html": true,
+      "inner_offset": 531,
+      "local_bytes": 40410,
+      "served_bytes": 40956,
+      "cache_token_count": 32,
+      "old_cache_tokens": 0,
+      "service_wrapper_prefix_bytes": 531,
+      "service_wrapper_suffix_bytes": 15
+    },
+    {
+      "path": "src/actors.js",
+      "served_sha256": "69c282ba049ec85d1b2d4a9c6944a71cc852372c6ffd15cacd020944debc5e14",
+      "expected_sha256": "69c282ba049ec85d1b2d4a9c6944a71cc852372c6ffd15cacd020944debc5e14",
+      "exact_match": true
+    },
+    {
+      "path": "src/core.js",
+      "served_sha256": "9a7c9189c3d01b2eda3a07216503d368a46ed167a4b656a849b4cc5f85e22994",
+      "expected_sha256": "9a7c9189c3d01b2eda3a07216503d368a46ed167a4b656a849b4cc5f85e22994",
+      "exact_match": true
+    },
+    {
+      "path": "src/feat_ads.js",
+      "served_sha256": "a21f4e48742d50e64680f75ebf9ed4e3c710363dd297e5654df32d7d7c604da0",
+      "expected_sha256": "a21f4e48742d50e64680f75ebf9ed4e3c710363dd297e5654df32d7d7c604da0",
+      "exact_match": true
+    },
+    {
+      "path": "src/feat_agent.js",
+      "served_sha256": "5f6f8c369e134881dc27989bf470d2cf221e768bba7df4dec1d8a1d8f55e8ebe",
+      "expected_sha256": "5f6f8c369e134881dc27989bf470d2cf221e768bba7df4dec1d8a1d8f55e8ebe",
+      "exact_match": true
+    },
+    {
+      "path": "src/feat_boss.js",
+      "served_sha256": "892dcb830a433e5a778f6d0f25c7e2c2eea958f6c8cc993e64c04a38081d0c9c",
+      "expected_sha256": "892dcb830a433e5a778f6d0f25c7e2c2eea958f6c8cc993e64c04a38081d0c9c",
+      "exact_match": true
+    },
+    {
+      "path": "src/feat_campaign.js",
+      "served_sha256": "96b3b0ef180151292a457d2add89d9f7ce25ac798743cd51e4775423c54e453d",
+      "expected_sha256": "96b3b0ef180151292a457d2add89d9f7ce25ac798743cd51e4775423c54e453d",
+      "exact_match": true
+    },
+    {
+      "path": "src/feat_ceos.js",
+      "served_sha256": "6551f4ce1ac708bed046a92b598c6e5313a41cbb77aa352a2a9788618ce0923a",
+      "expected_sha256": "6551f4ce1ac708bed046a92b598c6e5313a41cbb77aa352a2a9788618ce0923a",
+      "exact_match": true
+    },
+    {
+      "path": "src/feat_drone.js",
+      "served_sha256": "9b0920c950cb67f2f4d609f5d2ef2ee071bd1cc2b2b11e3eb18303986def9363",
+      "expected_sha256": "9b0920c950cb67f2f4d609f5d2ef2ee071bd1cc2b2b11e3eb18303986def9363",
+      "exact_match": true
+    },
+    {
+      "path": "src/feat_hat.js",
+      "served_sha256": "bda069b1624dc7d94d961e1f9991a70fe3394631b6586e69e6e8fc28b1ca0366",
+      "expected_sha256": "bda069b1624dc7d94d961e1f9991a70fe3394631b6586e69e6e8fc28b1ca0366",
+      "exact_match": true
+    },
+    {
+      "path": "src/feat_japantown.js",
+      "served_sha256": "1653a253556af90fae93cdb658da89b5979d39d3d89dbf5a0921a9cbbaf2f79d",
+      "expected_sha256": "1653a253556af90fae93cdb658da89b5979d39d3d89dbf5a0921a9cbbaf2f79d",
+      "exact_match": true
+    },
+    {
+      "path": "src/feat_life.js",
+      "served_sha256": "0d7b67f7d7b722f217f2cc8290d1c1c249c97897d105366b81a7c58eb8ed0936",
+      "expected_sha256": "0d7b67f7d7b722f217f2cc8290d1c1c249c97897d105366b81a7c58eb8ed0936",
+      "exact_match": true
+    },
+    {
+      "path": "src/feat_sea.js",
+      "served_sha256": "271b66f6649ad8e648621545fefcb0b36b50679da46d47985294ee654198d9f3",
+      "expected_sha256": "271b66f6649ad8e648621545fefcb0b36b50679da46d47985294ee654198d9f3",
+      "exact_match": true
+    },
+    {
+      "path": "src/feat_title.js",
+      "served_sha256": "4101349c84061834deaced9e89530336bcc588594c23e0ca328af4e391c41167",
+      "expected_sha256": "4101349c84061834deaced9e89530336bcc588594c23e0ca328af4e391c41167",
+      "exact_match": true
+    },
+    {
+      "path": "src/feat_touch.js",
+      "served_sha256": "5ecbe9cb63cd20f75337f40db0c6ae50079fcd4edbe69f75acaba01ea5a4d7eb",
+      "expected_sha256": "5ecbe9cb63cd20f75337f40db0c6ae50079fcd4edbe69f75acaba01ea5a4d7eb",
+      "exact_match": true
+    },
+    {
+      "path": "src/feat_treat_sense.js",
+      "served_sha256": "1d9656e6d9a8c4b1eb7328dfd6c31b87e0cf933f5765c2b8ec51e778a6abfea4",
+      "expected_sha256": "1d9656e6d9a8c4b1eb7328dfd6c31b87e0cf933f5765c2b8ec51e778a6abfea4",
+      "exact_match": true
+    },
+    {
+      "path": "src/feat_vision.js",
+      "served_sha256": "0640ad256e2b8bc645fd2c136731991edda69d2492b4ce7150340dfa235ca36a",
+      "expected_sha256": "0640ad256e2b8bc645fd2c136731991edda69d2492b4ce7150340dfa235ca36a",
+      "exact_match": true
+    },
+    {
+      "path": "src/i18n-pt-BR.js",
+      "served_sha256": "7d930691c3c3ade580229c903dcf01e1f6d4113e1075f593125480260108eaad",
+      "expected_sha256": "7d930691c3c3ade580229c903dcf01e1f6d4113e1075f593125480260108eaad",
+      "exact_match": true
+    },
+    {
+      "path": "src/i18n.js",
+      "served_sha256": "c54ea39b2f457e70d19eebb3d1236aec0da81176112ce297f4d89bc29f55fc5f",
+      "expected_sha256": "c54ea39b2f457e70d19eebb3d1236aec0da81176112ce297f4d89bc29f55fc5f",
+      "exact_match": true
+    },
+    {
+      "path": "src/main.js",
+      "served_sha256": "f3eb09ca38291ac1e479508bb331eafd08ee9397fa4cd0182a2f462ee45e99ab",
+      "expected_sha256": "f3eb09ca38291ac1e479508bb331eafd08ee9397fa4cd0182a2f462ee45e99ab",
+      "exact_match": true
+    },
+    {
+      "path": "src/ui.js",
+      "served_sha256": "112a8c0f6607ab9881749045be622b799e72564a168b151138d47c6bb07c4f6c",
+      "expected_sha256": "112a8c0f6607ab9881749045be622b799e72564a168b151138d47c6bb07c4f6c",
+      "exact_match": true
+    },
+    {
+      "path": "src/world.js",
+      "served_sha256": "a7138bde3b7f837e055adef4ef9d56c8908eaf43fdda7a17e6ea6f33e44d1582",
+      "expected_sha256": "a7138bde3b7f837e055adef4ef9d56c8908eaf43fdda7a17e6ea6f33e44d1582",
+      "exact_match": true
+    }
+  ],
+  "publisher_version_report": "Kyoto(kens) artifact https://claude.ai/artifact/Xt7w9RygtqKaSxX92AwrpS\nVersion 35, version id 1792170661-4bb2 (previous: version 34, 1792014237-71c5)\nCache/version token: 20261016scent4 (K.VER)\nFiles: 189 (186 + 3 new: src/i18n.js, src/i18n-pt-BR.js, src/feat_treat_sense.js)\nContents: the 22 changed files exactly as downloaded from the served artifact.\nindex.html is the SERVED copy (service wrapper included): sha256 88cbb12e5c14f9dfbdc58598f6ce4421f1ee2e8c7a46c21ba9139c8ddb36754a\nUnwrapped (first line + trailing \"\\n</body></html>\" removed) sha256 263f72b7ecea82bdfe8abf1e8002b449d6283e2831e489985b28a3763e1e8189 = manifest new_sha256.\nUnchanged, verified in this readback: src/feat_hoodie.js 840457e5..., models/kyoto.json 85cb550f...\nVerification is of served bytes only; hosted gameplay was not rendered.\nPatch ZIP sha256 9e01936e9d742aa230d28b9baf27fec0a172e1f85ce8e718ccfe7dd7e727bd04\n",
+  "hosted_gameplay": "UNVERIFIED: fresh public viewer retained Still loading status; screenshot saved",
+  "unmodified_asset_check": "Sonnet reports unchanged sizes for all 167 other files, SHA verified for hoodie and Kyoto model; readback contains only changed files"
+}
