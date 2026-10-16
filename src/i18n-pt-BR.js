@@ -681,5 +681,13 @@ window.K.localePtBR = {
   "5s of involuntary disco": "5s de dança involuntária",
   "Beep!": "Bipe!",
   "Yielding…": "Dando passagem…",
-  "best": "recorde"
+  "best": "recorde",
+  "TREAT SENSE · ON": "CHEIRO DE PETISCOS · SIM",
+  "TREAT SENSE · R": "FAREJAR PETISCOS · R",
+  "Sniff a street route": "Siga o cheiro pelas ruas",
+  "Wait for your treats…": "Espere pelos seus petiscos…",
+  "No safe scent trail here": "Não encontrei um caminho seguro aqui",
+  " by street": " pelas ruas",
+  "Follow the E prompt to deliver": "Aperte E quando aparecer para entregar",
+  "Fetch the folder when E appears": "Pegue a pasta quando aparecer E"
 };

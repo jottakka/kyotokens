@@ -1183,6 +1183,69 @@ W.computeFlow = function (tx, tz, sx, sz) {   // BFS from the target; with a see
 function bestN(c) { const i = c % NG.nx, j = Math.floor(c / NG.nx); let best = -1, bd = dist[c] < 0 ? Infinity : dist[c];
   for (let k = 0; k < 8; k++) { const ni = i + DI[k], nj = j + DJ[k]; if (ni < 0 || nj < 0 || ni >= NG.nx || nj >= NG.nz || !(links[c] & (1 << k))) continue; const n = nj * NG.nx + ni; if (dist[n] >= 0 && dist[n] < bd) { bd = dist[n]; best = n; } } return best; }
 W.flowTarget = function (x, z) { let c = W.cellOf(x, z); if (c < 0) return null; if (!walk[c]) { c = nearestWalk(x, z); return c < 0 ? null : W.cellCenter(c); } const a = bestN(c); return a >= 0 ? W.cellCenter(a) : dist[c] < 0 ? null : W.cellCenter(c); };   // null = no route known: caller heads straight for the target
+// Player guidance has private A* state. Never overwrite Pascal's shared flow field.
+// Validated nav links supply clearance/height; street and sidewalk cells are cheaper
+// than open ground. Endpoint links are checked in both directions, including the tray.
+W.findStreetRoute = function (start, targets) {
+  const empty = reason => ({ status: 'unreachable', reason, points: [], distance: 0, expanded: 0 });
+  if (!targets.length || W.cellOf(start.x, start.z) < 0) return empty('no-target');
+  // Finish the verified last two metres directly instead of walking to a grid cell and back.
+  const arrived = targets.filter(p => Math.hypot(p.x - start.x, p.z - start.z) <= 2.2 && W.los(start.x, start.z, p.x, p.z, start.y, p.y) && W.los(p.x, p.z, start.x, start.z, p.y, start.y)).sort((a, b) => Math.hypot(a.x - start.x, a.z - start.z) - Math.hypot(b.x - start.x, b.z - start.z))[0];
+  if (arrived) { const distance = Math.hypot(arrived.x - start.x, arrived.z - start.z); return { status: 'ready', points: [{ x: start.x, y: start.y, z: start.z }, { x: arrived.x, y: arrived.y, z: arrived.z }], distance, target: arrived, expanded: 0, cost: distance }; }
+  const connections = p => {
+    const cell = W.cellOf(p.x, p.z); if (cell < 0) return [];
+    const ci = cell % NG.nx, cj = Math.floor(cell / NG.nx), found = [];
+    for (let j = Math.max(0, cj - 4); j <= Math.min(NG.nz - 1, cj + 4); j++) for (let i = Math.max(0, ci - 4); i <= Math.min(NG.nx - 1, ci + 4); i++) {
+      const c = j * NG.nx + i; if (!walk[c] || !links[c]) continue;
+      const [x, z] = W.cellCenter(c), length = Math.hypot(x - p.x, z - p.z);
+      if (length > 18) continue;
+      found.push({ c, x, z, y: navY[c], length });
+    }
+    found.sort((a, b) => a.length - b.length);
+    return found.filter(q => W.los(p.x, p.z, q.x, q.z, p.y, q.y) && W.los(q.x, q.z, p.x, p.z, q.y, p.y)).slice(0, 12);
+  };
+  const starts = connections(start); if (!starts.length) return empty('no-start-link');
+  const ends = new Map();
+  for (const target of targets) for (const q of connections(target)) {
+    if (!ends.has(q.c)) ends.set(q.c, []); ends.get(q.c).push({ target, length: q.length });
+  }
+  if (!ends.size) return empty('no-destination-link');
+  const score = new Float64Array(NN); score.fill(Infinity);
+  const parent = new Int32Array(NN); parent.fill(-2);
+  const closed = new Uint8Array(NN), road = new Uint8Array(NN), heap = [];
+  const push = entry => { let i = heap.length; heap.push(entry); while (i) { const p = (i - 1) >> 1; if (heap[p].f <= entry.f) break; heap[i] = heap[p]; i = p; } heap[i] = entry; };
+  const pop = () => { const first = heap[0], last = heap.pop(); if (heap.length) { let i = 0; while (i * 2 + 1 < heap.length) { let n = i * 2 + 1; if (n + 1 < heap.length && heap[n + 1].f < heap[n].f) n++; if (heap[n].f >= last.f) break; heap[i] = heap[n]; i = n; } heap[i] = last; } return first; };
+  const heuristic = (x, z) => Math.min(...targets.map(p => Math.hypot(x - p.x, z - p.z)));
+  const onStreet = c => { if (!road[c]) { const [x, z] = W.cellCenter(c); road[c] = W.onRoad(x, z, 4) ? 1 : 2; } return road[c] === 1; };
+  for (const q of starts) { score[q.c] = q.length * 4; parent[q.c] = -1; push({ c: q.c, g: score[q.c], f: score[q.c] + heuristic(q.x, q.z) }); }
+  let finish = null, finishCost = Infinity, expanded = 0;
+  while (heap.length && expanded < NN) {
+    const item = pop(), c = item.c;
+    if (item.f >= finishCost) break;
+    if (closed[c] || item.g !== score[c]) continue;
+    closed[c] = 1; expanded++;
+    for (const end of ends.get(c) || []) { const cost = score[c] + end.length * 4; if (cost < finishCost) { finishCost = cost; finish = { c, target: end.target }; } }
+    const i = c % NG.nx, j = Math.floor(c / NG.nx);
+    for (let k = 0; k < 8; k++) {
+      if (!(links[c] & (1 << k))) continue;
+      const ni = i + DI[k], nj = j + DJ[k];
+      if (ni < 0 || nj < 0 || ni >= NG.nx || nj >= NG.nz) continue;
+      const n = nj * NG.nx + ni;
+      if (!walk[n] || closed[n] || k > 3 && (!walk[j * NG.nx + ni] || !walk[nj * NG.nx + i])) continue;
+      const length = NG.cs * (k > 3 ? Math.SQRT2 : 1), cost = score[c] + length * (onStreet(c) && onStreet(n) ? 1 : 7);
+      if (cost >= score[n]) continue;
+      score[n] = cost; parent[n] = c; const [x, z] = W.cellCenter(n); push({ c: n, g: cost, f: cost + heuristic(x, z) });
+    }
+  }
+  if (!finish) return { ...empty('disconnected'), expanded };
+  const cells = []; for (let c = finish.c; c >= 0; c = parent[c]) cells.push(c); cells.reverse();
+  const points = [{ x: start.x, y: start.y, z: start.z }];
+  for (const c of cells) { const [x, z] = W.cellCenter(c); points.push({ x, y: navY[c], z, street: onStreet(c), cell: c }); }
+  points.push({ x: finish.target.x, y: finish.target.y, z: finish.target.z });
+  // Keep grid corners: unconstrained line smoothing would cut across city blocks.
+  let distance = 0; for (let i = 1; i < points.length; i++) distance += Math.hypot(points[i].x - points[i - 1].x, points[i].z - points[i - 1].z);
+  return { status: 'ready', points, distance, target: finish.target, expanded, cost: finishCost };
+};
 W.los = function (x0, z0, x1, z1, y0, y1) { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, z1 - z0) / .4)); let y = y0 == null ? W.groundAt(x0, z0, W.terrainH(x0, z0)) : y0;
   for (let k = 0; k <= n; k++) { const t = k / n, x = U.lerp(x0, x1, t), z = U.lerp(z0, z1, t); y = W.groundAt(x, z, y, .9); if (W.blockedAt(x, z, .9, y)) return false; } return y1 == null || Math.abs(y - y1) < .7; };
 W.randomRoadPoint = function (off) {
