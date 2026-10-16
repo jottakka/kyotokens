@@ -1,0 +1,96 @@
+{
+  "results": [
+    {
+      "distance": 426.91906878073195,
+      "expanded": 2275,
+      "invalidSegments": [],
+      "ms": 4.199999995529652,
+      "points": 101,
+      "start": {
+        "id": "home",
+        "x": 246,
+        "y": 0,
+        "z": 184.5
+      },
+      "status": "ready",
+      "target": "oracle"
+    },
+    {
+      "distance": 10.717996769703891,
+      "expanded": 8,
+      "invalidSegments": [],
+      "ms": 1.600000001490116,
+      "points": 3,
+      "start": {
+        "id": "mochi",
+        "x": -125.4,
+        "y": 0,
+        "z": -29
+      },
+      "status": "ready",
+      "target": "jp"
+    },
+    {
+      "distance": 253.44957927422828,
+      "expanded": 2926,
+      "invalidSegments": [],
+      "ms": 3.399999998509884,
+      "points": 57,
+      "start": {
+        "id": "taco",
+        "x": -30.78112925350836,
+        "y": 0,
+        "z": 148.32883018569208
+      },
+      "status": "ready",
+      "target": "jp"
+    },
+    {
+      "distance": 349.81241838073294,
+      "expanded": 3529,
+      "invalidSegments": [],
+      "ms": 4.100000001490116,
+      "points": 80,
+      "start": {
+        "id": "sea-lion",
+        "x": 83.84832679335335,
+        "y": 0,
+        "z": -207.32600968098805
+      },
+      "status": "ready",
+      "target": "jp"
+    },
+    {
+      "distance": 201.89989874133593,
+      "expanded": 1453,
+      "invalidSegments": [],
+      "ms": 3.4000000059604645,
+      "points": 47,
+      "start": {
+        "id": "fog",
+        "x": -185.33534248236953,
+        "y": 0,
+        "z": 107.4763679955774
+      },
+      "status": "ready",
+      "target": "jp"
+    },
+    {
+      "distance": 6.749261061650835,
+      "expanded": 2,
+      "invalidSegments": [],
+      "ms": 1.399999998509884,
+      "points": 3,
+      "start": {
+        "id": "ballpark",
+        "x": 171.6,
+        "y": 0,
+        "z": 124
+      },
+      "status": "ready",
+      "target": "oracle"
+    }
+  ],
+  "sharedFlowUnchanged": true,
+  "version": "20261016opus1"
+}

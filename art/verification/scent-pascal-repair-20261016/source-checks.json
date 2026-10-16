@@ -1,0 +1,28 @@
+{
+  "version": "20261016opus1",
+  "accepted_candidate": "Opus 5.5 candidate 1",
+  "main_and_tested_worktree_byte_equal": {
+    "index.html": true,
+    "src/actors.js": true,
+    "src/feat_treat_sense.js": true
+  },
+  "source_sha256": {
+    "index.html": "af48f5a61c6314415dc1cd7e52f7fe6b1954aab388a885cf880781d3a87f9b40",
+    "src/actors.js": "000d41fb697eb9d50ced66c200de3fdacf6495447edc10234df53f0ac2693a4e",
+    "src/feat_treat_sense.js": "6308328d90e3ffe8f8e5f928c5788e7013660402d87f448a729cae25c1b741b5"
+  },
+  "syntax": [
+    {
+      "path": "src/actors.js",
+      "exit": 0
+    },
+    {
+      "path": "src/feat_treat_sense.js",
+      "exit": 0
+    }
+  ],
+  "preserved_file_count": 57,
+  "unexpected_changed_preserved_files": [],
+  "preservation_baseline": "42a832a",
+  "index_cache_tokens": 32
+}

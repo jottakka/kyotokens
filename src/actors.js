@@ -202,6 +202,29 @@ function buildKyoto() {
 /* ================= PASCAL ================= */
 const PASCAL_LINES = ['Kyoto! Komm zu Papa!', 'Kyoto, bitte! Komm her, mein Schatz!', 'Wo bist du, Kyoto?!', 'Pass auf, die Straße!', 'Nicht über die Straße, Kyoto!', 'Kyoto! Leckerli! Ich hab Leckerli!', 'Braver Hund… bleib! BLEIB!', 'Papa ist nicht böse, versprochen!', 'Hast du Hunger? Wurst!', 'Kyoto, das ist gefährlich!', 'Kyooootooo! Komm zurück!', 'Mein armer Hund… hast du Angst?', 'Ich hab dich lieb, komm her!', 'Kyoto, deine Pfoten! Sei vorsichtig!'];
 const DEPLOY = ['Agents! Findet meinen Hund!', 'find_dog(name="Kyoto", gently=True)', 'Drones up. Bitte vorsichtig mit ihm!', 'Agents: locate the good boy!'];
+/* Pascal's clip switching. The chase loop asks for 'call' or 'skate' every simulation step, so (1) the catch's
+   play('hug') was replaced by play('call') on the very next step while stunned (the hug never showed; Pascal
+   froze in the open-armed call pose), and (2) any toggle between the two restarted the incoming clip at frame 0
+   with a fresh fade, so rapid toggles held a frozen frame-0 blend. Pascal-only: other rigs keep K.rigClone's play. */
+const PASCAL_HOLD = { hug: 1.4 }, PASCAL_LOOP = { call: 1, skate: 1 }, PASCAL_DEBOUNCE = .35;
+function pascalAnimator(r) {
+  const base = r.play; let holdUntil = -1, lastSwitch = -Infinity;
+  r.play = function (name, fade = 0.2, speed = 1) {
+    const a = r.actions[name]; if (!a) return;
+    const now = r.mixer.time;
+    if (r.cur === a) { a.timeScale = speed; return; }
+    if (PASCAL_LOOP[name] && now < holdUntil) return;   // a caught hug plays out; the chase loop resumes after it
+    if (PASCAL_LOOP[name] && PASCAL_LOOP[r.curName] && now - lastSwitch < PASCAL_DEBOUNCE) return;   // no call/skate flicker
+    holdUntil = PASCAL_HOLD[name] ? now + PASCAL_HOLD[name] : -1; lastSwitch = now;
+    const w = a.getEffectiveWeight();
+    if (!(r.cur && a.isRunning() && w > 1e-3 && a.loop === T.LoopRepeat && typeof a._scheduleFading === 'function')) return base.call(r, name, fade, speed);
+    // Re-entering a loop that is still fading out: keep its phase and current weight instead of restarting at frame 0.
+    r.clearOnce(); a.timeScale = speed; a.stopFading(); a.enabled = true; a.setEffectiveWeight(1);
+    r.cur.fadeOut(fade); a._scheduleFading(fade, w, 1); r.cur = a; r.curName = name;
+  };
+  r.animState = () => ({ cur: r.curName, holdUntil, lastSwitch, time: r.mixer.time });
+  return r;
+}
 function buildPascal() {
   if (K.assets.pascal) {   // reconstructed hero model (goal renders), driven by the shared human clips
     const r = K.rigClone(K.assets.pascal, { clips: K.pascalClips || (K.pascalClips = K.retarget(K.assets.human, K.assets.pascal).concat(K.assets.pascal.animations || [])) });
@@ -209,7 +232,7 @@ function buildPascal() {
     Object.assign(r, { x: 240, z: 196, y: 0, heading: 0, vx: 0, vz: 0, wait: 3, stun: 0, agentT: 22, sayT: 5, rage: 0, glitch: 0, glitchCool: 0, hugT: 0, ping: 0 });
     r.place = function () { r.root.position.set(r.x, r.y, r.z); r.root.rotation.y = r.heading; };
     r.tag = A.tag(r.root, 'Pascal', 'pascal', 4.3, 160); r.hand = r.root.getObjectByName('handR');
-    r.play('idle'); A.pascal = r; return;
+    pascalAnimator(r); r.play('idle'); A.pascal = r; return;
   }
   const r = A.person({ legacy: true, acc: ['acc_hair_curly', 'acc_beard_full', 'acc_suspenders', 'acc_flap', 'acc_lederhosen', 'acc_shirtfront', 'acc_skates_L', 'acc_skates_R', 'acc_phone'], skin: '#f3c6a6', shirt: TX.gingham, pants: '#6b4424', pantsLo: '#f3c6a6', socks: TX.socks, shoes: '#1c1f24', hair: '#e3862c', beard: '#c9702a', leather: '#6b4424', scale: 1.06 });
   r.color('wheels', '#29d3c8'); r.color('accent', '#ffd35a'); r.color('phone', '#6fe0da'); r.color('eye_b', '#2f6fc8');

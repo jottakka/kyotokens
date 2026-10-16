@@ -66,8 +66,8 @@ the quest makes no external deployments or claims about real hosting costs. A ne
 
 **Treat Sense:** press `R` or tap the nose/bone button to follow a visible scent of treats.
 Before pickup it leads to a reachable folder approach. Picking up a folder turns it on automatically
-and changes the destination to an available Flypod front tray. Bone-shaped treats, warm drifting
-scent wisps and a lime ground trail follow the city's walk graph, favouring streets and sidewalks.
+and changes the destination to an available Flypod front tray. Sparse warm amber scent motes rise, curl and fade along a short 26-metre lead, with small curls
+marking upcoming turns. The trail follows the city's walk graph, favouring streets and sidewalks.
 The trail reroutes after a detour, pauses during the robot handoff, and ends at the real `E` interaction.
 It never steers Kyoto or replaces a missing route with a line through a building. Toggle it off any time.
 

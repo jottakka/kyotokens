@@ -1,0 +1,56 @@
+{
+  "version": "20261016opus1",
+  "actual_chase": {
+    "clip_a": "skate",
+    "clip_b": "skate",
+    "speed_a": 9.944920075976096,
+    "speed_b": 12.137933190909289,
+    "arm_angular_change_degrees": 71.09012446652851,
+    "leg_angular_change_degrees": 18.969140472557605,
+    "sprint_speed": 22.07995890088096
+  },
+  "actual_catch": {
+    "sustained_samples": [
+      {
+        "clip": "hug",
+        "time": 0.008333333333343034,
+        "mode": "hug"
+      },
+      {
+        "clip": "hug",
+        "time": 0.5316666666673552,
+        "mode": "hug"
+      },
+      {
+        "clip": "hug",
+        "time": 0.19833333333480013,
+        "mode": "hug"
+      }
+    ]
+  },
+  "restart_mid_hug": {
+    "after": {
+      "anim": {
+        "cur": "reach",
+        "holdUntil": -1,
+        "lastSwitch": 14.673333333335934,
+        "time": 14.673333333335934
+      },
+      "clip": "reach",
+      "state": "play",
+      "wait": 2.8
+    },
+    "before": {
+      "anim": {
+        "cur": "hug",
+        "holdUntil": 14.841666666667694,
+        "lastSwitch": 13.441666666667691,
+        "time": 14.673333333335934
+      },
+      "clip": "hug",
+      "mode": "hug"
+    }
+  },
+  "exact_reported_T_pose_reproduced": false,
+  "verdict": "PASS for sampled real chase/catch/restart motion and demonstrated transition defects; no universal pose guarantee"
+}

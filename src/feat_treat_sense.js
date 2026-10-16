@@ -1,11 +1,15 @@
-/* Treat Sense: street-routed scent for Flypod Fetch. Presentation only; no steering/rewards. */
+/* Treat Sense: street-routed scent for Flypod Fetch. Presentation only; no steering/rewards.
+ * Look: a sparse warm scent thread of soft drifting motes that rises, curls and fades just ahead
+ * of Kyoto, anchored to the validated street route; small curls mark upcoming turns. */
 (function (K) {
   'use strict';
   const T = K.T, W = K.W, A = K.A, C = K.campaign;
-  const RANGE = 64, BONES = 30, PUFFS = 96;
+  // Forward lead (m), mote seed spacing along the route (m), and fixed GPU buffer size.
+  const RANGE = 26, SEED = .9, MOTES = 80, CURLS = 3, CURL_MOTES = 4, GOAL_MOTES = 9;
   let enabled = false, route = null, lengths = [], clock = 0, plannedAt = -10, goalKey = '', lastCarried = null;
-  let group, ribbon, crumbs, wisps, arrival, button, headline, caption, lastCopy = '', lastCheckX = Infinity, lastCheckZ = Infinity, replanCount = 0;
-  const dummy = new T.Object3D(), positions = new Float32Array(PUFFS * 3);
+  let group, scent, arrival, button, headline, caption, lastCopy = '', lastCheckX = Infinity, lastCheckZ = Infinity, replanCount = 0;
+  let stats = { motes: 0, curls: 0, goal: 0 };
+  const positions = new Float32Array(MOTES * 3), sizes = new Float32Array(MOTES), alphas = new Float32Array(MOTES);
   const sense = K.treatSense = { toggle, replan, inspect };
   function destinations() {
     const active = C.pads.find(p => p.job);
@@ -50,31 +54,46 @@
     const x = a.x + (b.x - a.x) * t, z = a.z + (b.z - a.z) * t;
     return { x, z, y: Math.max(W.terrainH(x, z), a.y + (b.y - a.y) * t) + .14, heading: Math.atan2(b.x - a.x, b.z - a.z) };
   }
-  function scentTexture() {
-    const canvas = document.createElement('canvas'); canvas.width = canvas.height = 96;
-    const g = canvas.getContext('2d'); g.lineCap = 'round';
-    for (const [x, y, scale] of [[27, 69, 1], [49, 65, .85], [68, 73, .65]]) {
-      g.save(); g.translate(x, y); g.scale(scale, scale);
-      g.shadowColor = '#ffd45c'; g.shadowBlur = 9; g.strokeStyle = 'rgba(255,235,155,.85)'; g.lineWidth = 5;
-      g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-15, -17, 17, -22, 1, -43); g.stroke();
-      g.shadowBlur = 0; g.strokeStyle = 'rgba(255,255,224,.9)'; g.lineWidth = 2; g.stroke(); g.restore();
-    }
+  // Nav-grid corners make the raw polyline step. For display only, average a short window so the
+  // scent rounds street corners instead of zigzagging; the window never exceeds 1.1 m either side.
+  const smoothP = { x: 0, y: 0, z: 0, heading: 0 };
+  function smoothAt(distance) {
+    const a = pointAt(distance - 1.1), b = pointAt(distance), c = pointAt(distance + 1.1);
+    smoothP.x = (a.x + 2 * b.x + c.x) / 4; smoothP.z = (a.z + 2 * b.z + c.z) / 4; smoothP.y = b.y;
+    smoothP.heading = Math.atan2(c.x - a.x, c.z - a.z) || b.heading; return smoothP;
+  }
+  const hash = (k, s) => { const v = Math.sin(k * 127.1 + s * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const smooth01 = (a, b, x) => { const t = K.U.clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  function moteTexture() {
+    // Soft cream-to-amber puff with a faint warm-brown rim so it reads on pale and pink streets.
+    const S = 64, canvas = document.createElement('canvas'); canvas.width = canvas.height = S;
+    const g = canvas.getContext('2d'), grad = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+    grad.addColorStop(0, 'rgba(255,253,236,1)'); grad.addColorStop(.30, 'rgba(255,224,140,.96)'); grad.addColorStop(.58, 'rgba(255,176,70,.66)');
+    grad.addColorStop(.80, 'rgba(196,108,40,.26)'); grad.addColorStop(1, 'rgba(196,108,40,0)');
+    g.fillStyle = grad; g.fillRect(0, 0, S, S);
     const texture = new T.CanvasTexture(canvas); texture.encoding = T.sRGBEncoding; return texture;
+  }
+  function moteMaterial() {
+    // PointsMaterial keeps fog, encoding and depth testing; we add per-mote size/alpha, a near-camera
+    // fade and a hard pixel cap so motes never become large transparent quads in front of the lens.
+    const m = new T.PointsMaterial({ map: moteTexture(), color: '#ffffff', size: .95, transparent: true, depthWrite: false, sizeAttenuation: true });
+    m.onBeforeCompile = sh => {
+      sh.vertexShader = 'attribute float aSize;\nattribute float aAlpha;\nvarying float vAlpha;\n' + sh.vertexShader
+        .replace('gl_PointSize = size;', 'gl_PointSize = size * aSize;')
+        .replace('#include <logdepthbuf_vertex>', 'vAlpha = aAlpha * smoothstep( 1.4, 3.2, - mvPosition.z );\n\tgl_PointSize = min( gl_PointSize, 56.0 );\n\t#include <logdepthbuf_vertex>');
+      sh.fragmentShader = 'varying float vAlpha;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n\tdiffuseColor.a *= vAlpha;');
+    };
+    m.customProgramCacheKey = () => 'treatScentMote1'; return m;
   }
   function build() {
     group = new T.Group(); group.name = 'kyoto_treat_scent'; group.visible = false; K.scene.add(group);
-    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(new Float32Array(128 * 6 * 3), 3)); geo.setDrawRange(0, 0);
-    ribbon = new T.Mesh(geo, new T.MeshBasicMaterial({ color: '#b7f84a', transparent: true, opacity: .27, side: T.DoubleSide, depthWrite: false }));
-    ribbon.frustumCulled = false; group.add(ribbon);
-    const pieces = [], rod = new T.CylinderGeometry(.065, .065, .31, 7); rod.rotateZ(Math.PI / 2); pieces.push(rod);
-    for (const x of [-.19, .19]) for (const z of [-.075, .075]) { const ball = new T.SphereGeometry(.10, 7, 5); ball.translate(x, 0, z); pieces.push(ball); }
-    const bone = T.BufferGeometryUtils.mergeBufferGeometries(pieces); pieces.forEach(p => p.dispose());
-    crumbs = new T.InstancedMesh(bone, new T.MeshBasicMaterial({ color: '#ffe4a0' }), BONES); crumbs.count = 0; crumbs.frustumCulled = false; group.add(crumbs);
-    const puffGeo = new T.BufferGeometry(); puffGeo.setAttribute('position', new T.BufferAttribute(positions, 3)); puffGeo.setDrawRange(0, 0);
-    wisps = new T.Points(puffGeo, new T.PointsMaterial({ map: scentTexture(), color: '#fff0ad', size: 1.4, transparent: true, opacity: .70, depthWrite: false, sizeAttenuation: true }));
-    wisps.frustumCulled = false; group.add(wisps);
-    arrival = new T.Mesh(new T.RingGeometry(.85, 1.08, 40), new T.MeshBasicMaterial({ color: '#b7f84a', side: T.DoubleSide, transparent: true, opacity: .8, depthWrite: false }));
-    arrival.rotation.x = -Math.PI / 2; group.add(arrival);
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.BufferAttribute(positions, 3)); geo.setAttribute('aSize', new T.BufferAttribute(sizes, 1)); geo.setAttribute('aAlpha', new T.BufferAttribute(alphas, 1));
+    geo.setDrawRange(0, 0);
+    scent = new T.Points(geo, moteMaterial()); scent.name = 'treat_scent_motes'; scent.frustumCulled = false; scent.renderOrder = 2; group.add(scent);
+    // A faint warm sniff spot under the goal (one small ring, no full-screen transparency).
+    arrival = new T.Mesh(new T.RingGeometry(.55, .78, 32), new T.MeshBasicMaterial({ color: '#f2b45a', side: T.DoubleSide, transparent: true, opacity: .38, depthWrite: false }));
+    arrival.name = 'treat_scent_goal'; arrival.rotation.x = -Math.PI / 2; group.add(arrival);
     const style = document.createElement('style'); style.textContent = `
       #treatSense{position:fixed;left:16px;bottom:292px;z-index:9;display:flex;align-items:center;gap:10px;width:260px;min-height:48px;padding:8px 12px;border:2px solid #60452c;border-radius:14px;background:#fff2c9;color:#312938;box-shadow:0 3px 0 #312938;font:700 12px/1.25 Nunito,system-ui;cursor:pointer;text-align:left}
       #treatSense[hidden]{display:none}#treatSense[aria-pressed=true]{background:#e9ffc7;border-color:#54802c}#treatSense svg{width:30px;height:30px;flex:none}#treatSense small{display:block;margin-top:3px;font-size:11px;font-weight:600}#treatSense:focus-visible{outline:3px solid #ff65b5;outline-offset:3px}
@@ -86,36 +105,57 @@
     button.innerHTML = '<svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 28c-4-4-8 1-10-3s3-6 7-4l13-7c1-5 7-7 8-3s-2 5-4 6l-12 8c2 5-2 9-5 7" fill="#ffd88c"/><path d="M18 13c-5-4 5-5 0-10m9 6c-4-3 4-4 1-7m5 22c7-4 0-5 5-9"/></svg><span><b></b><small></small></span>';
     headline = button.querySelector('b'); caption = button.querySelector('small'); button.onclick = () => toggle(); document.body.append(button);
   }
+  function put(n, x, y, z, size, alpha) { positions[n * 3] = x; positions[n * 3 + 1] = y; positions[n * 3 + 2] = z; sizes[n] = size; alphas[n] = alpha; return n + 1; }
+  function corners(along, visible) {
+    // Turns ahead: local maxima of heading change over a 3 m baseline, at least 5 m apart.
+    const found = []; let prev = 0, rising = false, last = -1e9;
+    for (let d = along + 3; d < along + visible - 1; d += 1) {
+      const a = pointAt(d - 1.5), b = pointAt(d), c = pointAt(d + 1.5);
+      let turn = Math.abs(Math.atan2(c.x - b.x, c.z - b.z) - Math.atan2(b.x - a.x, b.z - a.z)); if (turn > Math.PI) turn = 2 * Math.PI - turn;
+      if (turn < prev && rising && prev > .55 && d - 1 - last > 5) { found.push(d - 1); last = d - 1; if (found.length >= CURLS) break; }
+      rising = turn > prev; prev = turn;
+    }
+    return found;
+  }
   function paint(along, time) {
     if (K.reduceMotion) time = 0;
-    const remaining = Math.max(0, route.distance - along), visible = Math.min(RANGE, remaining), samples = [];
-    // Include every nav-grid corner; interpolate only within an already validated edge.
-    samples.push(pointAt(along));
-    for (let i = 1; i < lengths.length; i++) if (lengths[i] > along + .01 && lengths[i] < along + visible) samples.push(pointAt(lengths[i]));
-    samples.push(pointAt(along + visible));
-    const out = ribbon.geometry.attributes.position.array; let cursor = 0;
-    for (let i = 1; i < samples.length && cursor + 18 <= out.length; i++) {
-      const a = samples[i - 1], b = samples[i], len = Math.hypot(b.x - a.x, b.z - a.z); if (len < .001) continue;
-      const nx = -(b.z - a.z) / len * .20, nz = (b.x - a.x) / len * .20;
-      for (const p of [[a.x + nx, a.y, a.z + nz], [a.x - nx, a.y, a.z - nz], [b.x + nx, b.y, b.z + nz], [b.x + nx, b.y, b.z + nz], [a.x - nx, a.y, a.z - nz], [b.x - nx, b.y, b.z - nz]]) { out[cursor++] = p[0]; out[cursor++] = p[1]; out[cursor++] = p[2]; }
+    const remaining = Math.max(0, route.distance - along), visible = Math.min(RANGE, remaining), end = along + visible;
+    let n = 0; const curlAt = corners(along, visible);
+    const budget = MOTES - curlAt.length * CURL_MOTES - GOAL_MOTES;
+    // Each seed is anchored to route distance (world-stable). A mote is born, drifts ~1.4 m toward the
+    // goal while rising and curling, then fades; seeds differ in spacing, size, lifetime and phase.
+    const k0 = Math.floor((along - 1.5) / SEED), k1 = Math.ceil(end / SEED);
+    for (let k = k0; k <= k1 && n < budget; k++) {
+      if (hash(k, 1) < .2) continue;   // sparse, irregular gaps
+      const life = 2.4 + 1.6 * hash(k, 2), age = ((time / life + hash(k, 3)) % 1 + 1) % 1;
+      const d = k * SEED + (hash(k, 4) - .5) * .7 + age * 1.4;
+      if (d < along + .4 || d > end) continue;
+      const near = smooth01(along + .4, along + 3.2, d), far = 1 - smooth01(end - 7, end, d);
+      let bend = 0; for (const c of curlAt) bend = Math.max(bend, 1 - Math.abs(d - c) / 3.5);
+      const alpha = Math.sin(Math.PI * age) * near * far * (.72 + .22 * Math.max(0, bend));
+      if (alpha < .03) continue;
+      const p = smoothAt(d), swirl = age * 5.2 + hash(k, 5) * 6.283, side = Math.sin(swirl) * (.12 + .30 * age);
+      const x = p.x + Math.cos(p.heading) * side, z = p.z - Math.sin(p.heading) * side;
+      n = put(n, x, p.y + .22 + age * .95 + Math.cos(swirl) * .06, z, (.55 + .55 * hash(k, 6)) * (.75 + .45 * Math.sin(Math.PI * Math.min(1, age * 1.4))), alpha);
     }
-    ribbon.geometry.attributes.position.needsUpdate = true; ribbon.geometry.setDrawRange(0, cursor / 3);
-    const first = Math.ceil((along + 1.3) / 2.4) * 2.4; let count = 0;
-    for (let distance = first; distance < along + visible && count < BONES; distance += 2.4) {
-      const p = pointAt(distance); dummy.position.set(p.x, p.y + .08, p.z); dummy.rotation.set(0, p.heading + Math.PI / 2, 0);
-      dummy.scale.setScalar(.85 + .12 * Math.sin(time * 2 - distance * .55)); dummy.updateMatrix(); crumbs.setMatrixAt(count++, dummy.matrix);
+    stats.motes = n;
+    // Turn curls: a few slow motes circling just above each upcoming corner make the turn readable.
+    for (let c = 0; c < curlAt.length; c++) {
+      const p = smoothAt(curlAt[c]), fade = (1 - smooth01(end - 7, end, curlAt[c])) * smooth01(along + 2, along + 5, curlAt[c]);
+      for (let j = 0; j < CURL_MOTES; j++) {
+        const a = time * 1.1 + j * 1.571 + c * .9, r = .30 + .08 * Math.sin(time * .7 + j);
+        n = put(n, p.x + Math.sin(a) * r, p.y + .45 + j * .16 + Math.sin(a * .5) * .05, p.z + Math.cos(a) * r, .72 + .14 * (j % 2), .7 * fade);
+      }
     }
-    crumbs.count = count; crumbs.instanceMatrix.needsUpdate = true;
-    let puffs = 0;
-    for (let i = 0; i < Math.min(PUFFS, count * 3); i++) {
-      const phase = (time * .33 + i * .381966) % 1, distance = first + Math.floor(i / 3) * 2.4 + phase * .65;
-      if (distance >= along + visible) continue;
-      const p = pointAt(distance), side = Math.sin(i * 2.4 + time * .9) * .22;
-      positions[puffs * 3] = p.x + Math.cos(p.heading) * side; positions[puffs * 3 + 1] = p.y + .25 + phase * 1.25; positions[puffs * 3 + 2] = p.z - Math.sin(p.heading) * side; puffs++;
+    stats.curls = curlAt.length;
+    // Goal: a soft rising spiral over a small warm sniff spot once it is within the lead.
+    const goal = route.points[route.points.length - 1], showGoal = remaining < RANGE; stats.goal = 0;
+    if (showGoal) for (let j = 0; j < GOAL_MOTES; j++) {
+      const u = ((time * .35 + j / GOAL_MOTES) % 1 + 1) % 1, a = u * 9 + j * .7, r = .55 - .3 * u;
+      n = put(n, goal.x + Math.sin(a) * r, goal.y + .25 + u * 1.7, goal.z + Math.cos(a) * r, .6 + .25 * (1 - u), .7 * Math.sin(Math.PI * u)); stats.goal++;
     }
-    wisps.geometry.attributes.position.needsUpdate = true; wisps.geometry.setDrawRange(0, puffs);
-    const end = route.points[route.points.length - 1]; arrival.position.set(end.x, end.y + .12, end.z);
-    arrival.visible = remaining < RANGE; arrival.scale.setScalar(1 + Math.sin(time * 3) * .08);
+    const g = scent.geometry; g.attributes.position.needsUpdate = g.attributes.aSize.needsUpdate = g.attributes.aAlpha.needsUpdate = true; g.setDrawRange(0, n);
+    arrival.position.set(goal.x, goal.y + .1, goal.z); arrival.visible = showGoal; arrival.scale.setScalar(1 + Math.sin(time * 2) * .05);
   }
   function sync(remaining) {
     if (!button) return;
@@ -145,7 +185,8 @@
     if (group.visible) paint(near.along, time);
     sync(near ? route.distance - near.along : 0);
   }
-  function inspect() { const near = closest(); return { enabled, goalKey, replanCount, status: route?.status || destinations().mode, target: route?.target || null, distance: route?.distance || 0, remaining: near ? route.distance - near.along : null, points: route?.points || [], expanded: route?.expanded || 0, visible: !!group?.visible, bones: crumbs?.count || 0, wisps: wisps?.geometry.drawRange.count || 0 }; }
+  // `bones` is kept for compatibility with earlier probes; the literal bone row was removed (always 0).
+  function inspect() { const near = closest(); return { enabled, goalKey, replanCount, status: route?.status || destinations().mode, target: route?.target || null, distance: route?.distance || 0, remaining: near ? route.distance - near.along : null, points: route?.points || [], expanded: route?.expanded || 0, visible: !!group?.visible, bones: 0, wisps: scent?.geometry.drawRange.count || 0, motes: stats.motes, curls: stats.curls, goalMotes: stats.goal, lead: RANGE, drawCalls: 2 }; }
   K.on('build', build);
   K.on('frame', frame);
   K.on('ui', game => { if (game.state !== 'play' && group) group.visible = false; sync(closest() ? route.distance - closest().along : 0); });

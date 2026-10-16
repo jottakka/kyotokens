@@ -1,0 +1,52 @@
+[
+  {
+    "blocked": [],
+    "motes": 25,
+    "sample": 0
+  },
+  {
+    "blocked": [],
+    "motes": 24,
+    "sample": 1
+  },
+  {
+    "blocked": [],
+    "motes": 27,
+    "sample": 2
+  },
+  {
+    "blocked": [],
+    "motes": 24,
+    "sample": 3
+  },
+  {
+    "blocked": [],
+    "motes": 24,
+    "sample": 4
+  },
+  {
+    "blocked": [],
+    "motes": 28,
+    "sample": 5
+  },
+  {
+    "blocked": [],
+    "motes": 25,
+    "sample": 6
+  },
+  {
+    "blocked": [],
+    "motes": 20,
+    "sample": 7
+  },
+  {
+    "blocked": [],
+    "motes": 23,
+    "sample": 8
+  },
+  {
+    "blocked": [],
+    "motes": 27,
+    "sample": 9
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "arrival": {
+    "caption": "Aperte E quando aparecer para entregar",
+    "goalMotes": 9,
+    "points": 2,
+    "remaining": 0,
+    "visible": true
+  },
+  "delivery": {
+    "job": {
+      "delivered": true,
+      "folderWorld": [
+        -133,
+        0.18200000000000005,
+        -35.9
+      ],
+      "id": "taco",
+      "installed": true,
+      "name": "Taco tracker",
+      "phase": "rewarded",
+      "rewarded": true,
+      "value": 1150
+    },
+    "ledger": [
+      {
+        "completedAt": 12.116666666680834,
+        "jobId": "taco",
+        "runId": 4,
+        "value": 1150
+      }
+    ],
+    "nextTarget": "mochi",
+    "pads": [
+      {
+        "completed": [
+          "taco"
+        ],
+        "id": "jp",
+        "phase": "idle"
+      },
+      {
+        "completed": [],
+        "id": "oracle",
+        "phase": "idle"
+      }
+    ],
+    "savings": 1150,
+    "tokenDelta": 1150,
+    "visible": true
+  },
+  "handoff": {
+    "caption": "Espere pelos seus petiscos…",
+    "phase": "settle",
+    "visible": false
+  },
+  "languages": {
+    "en": "TREAT SENSE · ON\nFlypod · Japantown · 90m by street",
+    "pt": "CHEIRO DE PETISCOS · SIM\nFlypod · Japantown · 90m pelas ruas"
+  },
+  "motesMove": true,
+  "pauseHidden": true,
+  "pickup": {
+    "bones": 0,
+    "carried": "taco",
+    "curls": 1,
+    "drawCalls": 2,
+    "enabled": true,
+    "lead": 26,
+    "motes": 20,
+    "total": 24
+  },
+  "rOff": true,
+  "rOn": true,
+  "reducedMotionStatic": true,
+  "reroute": {
+    "after": 3,
+    "before": 2,
+    "changed": true,
+    "invalid": 0,
+    "startGap": 0
+  },
+  "restart": {
+    "availableJobs": 5,
+    "enabled": false,
+    "pascalClip": "reach",
+    "points": 0,
+    "visible": false
+  },
+  "resumeVisible": true,
+  "route": {
+    "invalid": 0
+  },
+  "syntheticCompletion": {
+    "fixture": true,
+    "points": 0,
+    "status": "complete",
+    "visible": false
+  },
+  "tokensBefore": 0,
+  "version": "20261016opus1",
+  "visualBlocked": []
+}

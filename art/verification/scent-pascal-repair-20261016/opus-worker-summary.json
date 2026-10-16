@@ -1,0 +1,23 @@
+{
+  "provider": "Claude web, selected Opus 5.5",
+  "effort": "Medium requested explicitly; web UI has no effort selector, so runtime effort is unverified",
+  "cli_attempt": "claude-opus-5-5 --effort medium failed before inference: OAuth expired; no retry",
+  "candidate_zip_sha256": "525bfb33a36aa7bedbe648e622aad340ed6e567d1d021232a3d7b123a771e1c4",
+  "scope": [
+    "src/actors.js",
+    "src/feat_treat_sense.js"
+  ],
+  "changes": [
+    "Replaces bone row, lime ribbon and steam decals with bounded soft amber motes and upcoming-turn curls, 26m lead",
+    "Pascal-only hug hold, call/skate debounce and preservation of a fading clip phase on re-entry"
+  ],
+  "limits": [
+    "Opus did not reproduce a literal rig T-pose and did not test the actual game; coordinator native checks are separate",
+    "The authored call gesture still spreads the arms at some phases; it was not changed",
+    "Uses pinned three.js r128 _scheduleFading with fallback to prior clip-switching behavior if absent"
+  ],
+  "source_sha256": {
+    "src/actors.js": "000d41fb697eb9d50ced66c200de3fdacf6495447edc10234df53f0ac2693a4e",
+    "src/feat_treat_sense.js": "6308328d90e3ffe8f8e5f928c5788e7013660402d87f448a729cae25c1b741b5"
+  }
+}
