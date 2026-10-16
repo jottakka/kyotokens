@@ -1,0 +1,15 @@
+{
+  "complete": {
+    "caption": "Todos os cinco projetos entregues",
+    "points": 0,
+    "status": "complete",
+    "visible": false
+  },
+  "fixture": "Synthetic all-five-complete state; only Taco delivery was played end to end",
+  "restart": {
+    "availableJobs": 5,
+    "enabled": false,
+    "points": 0,
+    "visible": false
+  }
+}

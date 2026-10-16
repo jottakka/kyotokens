@@ -64,6 +64,13 @@ map with `L` or tap the objective card: `F` marks folders and `D` marks deploy b
 Completed projects earn 6,500 tokens in total. The savings are a fictional game score;
 the quest makes no external deployments or claims about real hosting costs. A new run resets it.
 
+**Treat Sense:** press `R` or tap the nose/bone button to follow a visible scent of treats.
+Before pickup it leads to a reachable folder approach. Picking up a folder turns it on automatically
+and changes the destination to an available Flypod front tray. Bone-shaped treats, warm drifting
+scent wisps and a lime ground trail follow the city's walk graph, favouring streets and sidewalks.
+The trail reroutes after a detour, pauses during the robot handoff, and ends at the real `E` interaction.
+It never steers Kyoto or replaces a missing route with a line through a building. Toggle it off any time.
+
 Brand references: [Flypod docs](https://docs.flypod.dev/), [Flypod](https://flypod.dev/),
 [Kyoto Agent](https://kyotoagent.dev/). The Flypod mark is the official favicon SVG, with
 charcoal `#0b0f12`, lime `#b7f84a`, and ivory `#f2f4f7` from the live site stylesheet.
@@ -74,9 +81,10 @@ The choice persists locally; `?lang=pt-BR` or `?lang=en` also selects a language
 dialogue, accessibility labels and painted menu text switch without resetting the run.
 Brand names and original campaign artwork remain as supplied.
 
-**City campaign:** the six original physical prints remain. Fourteen additional Kyoto Agent/Flypod
+**City campaign:** the six original physical prints remain. Thirty additional Kyoto Agent/Flypod
 flyers use supported street facades around Mission Rock, Market, downtown, Mission, Marina,
-Pier 39 and the western city. Four existing city billboard frames now carry the approved campaign
+Pier 39 and the western city. Twelve additional grounded pole banners reuse the original seventh-inning artwork and clamp mounts.
+Four existing city billboard frames now carry the approved campaign
 art, fitted without stretching or cropping. Previously, three of the six prints were clustered at
 the stadium, and ordinary distance culling made the others easy to miss.
 

@@ -84,3 +84,31 @@ Diagnosis: the six old prints were never removed. Three were at Oracle Park, wit
 Limits: the original raster ads remain in English. Billboard visibility depends on buildings and viewing angle; flyer and Market billboard street views use the normal camera, while billboard detail views use staged cameras. Sampled UI coverage is verified, not an exhaustive walkthrough of every random line. No hosted change or new hosted playback claim has been made. Latest AGENTS.md requires confirmation immediately before publication, superseding earlier blanket deployment authorization.
 
 Outputs: `art/verification/ptbr-city-20261016/`; runtime patch and old/new SHA manifest at `/Users/fjll/Documents/Codex/2026-10-14/kyotokens-quality-evidence/deployment-v35/` (21 runtime files, expected hosted total 188). The local preview is restored to the normal title with PT-BR persisted, freeze false and no review camera. Unrelated `teaser/` remains untouched. Next: confirm publication to the same Claude artifact, then read back every changed file's bytes and the served HTML.
+
+## Completed locally — Treat Sense and more physical posters
+
+Task: add a readable treat-scent trail for Flypod Fetch that follows streets around buildings, plus more of the existing wall and pole posters throughout the city. Preserve PT-BR/English, campaign rewards, character assets and movement. Local commits remain authorized; publication still requires action-time confirmation.
+
+Acceptance checks:
+1. Treat Sense has a visible desktop/touch control and keyboard shortcut; carrying a folder automatically leads to a reachable Flypod front tray, with clear destination/status text in both languages.
+2. The route uses the current world's validated walk graph and street corridors. Every displayed segment remains walkable; it turns around buildings, reroutes after deviation, and never substitutes a blocked straight line or changes shared enemy flow fields.
+3. Native gameplay shows warm treat/bone markers and drifting scent wisps, with bounded geometry/particles; pause, delivery, restart and completion clear or update the trail. Verify the actual delivery reward and mobile layout.
+4. Add another 16 supported-facade flyers and 12 grounded pole banners using unchanged approved art. Verify counts, mounts, loaded textures, native street views and a clean console.
+
+Bound: one implementation plus two focused correction passes; reassess concrete failures after that. Next: implement isolated street routing and the scent presentation, then extend poster placements and verify the current native build.
+
+
+Local result: `20261016scent4` adds the R/touch Treat Sense control and automatically enables it after folder pickup. Private A* searches favour street/sidewalk cells, retain validated corners and check both endpoint directions. A clear final segment of at most 2.2 metres avoids a detour at the tray. Warm bone treats, drifting scent wisps, a lime ribbon and arrival ring use bounded buffers and normal depth testing. There is no steering or through-building fallback.
+
+| Check | Verdict | Evidence |
+| --- | --- | --- |
+| Desktop/touch control, automatic tray destination, bilingual text | PASS | `gameplay-checks.json`, `language-check.json`; portrait/landscape JPGs and `mobile-layout.json` have no visible control overlaps |
+| Street routes, deviation recovery, shared flow preservation | PASS for six witnesses on final source; all segments walkable in both directions | `route-audit.json`: six ready routes, zero invalid segments, unchanged shared flow; largest six-route search 6.9ms on this machine; `gameplay-checks.json` records successful reroute |
+| Visual scent, delivery and lifecycle | PASS | Final street JPG; 26 bones/78 wisps in the long-route witness, bounded at 30/96; drift, R toggle, pause/resume and zero-distance arrival verified; actual Taco pickup through robot delivery/install awards exactly 1,150 tokens once and guides to next folder |
+| Physical campaign expansion, assets and console | PASS | `ads-native.json` and `ads-checks.json`: 52 total prints, 30 facade flyers with nine contacts each, 12 new poles with four clamps each and maximum base spread 0.0064m; zero pending/errors; normal Market wall/pole JPGs; empty console; `source-checks.json` preserves 50 tracked campaign/model/core files |
+
+Independent source review: limited PASS with no concrete P1/P2; native evidence subsequently resolves the reviewed trail/mobile/delivery questions. Syntax checks and `git diff --check` pass. Evidence: `art/verification/treat-sense-20261016/`.
+
+Limits: only Taco was delivered end to end in this pass. All-five completion and restart were checked with an explicitly labelled synthetic lifecycle fixture. Phone layout/route failure/long-distance witnesses were taken on scent3; final scent4 changes only the verified last-metre finish and arrival/click captions. Search timings are sampled on this machine. Approved raster art remains in English. No external publication or Git push has occurred.
+
+Next: the cumulative v35 patch includes the earlier unpublished PT-BR and city campaign work plus Treat Sense and this expansion (expected 189 hosted files). Confirm publication immediately before uploading to the existing Claude artifact, then verify hosted bytes. The latest user AGENTS.md requires this confirmation.

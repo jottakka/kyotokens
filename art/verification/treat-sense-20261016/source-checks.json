@@ -1,0 +1,39 @@
+{
+  "version": "20261016scent4",
+  "syntax": [
+    {
+      "file": "src/world.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "src/feat_treat_sense.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "src/feat_ads.js",
+      "exit": 0,
+      "error": ""
+    },
+    {
+      "file": "src/i18n-pt-BR.js",
+      "exit": 0,
+      "error": ""
+    }
+  ],
+  "diffCheckExit": 0,
+  "diffCheckOutput": "",
+  "preservation": {
+    "comparedTo": "b9f58ec",
+    "filesChecked": 50,
+    "changed": []
+  },
+  "sha256": {
+    "index.html": "263f72b7ecea82bdfe8abf1e8002b449d6283e2831e489985b28a3763e1e8189",
+    "src/world.js": "a7138bde3b7f837e055adef4ef9d56c8908eaf43fdda7a17e6ea6f33e44d1582",
+    "src/feat_treat_sense.js": "1d9656e6d9a8c4b1eb7328dfd6c31b87e0cf933f5765c2b8ec51e778a6abfea4",
+    "src/feat_ads.js": "a21f4e48742d50e64680f75ebf9ed4e3c710363dd297e5654df32d7d7c604da0",
+    "src/i18n-pt-BR.js": "7d930691c3c3ade580229c903dcf01e1f6d4113e1075f593125480260108eaad"
+  }
+}

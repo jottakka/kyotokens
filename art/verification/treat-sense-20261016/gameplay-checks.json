@@ -1,0 +1,79 @@
+{
+  "arrival": {
+    "caption": "Aperte E quando aparecer para entregar",
+    "distance": 0,
+    "points": 2,
+    "remaining": 0,
+    "ring": true
+  },
+  "delivery": {
+    "ledger": [
+      {
+        "completedAt": 17.64166666666728,
+        "jobId": "taco",
+        "runId": 1,
+        "value": 1150
+      }
+    ],
+    "nextStatus": "ready",
+    "nextTarget": "ballpark",
+    "pads": [
+      {
+        "completed": [],
+        "id": "jp",
+        "phase": "idle"
+      },
+      {
+        "completed": [
+          "taco"
+        ],
+        "id": "oracle",
+        "phase": "idle"
+      }
+    ],
+    "savings": 1150,
+    "taco": {
+      "delivered": true,
+      "folderWorld": [
+        175,
+        0.18200000000000005,
+        115.1
+      ],
+      "id": "taco",
+      "installed": true,
+      "name": "Taco tracker",
+      "phase": "rewarded",
+      "rewarded": true,
+      "value": 1150
+    },
+    "tokenDelta": 1150,
+    "visible": true
+  },
+  "handoff": {
+    "caption": "Espere pelos seus petiscos…",
+    "phase": "settle",
+    "visible": false
+  },
+  "initialReplan": 2,
+  "pauseHidden": true,
+  "pickup": {
+    "autoEnabled": true,
+    "bones": 26,
+    "distance": 249.16515287755635,
+    "phase": "carried",
+    "visible": true,
+    "wisps": 78
+  },
+  "rOff": true,
+  "rOn": true,
+  "reroute": {
+    "changed": true,
+    "count": 3,
+    "invalid": 0,
+    "startGap": 0
+  },
+  "resumeVisible": true,
+  "rewardTokensBefore": 0,
+  "version": "20261016scent4",
+  "wispsDrift": true
+}

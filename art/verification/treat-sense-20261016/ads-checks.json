@@ -1,0 +1,190 @@
+{
+  "errors": [],
+  "pending": 0,
+  "poles": [
+    {
+      "baseHeightSpread": 0,
+      "clamps": 4,
+      "name": "city_pole_home"
+    },
+    {
+      "baseHeightSpread": 0,
+      "clamps": 4,
+      "name": "city_pole_oracle"
+    },
+    {
+      "baseHeightSpread": 0,
+      "clamps": 4,
+      "name": "city_pole_market"
+    },
+    {
+      "baseHeightSpread": 0,
+      "clamps": 4,
+      "name": "city_pole_downtown"
+    },
+    {
+      "baseHeightSpread": 0.006382198747481826,
+      "clamps": 4,
+      "name": "city_pole_mission"
+    },
+    {
+      "baseHeightSpread": 0,
+      "clamps": 4,
+      "name": "city_pole_chinatown"
+    },
+    {
+      "baseHeightSpread": 0,
+      "clamps": 4,
+      "name": "city_pole_marina"
+    },
+    {
+      "baseHeightSpread": 0,
+      "clamps": 4,
+      "name": "city_pole_pier"
+    },
+    {
+      "baseHeightSpread": 0,
+      "clamps": 4,
+      "name": "city_pole_richmond"
+    },
+    {
+      "baseHeightSpread": 0,
+      "clamps": 4,
+      "name": "city_pole_park"
+    },
+    {
+      "baseHeightSpread": 0,
+      "clamps": 4,
+      "name": "city_pole_sunset"
+    },
+    {
+      "baseHeightSpread": 0,
+      "clamps": 4,
+      "name": "city_pole_haight"
+    }
+  ],
+  "total": 52,
+  "wallSamples": [
+    {
+      "contacts": 9,
+      "name": "city_home-kyoto"
+    },
+    {
+      "contacts": 9,
+      "name": "city_home-flypod"
+    },
+    {
+      "contacts": 9,
+      "name": "city_spawn-kyoto"
+    },
+    {
+      "contacts": 9,
+      "name": "city_spawn-flypod"
+    },
+    {
+      "contacts": 9,
+      "name": "city_market-kyoto"
+    },
+    {
+      "contacts": 9,
+      "name": "city_market-flypod"
+    },
+    {
+      "contacts": 9,
+      "name": "city_chinatown-kyoto"
+    },
+    {
+      "contacts": 9,
+      "name": "city_downtown-flypod"
+    },
+    {
+      "contacts": 9,
+      "name": "city_mission-kyoto"
+    },
+    {
+      "contacts": 9,
+      "name": "city_mission-flypod"
+    },
+    {
+      "contacts": 9,
+      "name": "city_marina-kyoto"
+    },
+    {
+      "contacts": 9,
+      "name": "city_pier-flypod"
+    },
+    {
+      "contacts": 9,
+      "name": "city_avenues-kyoto"
+    },
+    {
+      "contacts": 9,
+      "name": "city_park-flypod"
+    },
+    {
+      "contacts": 9,
+      "name": "city_mission-rock-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_oracle-west-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_market-west-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_mission-south-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_bernal-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_potrero-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_civic-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_haight-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_richmond-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_sunset-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_outer-sunset-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_golden-gate-west-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_north-beach-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_waterfront-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_marina-west-wall"
+    },
+    {
+      "contacts": 9,
+      "name": "city_southern-city-wall"
+    }
+  ],
+  "walls": 30
+}
