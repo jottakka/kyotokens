@@ -1,0 +1,168 @@
+{
+  "syntaxPass": 20,
+  "preservedAssets": [
+    {
+      "path": "art/campaign/kyoto-hero-generated.png",
+      "unchanged": true,
+      "sha256": "53c762708d75d6074367a06c0141f1a11ec97a7778b76030cdd9ecb0fdd49ef9"
+    },
+    {
+      "path": "art/campaign/kyoto-wanted-frame-generated.png",
+      "unchanged": true,
+      "sha256": "13aefb117006e83bec9312694ccf803bd5fe0f7bcb03db8ea7994e697636a52e"
+    },
+    {
+      "path": "art/campaign/flypod-ticket-generated.png",
+      "unchanged": true,
+      "sha256": "83b52db0865056c5eb4b0aa30f1ab96209a204dacbe47dde76882cdb79c64d6a"
+    },
+    {
+      "path": "art/campaign/flypod-lost-generated.png",
+      "unchanged": true,
+      "sha256": "f106df0b196fd1e47b5b0d573836f7f6906a9ddf0d943d76b0f20a71584e051e"
+    },
+    {
+      "path": "art/campaign/flypod-seventh-generated.png",
+      "unchanged": true,
+      "sha256": "b383ded1c9c06e455029999e1dc72d8a28a1c1dd9ba0239d63bb46e2a8c839a8"
+    },
+    {
+      "path": "art/campaign/flypod-mochi-generated.png",
+      "unchanged": true,
+      "sha256": "ff035e139445ba731eac97f1508021bb36c85e0ddc40a3b18a417384381dcc45"
+    },
+    {
+      "path": "src/feat_hoodie.js",
+      "unchanged": true,
+      "sha256": "840457e55bea6656b00a6c2e4b4f1254061b3512563e641de6bf91318759e382"
+    }
+  ],
+  "runtimeFiles": [
+    {
+      "path": "index.html",
+      "old_sha256": "4814b3d580fe05183d72bfd3d786de002e407aef43e34401e0d7f12ffac19fe9",
+      "new_sha256": "6ee2ee65641aafaf8691733db60b433a827206a5c25a84e473ff1dcc53579e87",
+      "bytes": 40314
+    },
+    {
+      "path": "src/actors.js",
+      "old_sha256": "c720828b93610c5ecc7fb5b7740f4fd3ca4b0345eb850c756467f129cbef036a",
+      "new_sha256": "69c282ba049ec85d1b2d4a9c6944a71cc852372c6ffd15cacd020944debc5e14",
+      "bytes": 102880
+    },
+    {
+      "path": "src/core.js",
+      "old_sha256": "6f6eef1df95a96091772bc25bd9e718e4b1d548166f72f3e970f10abc4631ffa",
+      "new_sha256": "9a7c9189c3d01b2eda3a07216503d368a46ed167a4b656a849b4cc5f85e22994",
+      "bytes": 33494
+    },
+    {
+      "path": "src/feat_ads.js",
+      "old_sha256": "d2e716cf031b2af5984b248d5a47f89c20210089b8bfd57859b575b8f6da16f6",
+      "new_sha256": "4582437c73bd4cf2a897531a308cf928d7754509607326a3f37d215597b544f1",
+      "bytes": 22746
+    },
+    {
+      "path": "src/feat_agent.js",
+      "old_sha256": "f12b69bb32efc0f4b825cda5ce85a739083a106d93df3ec82afc51d83f5535cb",
+      "new_sha256": "5f6f8c369e134881dc27989bf470d2cf221e768bba7df4dec1d8a1d8f55e8ebe",
+      "bytes": 51807
+    },
+    {
+      "path": "src/feat_boss.js",
+      "old_sha256": "fd149c2988c00398dc85a75a12d1f127faa5e5ae2547d4fad952e7908afbde4e",
+      "new_sha256": "892dcb830a433e5a778f6d0f25c7e2c2eea958f6c8cc993e64c04a38081d0c9c",
+      "bytes": 12993
+    },
+    {
+      "path": "src/feat_campaign.js",
+      "old_sha256": "97c8800ba52b36fe32b17633f1c7d1588a8e93d99c6a2b08ff7255ecc31bb81a",
+      "new_sha256": "96b3b0ef180151292a457d2add89d9f7ce25ac798743cd51e4775423c54e453d",
+      "bytes": 17096
+    },
+    {
+      "path": "src/feat_ceos.js",
+      "old_sha256": "749820cd961a6d98ac8f31d3cd1af5888c105f8809144b50775a7c9a6875713a",
+      "new_sha256": "6551f4ce1ac708bed046a92b598c6e5313a41cbb77aa352a2a9788618ce0923a",
+      "bytes": 39268
+    },
+    {
+      "path": "src/feat_drone.js",
+      "old_sha256": "33d57416b47f257a45466c324f8b71f8a4967a70c032cbd0effae165f53e1fa8",
+      "new_sha256": "9b0920c950cb67f2f4d609f5d2ef2ee071bd1cc2b2b11e3eb18303986def9363",
+      "bytes": 11729
+    },
+    {
+      "path": "src/feat_hat.js",
+      "old_sha256": "551b9fb6b1ee8f2bcbdc868f5098058a667509f66bd773e60f051221f705db90",
+      "new_sha256": "bda069b1624dc7d94d961e1f9991a70fe3394631b6586e69e6e8fc28b1ca0366",
+      "bytes": 17134
+    },
+    {
+      "path": "src/feat_japantown.js",
+      "old_sha256": "f28fbb65826993d78f30a1cb5df0802aeca83bea71d2ea1cc274e1117a7f7509",
+      "new_sha256": "1653a253556af90fae93cdb658da89b5979d39d3d89dbf5a0921a9cbbaf2f79d",
+      "bytes": 24195
+    },
+    {
+      "path": "src/feat_life.js",
+      "old_sha256": "783eca24d1559b1f708006c040e18762daabe8f3e2b5101b511050f13d475a29",
+      "new_sha256": "0d7b67f7d7b722f217f2cc8290d1c1c249c97897d105366b81a7c58eb8ed0936",
+      "bytes": 58642
+    },
+    {
+      "path": "src/feat_sea.js",
+      "old_sha256": "4e9467c4b5cfe970c60de3d55a9fd9066d2e2f6a17566bcf2c37f6e4b7b2cb5b",
+      "new_sha256": "271b66f6649ad8e648621545fefcb0b36b50679da46d47985294ee654198d9f3",
+      "bytes": 27280
+    },
+    {
+      "path": "src/feat_title.js",
+      "old_sha256": "cdeffb4a26b94a4ac477cdf9903b4caa6c2fd5cb7c5865212d01cc2dbafd9bdc",
+      "new_sha256": "4101349c84061834deaced9e89530336bcc588594c23e0ca328af4e391c41167",
+      "bytes": 6917
+    },
+    {
+      "path": "src/feat_touch.js",
+      "old_sha256": "ede420dff591472b09e2e7bb31a1518d3f380ae02226865add7f51f966fd0c7b",
+      "new_sha256": "5ecbe9cb63cd20f75337f40db0c6ae50079fcd4edbe69f75acaba01ea5a4d7eb",
+      "bytes": 24975
+    },
+    {
+      "path": "src/feat_vision.js",
+      "old_sha256": "c3d8798b365a78d7c63a29bebfa13cf1c4dbf110b7b17d412cba524c5ede1e90",
+      "new_sha256": "0640ad256e2b8bc645fd2c136731991edda69d2492b4ce7150340dfa235ca36a",
+      "bytes": 8155
+    },
+    {
+      "path": "src/i18n-pt-BR.js",
+      "old_sha256": null,
+      "new_sha256": "b0e00f4a332513ae33b05927442b6247d9c1e1d709ad09c7fc926150c959d9db",
+      "bytes": 35766
+    },
+    {
+      "path": "src/i18n.js",
+      "old_sha256": null,
+      "new_sha256": "c54ea39b2f457e70d19eebb3d1236aec0da81176112ce297f4d89bc29f55fc5f",
+      "bytes": 8403
+    },
+    {
+      "path": "src/main.js",
+      "old_sha256": "58de6c71532177b1dd444fbf7c7c3da41f24c1442b20627b37d7e26095441f3a",
+      "new_sha256": "f3eb09ca38291ac1e479508bb331eafd08ee9397fa4cd0182a2f462ee45e99ab",
+      "bytes": 112818
+    },
+    {
+      "path": "src/ui.js",
+      "old_sha256": "c7fd16304f4e07f49ed7fdbd1882c90355c66f019c104b176060b2a323b2cff7",
+      "new_sha256": "112a8c0f6607ab9881749045be622b799e72564a168b151138d47c6bb07c4f6c",
+      "bytes": 83910
+    },
+    {
+      "path": "src/world.js",
+      "old_sha256": "081bab297ff9429c7856999b9f8f63572552ac56039dc5ac012b5f304c3ced23",
+      "new_sha256": "b7bfc6ccee1ff211bfc09f8f585ee399ba5f704367f1aa200ffef23bc35f6034",
+      "bytes": 109190
+    }
+  ]
+}

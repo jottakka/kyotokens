@@ -1,0 +1,207 @@
+{
+  "version": "20261016ptbr4",
+  "result": {
+    "runId": 3,
+    "elapsed": 24.700000000006156,
+    "carriedJobId": null,
+    "carriedAnchorWorld": null,
+    "jobs": [
+      {
+        "id": "mochi",
+        "name": "Mochi menu",
+        "value": 1000,
+        "phase": "rewarded",
+        "folderWorld": [
+          -133,
+          0.18200000000000005,
+          -35.9
+        ],
+        "delivered": true,
+        "rewarded": true,
+        "installed": true
+      },
+      {
+        "id": "taco",
+        "name": "Taco tracker",
+        "value": 1150,
+        "phase": "available",
+        "folderWorld": [
+          -32.38112925350836,
+          1.82,
+          148.32883018569208
+        ],
+        "delivered": false,
+        "rewarded": false,
+        "installed": false
+      },
+      {
+        "id": "sea-lion",
+        "name": "Sea-lion fan page",
+        "value": 1300,
+        "phase": "available",
+        "folderWorld": [
+          83.84832679335335,
+          1.82,
+          -208.92600968098805
+        ],
+        "delivered": false,
+        "rewarded": false,
+        "installed": false
+      },
+      {
+        "id": "fog",
+        "name": "Fog forecast",
+        "value": 1450,
+        "phase": "available",
+        "folderWorld": [
+          -186.93534248236952,
+          1.82,
+          107.4763679955774
+        ],
+        "delivered": false,
+        "rewarded": false,
+        "installed": false
+      },
+      {
+        "id": "ballpark",
+        "name": "Ballpark scoreboard",
+        "value": 1600,
+        "phase": "available",
+        "folderWorld": [
+          170,
+          1.82,
+          124
+        ],
+        "delivered": false,
+        "rewarded": false,
+        "installed": false
+      }
+    ],
+    "pads": [
+      {
+        "id": "jp",
+        "phase": "idle",
+        "phaseElapsed": 5.850000000001698,
+        "jobId": null,
+        "approachWorld": [
+          -132.9740223415,
+          0,
+          -30.65
+        ],
+        "droneWorld": [
+          -133,
+          0.82,
+          -36
+        ],
+        "trayWorld": [
+          -133,
+          1.746,
+          -33.7
+        ],
+        "shoulder": [
+          -133,
+          0.82,
+          -35.6
+        ],
+        "elbow": [
+          -132.24,
+          1.4844145292701891,
+          -35.88888290585404
+        ],
+        "wrist": [
+          -133,
+          0.76,
+          -35.9
+        ],
+        "folderWorld": null,
+        "rewardOpen": 0,
+        "gripClosed": 0,
+        "safetyActive": true,
+        "controlledDog": false,
+        "dogBackedOff": true,
+        "completedPayloads": [
+          "mochi"
+        ]
+      },
+      {
+        "id": "oracle",
+        "phase": "idle",
+        "phaseElapsed": 24.700000000006156,
+        "jobId": null,
+        "approachWorld": [
+          175.0259776585,
+          0,
+          120.35
+        ],
+        "droneWorld": [
+          175,
+          0.82,
+          115
+        ],
+        "trayWorld": [
+          175,
+          1.746,
+          117.3
+        ],
+        "shoulder": [
+          175,
+          0.82,
+          115.4
+        ],
+        "elbow": [
+          175.76,
+          1.4844145292701891,
+          115.11111709414597
+        ],
+        "wrist": [
+          175,
+          0.76,
+          115.1
+        ],
+        "folderWorld": null,
+        "rewardOpen": 0,
+        "gripClosed": 0,
+        "safetyActive": true,
+        "controlledDog": false,
+        "dogBackedOff": false,
+        "completedPayloads": []
+      }
+    ],
+    "ledger": [
+      {
+        "runId": 3,
+        "jobId": "mochi",
+        "value": 1000,
+        "completedAt": 16.300000000003052
+      }
+    ],
+    "savings": 1000,
+    "total": 6500
+  },
+  "audit": {
+    "language": "pt-BR",
+    "missing": [
+      "Braver Junge!",
+      "Beep!",
+      "Drone: Depositando",
+      "Drone: Recuando",
+      "Drone: Baixando braço",
+      "Drone: Girando braço",
+      "Drone: Estendendo braço",
+      "Drone: Erguendo braço",
+      "Drone: Pegando a pasta",
+      "Drone: Erguendo",
+      "Drone: Recolhendo braço",
+      "Drone: Guardando",
+      "Drone: Decolando",
+      "Drone: Entregando recompensa",
+      "Drone: Retornando",
+      "8s of confidently wrong turns",
+      "5s of involuntary disco",
+      "Drone: Descarregando",
+      "Drone: Finalizando"
+    ],
+    "paintedTextures": 58,
+    "dictionaryEntries": 676
+  }
+}

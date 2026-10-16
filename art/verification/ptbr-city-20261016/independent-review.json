@@ -1,0 +1,20 @@
+{
+  "reviewer": "Separate native reviewer",
+  "scope": "Read-only changed source and regression evidence",
+  "initial_findings": [
+    {
+      "priority": "P2",
+      "issue": "Ambiguous reverse lookup conflated SKIP/JUMP and PHOTO/SNAP",
+      "resolution": "Per-node and per-attribute canonical source WeakMaps; explicit display setters",
+      "evidence": "localization-checks.json"
+    },
+    {
+      "priority": "P2",
+      "issue": "Quest HUD rebuilt each UI tick because translated HTML differed from canonical HTML",
+      "resolution": "Cache canonical _campaignHTML",
+      "evidence": "localization-checks.json"
+    }
+  ],
+  "final_verdict": "Limited source PASS; both P2 issues resolved; no additional P1/P2 found",
+  "limits": "Mobile, final advertisement visual inspection and publication are outside this source verdict."
+}

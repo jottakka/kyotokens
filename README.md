@@ -69,6 +69,17 @@ Brand references: [Flypod docs](https://docs.flypod.dev/), [Flypod](https://flyp
 charcoal `#0b0f12`, lime `#b7f84a`, and ivory `#f2f4f7` from the live site stylesheet.
 The two Kyoto reference images remain unchanged in `art/campaign/`.
 
+**Language:** choose English or Português (Brasil) on the title, pause or results screen.
+The choice persists locally; `?lang=pt-BR` or `?lang=en` also selects a language. UI, objectives,
+dialogue, accessibility labels and painted menu text switch without resetting the run.
+Brand names and original campaign artwork remain as supplied.
+
+**City campaign:** the six original physical prints remain. Fourteen additional Kyoto Agent/Flypod
+flyers use supported street facades around Mission Rock, Market, downtown, Mission, Marina,
+Pier 39 and the western city. Four existing city billboard frames now carry the approved campaign
+art, fitted without stretching or cropping. Previously, three of the six prints were clustered at
+the stadium, and ordinary distance culling made the others easy to miss.
+
 **Kyoto Vision:** press `V` or click the eye button to switch the 3D world to a blue/yellow
 approximation of dog colour vision. The preference persists between visits; the HTML HUD
 retains its normal colours for readability. This is an artistic approximation, not a precise
@@ -78,9 +89,9 @@ The cover in `art/kyotokens-agent-cover-clean-v4.png` was edited with the built-
 The exact edit prompt is saved in `art/campaign/cover-clean-v4-prompt.txt`; the previous covers remain intact.
 The cleaned cover removes the coins, ground capsules, inset map, rear Kyoto Agent billboard, two floating blue background props and green ground arrows. Kyoto and both drones remain, including the close Flypod and its blue rotor halo.
 
-Local review scenes: `?scene=agenthoodie&mute=1`, `?scene=japantown&mute=1`,
-`?scene=campaignstadium&mute=1`, and `?scene=flypodcheck&mute=1`.
-The last scene checks collection distance, all five rewards, duplicate deployment, and restart.
+Local review scenes: `?scene=agenthoodie&mute=1`, `?scene=japantown&mute=1`, and
+`?scene=campaignstadium&mute=1`. Current delivery evidence is recorded in
+`art/verification/ptbr-city-20261016/`; the old `flypodcheck` scene is no longer registered.
 
 ## Folder map
 

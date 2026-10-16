@@ -14,7 +14,7 @@ const catalog={
 const state=K.ads={build,pending:0,errors:[],catalog,prints:[]};
 const tagRay=new T.Raycaster(),tagDirection=new T.Vector3();
 state.tagOccluded=(point,camera)=>{tagDirection.subVectors(point,camera);const distance=tagDirection.length();tagRay.set(camera,tagDirection.normalize());tagRay.far=distance-.10;return state.prints.some(g=>g.visible&&tagRay.intersectObject(g,true).some(h=>h.object.geometry&&(h.object.geometry.type==='PlaneGeometry'||h.object.userData.nativePlaneSize)));};
-function load(path){state.pending++;const texture=new T.TextureLoader().load('art/campaign/'+path,()=>{state.pending--;},undefined,e=>{state.pending--;state.errors.push(path+': '+String(e));console.error('Campaign print failed',path,e);});texture.encoding=T.sRGBEncoding;texture.anisotropy=4;return texture;}
+function load(path,ready){state.pending++;const texture=new T.TextureLoader().load('art/campaign/'+path,tex=>{state.pending--;if(ready)ready(tex);},undefined,e=>{state.pending--;state.errors.push(path+': '+String(e));console.error('Campaign print failed',path,e);});texture.encoding=T.sRGBEncoding;texture.anisotropy=4;return texture;}
 // Only authored paper/decal layers receive a depth bias; normal depth testing is retained.
 const surfaces=new WeakMap();
 function paperLayer(m,level=1){m.polygonOffset=true;m.polygonOffsetFactor=-1;m.polygonOffsetUnits=-level;return m;}
@@ -46,7 +46,7 @@ function lostPaper(p,w,svg){const data=catalog.lost,iw=1024,ih=1536,bottom=1357,
  p.userData.print={role:'lost',path:'art/campaign/'+data.path,pixels:data.pixels,uvTrimEmptyMarginAtY:bottom,physicalTearoffs:8,worldSize:[w,bottom*scale]};return bottom*scale;
 }
 function wallSites(){return W.placements.filter(q=>q.kind==='building'&&!q.removed).map(q=>{const b=q.support.box,it=q.support.item,ry=it.ry||0,lx=(b.min.x+b.max.x)/2,lz=b.min.z-.07;return{x:q.x+Math.cos(ry)*lx+Math.sin(ry)*lz,z:q.z-Math.sin(ry)*lx+Math.cos(ry)*lz,y:q.y+b.min.y,rot:ry+Math.PI,width:b.max.x-b.min.x,placement:q};});}
-function build(c,JP){state.prints=[];for(const data of Object.values(catalog))data.texture=load(data.path);const svg=load('flypod-official-raster.png'),photo=load('kyoto-desk.png'),steel=K.toon('#39424b'),frame=K.toon('#2c2938'),S=W.STAD,ring=S.r1+.16,at=a=>[S.x+Math.sin(a)*ring,S.z+Math.cos(a)*ring];
+function build(c,JP){state.prints=[];for(const data of Object.values(catalog)){data.redraw=[];data.texture=load(data.path,()=>data.redraw.forEach(draw=>draw()));}const svg=load('flypod-official-raster.png'),photo=load('kyoto-desk.png'),steel=K.toon('#39424b'),frame=K.toon('#2c2938'),S=W.STAD,ring=S.r1+.16,at=a=>[S.x+Math.sin(a)*ring,S.z+Math.cos(a)*ring];
  // One real stadium billboard, supported from ground with a braced catwalk and lamps.
  {const a=-2.80,[x,z]=at(a),w=10,h=w*941/1672,g=root(c,'stadium_kyoto_agent_billboard',x,20.55,z,a,450);print(g,'hero',w);for(const sign of[-1,1]){box(g,.20,h+.34,.22,frame,sign*(w/2+.10),0,.0);box(g,w+.52,.20,.22,frame,0,sign*(h/2+.10),0);}
  const legTop=-h/2-.18,feet=[];for(const xx of[-3.5,3.5]){const px=x+Math.cos(a)*xx+Math.sin(a)*.46,pz=z-Math.sin(a)*xx+Math.cos(a)*.46,ground=W.terrainH(px,pz),legBottom=ground-g.position.y+.22;box(g,.21,legTop-legBottom,.21,steel,xx,(legTop+legBottom)/2,.46);box(g,.8,.22,.7,frame,xx,ground-g.position.y+.11,.46).name='ground_contact_baseplate';feet.push({localX:xx,world:[px,ground,pz],plateBottomY:ground,cornerGround:[[-.4,-.35],[-.4,.35],[.4,-.35],[.4,.35]].map(([dx,dz])=>W.terrainH(px+Math.cos(a)*dx+Math.sin(a)*dz,pz-Math.sin(a)*dx+Math.cos(a)*dz))});}g.userData.mount={crownTop:17.4,paperBottom:g.position.y-h/2,crownClearance:g.position.y-h/2-17.4,feet};const legBottom=Math.max(...feet.map(p=>p.world[1]))-g.position.y+.22;for(let yy=legBottom+.6;yy<legTop;yy+=3.4){const next=Math.min(yy+3.4,legTop);rod(g,[-3.5,yy,.46],[3.5,next,.46],.06,steel);rod(g,[3.5,yy,.46],[-3.5,next,.46],.06,steel);}
@@ -74,6 +74,32 @@ function build(c,JP){state.prints=[];for(const data of Object.values(catalog))da
  const board=box(g,1.48,1.66,.025,frame,0,.015,-.0125);board.name='mochi_frame_supported_notice_board';const mounts=[];
  for(const [postU,edgeX]of[[7.4/3-(7.4/6-.06),-.68],[7.4/3+(7.4/6-.06),.68]])for(const yy of[-.66,.66]){const xx=postU-2.6,a=[xx,yy,-.085],b=[edgeX,yy,-.033];const wallPad=box(g,.10,.10,.016,steel,xx,yy,-.077);wallPad.name='mochi_original_frame_attachment';const boardPad=box(g,.10,.10,.016,steel,edgeX,yy,-.033);boardPad.name='mochi_board_rear_attachment';const bracket=rod(g,a,b,.018,steel);bracket.name='mochi_frame_to_board_bracket';mounts.push({framePostLocalU:postU,postFrontWorldLocalX:15.585,framePadRearLocalZ:-.085,boardPadFrontLocalZ:-.025,endpoints:[a,b]});}
  g.userData.mount={support:'Exterior board with four real brackets to existing MOCHI end-window upright posts',boardFrontLocalX:15.50,boardRearLocalX:15.525,boardLocalBounds:{u:[1.86,3.34],y:[.705,2.365]},framePostFrontLocalX:15.585,glassPlaneLocalX:15.9325,mullionFrontLocalX:15.8875,shelvesFrontLocalX:15.72,goodsFrontLocalX:15.725,brackets:mounts,paperBackOffset:.003,counterTop:.685,paperBottom:1.52-h/2,counterClearance:1.52-h/2-.685,boardCounterClearance:.705-.685,paperTop:1.52+h/2,norenBottom:3.03-.64,norenClearance:3.03-.64-(1.52+h/2),boardNorenClearance:2.39-2.365,tapeWallEndOffset:.0008};badge(g,catalog.mochi,w,1,889.5,1211.5,82,svg);tape(g,w,h,[[-.95,.94,.20],[.95,.94,-.20]]);}
+ // Repeat the approved paper along normal city routes, using the same measured facade attachment.
+ const routes=[['home-kyoto',W.HOME.start.x,W.HOME.start.z,'desk'],['home-flypod',W.HOME.start.x-18,W.HOME.start.z+5,'lost'],['spawn-kyoto',115,-22,'desk'],['spawn-flypod',135,-20,'lost'],['market-kyoto',70,46,'desk'],['market-flypod',40,55,'lost'],['chinatown-kyoto',10,-55,'desk'],['downtown-flypod',45,-90,'lost'],['mission-kyoto',-50,160,'desk'],['mission-flypod',-70,185,'lost'],['marina-kyoto',-140,-120,'desk'],['pier-flypod',85,-170,'lost'],['avenues-kyoto',-400,90,'desk'],['park-flypod',-210,130,'lost']];
+ const occupied=state.prints.map(g=>[g.position.x,g.position.z]);state.routeFlyers=[];state.rejectedPlacementCount=0;
+ const discard=g=>{K.scene.remove(g);for(const list of [state.prints,c.displays]){const i=list.indexOf(g);if(i>=0)list.splice(i,1);}const i=W.cull.findIndex(q=>q.o===g);if(i>=0)W.cull.splice(i,1);g.traverse(o=>{if(o.isMesh){o.geometry.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();}});};
+ for(const [id,tx,tz,role] of routes){
+  const candidates=sites.filter(q=>q.width>=6&&Math.hypot(q.x-tx,q.z-tz)<85&&Math.hypot(q.x-JP.x,q.z-JP.z)>35&&occupied.every(([x,z])=>Math.hypot(q.x-x,q.z-z)>10)&&[1.2,2.6].every(d=>{const x=q.x+Math.sin(q.rot)*d,z=q.z+Math.cos(q.rot)*d,f=W.freeWalk(x,z,.5);return Math.hypot(f[0]-x,f[1]-z)<.25;})).sort((a,b)=>Math.hypot(a.x-tx,a.z-tz)-Math.hypot(b.x-tx,b.z-tz));
+  let placed=null;
+  for(const q of candidates.slice(0,24)){
+   const w=role==='desk'?1.12:1.10,g=wallRoot('city_'+id,q,1.72,w);
+   try{const h=role==='desk'?print(g,'desk',w,.928):lostPaper(g,w,svg);g.rotation.z=role==='desk'?.012:-.012;seatWall(g,w,h);if(role==='desk')deskPhoto(g,w,.928,photo);tape(g,w,h,[[-.95,.95,.22],[.95,.95,-.22]]);g.userData.route=id;placed=g;break;}
+   catch(error){state.rejectedPlacementCount++;discard(g);}
+  }
+  if(placed){occupied.push([placed.position.x,placed.position.z]);state.routeFlyers.push(placed.name);}else state.errors.push('No supported street facade for '+id);
+ }
+ // Reuse four existing framed billboards and their supports, including both guaranteed spawn/Market signs.
+ const frames=K.scene.children.filter(g=>g.getObjectByName('billboard_face'));
+ const used=new Set();state.cityBillboards=[];
+ for(const [id,tx,tz,role] of [['spawn',150,-64,'hero'],['market',70,46,'ticket'],['west',-387,-4,'hero'],['north',40,-120,'ticket']]){
+  const g=frames.filter(g=>!used.has(g)).sort((a,b)=>Math.hypot(a.position.x-tx,a.position.z-tz)-Math.hypot(b.position.x-tx,b.position.z-tz))[0];
+  if(!g){state.errors.push('Missing city billboard frame '+id);continue;}used.add(g);
+  const face=g.getObjectByName('billboard_face'),data=catalog[role];face.geometry.computeBoundingBox();const size=face.geometry.boundingBox.getSize(new T.Vector3()),w=Math.max(size.x,size.z),h=size.y;
+  const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=Math.max(128,Math.round(1024*h/w));const ctx=canvas.getContext('2d'),map=new T.CanvasTexture(canvas);map.encoding=T.sRGBEncoding;map.anisotropy=4;
+  face.material=new T.MeshBasicMaterial({map:K.surfaceTexture(map,face),toneMapped:false});
+  const draw=()=>{ctx.fillStyle=INK;ctx.fillRect(0,0,canvas.width,canvas.height);const image=data.texture.image;if(image){const scale=Math.min(canvas.width/image.width,canvas.height/image.height),iw=image.width*scale,ih=image.height*scale;ctx.drawImage(image,(canvas.width-iw)/2,(canvas.height-ih)/2,iw,ih);}map.needsUpdate=true;face.material.map.needsUpdate=true;};data.redraw.push(draw);draw();
+  g.userData.print={role,path:'art/campaign/'+data.path,pixels:data.pixels,worldSize:[w,h],nativeAspectPreserved:true,existingFrame:true};g.userData.route=id;g.userData.mount={method:'Existing city billboard geometry, supports and colliders; approved raster fitted without cropping or stretching'};state.prints.push(g);c.displays.push(g);state.cityBillboards.push({name:g.name,route:id,world:g.position.toArray(),role});
+ }
  state.inspect=()=>({pending:state.pending,errors:state.errors.slice(),prints:state.prints.map(g=>({name:g.name,world:g.position.toArray(),rotationY:g.rotation.y,print:g.userData.print,wallOffset:g.userData.wallOffset,mount:g.userData.mount}))});
 }
 })(window.K);

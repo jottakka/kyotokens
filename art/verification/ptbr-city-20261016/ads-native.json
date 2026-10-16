@@ -1,0 +1,3789 @@
+{
+  "version": "20261016ptbr5",
+  "pending": 0,
+  "errors": [],
+  "routeFlyers": [
+    "city_home-kyoto",
+    "city_home-flypod",
+    "city_spawn-kyoto",
+    "city_spawn-flypod",
+    "city_market-kyoto",
+    "city_market-flypod",
+    "city_chinatown-kyoto",
+    "city_downtown-flypod",
+    "city_mission-kyoto",
+    "city_mission-flypod",
+    "city_marina-kyoto",
+    "city_pier-flypod",
+    "city_avenues-kyoto",
+    "city_park-flypod"
+  ],
+  "billboards": [
+    {
+      "name": "billboard_frame",
+      "route": "spawn",
+      "world": [
+        150,
+        0,
+        -64
+      ],
+      "role": "hero"
+    },
+    {
+      "name": "billboard_frame",
+      "route": "market",
+      "world": [
+        70,
+        0,
+        46
+      ],
+      "role": "ticket"
+    },
+    {
+      "name": "billboard_frame",
+      "route": "west",
+      "world": [
+        -260.4521160523268,
+        19.000000839233397,
+        -4
+      ],
+      "role": "hero"
+    },
+    {
+      "name": "billboard_frame",
+      "route": "north",
+      "world": [
+        89.10000038146973,
+        22.979998474121093,
+        -37
+      ],
+      "role": "ticket"
+    }
+  ],
+  "inspection": {
+    "pending": 0,
+    "errors": [],
+    "prints": [
+      {
+        "name": "stadium_kyoto_agent_billboard",
+        "world": [
+          195.20692328911522,
+          20.55,
+          108.39146143607206
+        ],
+        "rotationY": -2.8,
+        "print": {
+          "role": "hero",
+          "path": "art/campaign/kyoto-hero-generated.png",
+          "pixels": [
+            1672,
+            941
+          ],
+          "nativeInset": 1,
+          "worldSize": [
+            10,
+            5.62799043062201
+          ]
+        },
+        "mount": {
+          "crownTop": 17.4,
+          "paperBottom": 17.736004784688994,
+          "crownClearance": 0.33600478468899553,
+          "feet": [
+            {
+              "localX": -3.5,
+              "world": [
+                198.3506069323838,
+                0,
+                106.78558063381881
+              ],
+              "plateBottomY": 0,
+              "cornerGround": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "localX": 3.5,
+              "world": [
+                191.7550505477032,
+                0,
+                109.13049768491014
+              ],
+              "plateBottomY": 0,
+              "cornerGround": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "stadium_flypod_ticket",
+        "world": [
+          167.67390813923515,
+          3.6,
+          137.4060511437399
+        ],
+        "rotationY": -1.86,
+        "print": {
+          "role": "ticket",
+          "path": "art/campaign/flypod-ticket-generated.png",
+          "pixels": [
+            1983,
+            793
+          ],
+          "nativeInset": 0.935,
+          "worldSize": [
+            4.6,
+            1.8395360564800805
+          ]
+        },
+        "mount": {
+          "method": "Backer rear vertices ray-hit actual96segment stadium facade, including every facet junction across footprint; flat front plane0, paper back+.003",
+          "contacts": [
+            {
+              "x": -2.38,
+              "rearZ": -0.24458431355728294,
+              "wallWorld": [
+                168.5870851410745,
+                3.5999999999999996,
+                135.19464226030155
+              ],
+              "triangle": 9
+            },
+            {
+              "x": -2.18166667,
+              "rearZ": -0.23513486288095464,
+              "wallWorld": [
+                168.52146561816076,
+                3.5999999999999996,
+                135.38204418163522
+              ],
+              "triangle": 9
+            },
+            {
+              "x": -1.98333333,
+              "rearZ": -0.22568541172822165,
+              "wallWorld": [
+                168.4558460919385,
+                3.5999999999999996,
+                135.5694461124177
+              ],
+              "triangle": 9
+            },
+            {
+              "x": -1.785,
+              "rearZ": -0.21623596105192178,
+              "wallWorld": [
+                168.39022656902475,
+                3.5999999999999996,
+                135.75684803375137
+              ],
+              "triangle": 9
+            },
+            {
+              "x": -1.58666667,
+              "rearZ": -0.2067865103756219,
+              "wallWorld": [
+                168.324607046111,
+                3.5999999999999996,
+                135.944249955085
+              ],
+              "triangle": 9
+            },
+            {
+              "x": -1.38833333,
+              "rearZ": -0.1973370592228605,
+              "wallWorld": [
+                168.2589875198887,
+                3.5999999999999996,
+                136.1316518858675
+              ],
+              "triangle": 9
+            },
+            {
+              "x": -1.19,
+              "rearZ": -0.1878876085465606,
+              "wallWorld": [
+                168.19336799697498,
+                3.5999999999999996,
+                136.3190538072012
+              ],
+              "triangle": 9
+            },
+            {
+              "x": -0.99166667,
+              "rearZ": -0.17843815787031758,
+              "wallWorld": [
+                168.12774847406126,
+                3.5999999999999996,
+                136.50645572853483
+              ],
+              "triangle": 9
+            },
+            {
+              "x": -0.79333333,
+              "rearZ": -0.16898870671752775,
+              "wallWorld": [
+                168.06212894783897,
+                3.5999999999999996,
+                136.69385765931733
+              ],
+              "triangle": 9
+            },
+            {
+              "x": -0.73272414,
+              "rearZ": -0.1661010250802235,
+              "wallWorld": [
+                168.04207611003721,
+                3.5999999999999996,
+                136.75112629221343
+              ],
+              "triangle": 10
+            },
+            {
+              "x": -0.595,
+              "rearZ": -0.1680706754746666,
+              "wallWorld": [
+                168.00468654545608,
+                3.5999999999999996,
+                136.88369264813323
+              ],
+              "triangle": 10
+            },
+            {
+              "x": -0.39666667,
+              "rearZ": -0.17090712318582746,
+              "wallWorld": [
+                167.95084270333356,
+                3.5999999999999996,
+                137.07459837327
+              ],
+              "triangle": 10
+            },
+            {
+              "x": -0.19833333,
+              "rearZ": -0.1737435710400348,
+              "wallWorld": [
+                167.8969988584962,
+                3.5999999999999996,
+                137.26550410803225
+              ],
+              "triangle": 10
+            },
+            {
+              "x": 0,
+              "rearZ": -0.17658001875116724,
+              "wallWorld": [
+                167.8431550163737,
+                3.5999999999999996,
+                137.456409833169
+              ],
+              "triangle": 11
+            },
+            {
+              "x": 0.19833333,
+              "rearZ": -0.17941646646235654,
+              "wallWorld": [
+                167.78931117425117,
+                3.5999999999999996,
+                137.64731555830573
+              ],
+              "triangle": 11
+            },
+            {
+              "x": 0.39666667,
+              "rearZ": -0.18225291431650703,
+              "wallWorld": [
+                167.7354673294138,
+                3.5999999999999996,
+                137.83822129306802
+              ],
+              "triangle": 11
+            },
+            {
+              "x": 0.595,
+              "rearZ": -0.18508936202763948,
+              "wallWorld": [
+                167.68162348729126,
+                3.5999999999999996,
+                138.02912701820478
+              ],
+              "triangle": 11
+            },
+            {
+              "x": 0.79333333,
+              "rearZ": -0.18792580973882878,
+              "wallWorld": [
+                167.62777964516874,
+                3.5999999999999996,
+                138.22003274334153
+              ],
+              "triangle": 11
+            },
+            {
+              "x": 0.99166667,
+              "rearZ": -0.19076225759297927,
+              "wallWorld": [
+                167.57393580033138,
+                3.5999999999999996,
+                138.41093847810376
+              ],
+              "triangle": 11
+            },
+            {
+              "x": 1.19,
+              "rearZ": -0.19359870530416856,
+              "wallWorld": [
+                167.52009195820887,
+                3.5999999999999996,
+                138.60184420324055
+              ],
+              "triangle": 11
+            },
+            {
+              "x": 1.38833333,
+              "rearZ": -0.196435153015301,
+              "wallWorld": [
+                167.46624811608632,
+                3.5999999999999996,
+                138.7927499283773
+              ],
+              "triangle": 11
+            },
+            {
+              "x": 1.58666667,
+              "rearZ": -0.1992716008694515,
+              "wallWorld": [
+                167.41240427124896,
+                3.5999999999999996,
+                138.98365566313956
+              ],
+              "triangle": 11
+            },
+            {
+              "x": 1.785,
+              "rearZ": -0.2021080485806408,
+              "wallWorld": [
+                167.35856042912644,
+                3.5999999999999996,
+                139.1745613882763
+              ],
+              "triangle": 11
+            },
+            {
+              "x": 1.98333333,
+              "rearZ": -0.20494449629177325,
+              "wallWorld": [
+                167.3047165870039,
+                3.5999999999999996,
+                139.36546711341308
+              ],
+              "triangle": 11
+            },
+            {
+              "x": 1.99052238,
+              "rearZ": -0.2050473099170631,
+              "wallWorld": [
+                167.30276489250488,
+                3.5999999999999996,
+                139.37238693271175
+              ],
+              "triangle": 12
+            },
+            {
+              "x": 2.18166667,
+              "rearZ": -0.21964237935256392,
+              "wallWorld": [
+                167.26224158718819,
+                3.5999999999999996,
+                139.5597555997232
+              ],
+              "triangle": 12
+            },
+            {
+              "x": 2.38,
+              "rearZ": -0.23478637723354723,
+              "wallWorld": [
+                167.2201941784685,
+                3.5999999999999996,
+                139.75417130351448
+              ],
+              "triangle": 12
+            }
+          ],
+          "paperBackOffset": 0.003,
+          "tapeEndOffset": 0.0008
+        }
+      },
+      {
+        "name": "stadium_flypod_pole_banner",
+        "world": [
+          173.11933046751253,
+          0,
+          120.22457028294217
+        ],
+        "rotationY": -0.6792036732051034,
+        "print": {
+          "role": "seventh",
+          "path": "art/campaign/flypod-seventh-generated.png",
+          "pixels": [
+            768,
+            2048
+          ],
+          "nativeInset": 0.895,
+          "worldSize": [
+            1.5,
+            4
+          ]
+        },
+        "mount": {
+          "clamps": 4,
+          "clampRadius": 0.055,
+          "clampTube": 0.013,
+          "armHeight": [
+            1.64,
+            5.7
+          ],
+          "panelEdges": [
+            1.68,
+            5.68
+          ],
+          "method": "Four visible closed clamp rings enclose original arms and blank paper edges"
+        }
+      },
+      {
+        "name": "downtown_kyoto_agent_wanted",
+        "world": [
+          35.20718952451761,
+          1.7999999999999998,
+          -41.44428205490112
+        ],
+        "rotationY": 3.141592653589793,
+        "print": {
+          "role": "desk",
+          "path": "art/campaign/kyoto-wanted-frame-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "nativeInset": 0.928,
+          "worldSize": [
+            1.9,
+            2.8499999999999996
+          ],
+          "deskPhoto": {
+            "source": "art/campaign/kyoto-desk.png",
+            "pixels": [
+              1122,
+              1402
+            ],
+            "crop": false,
+            "stretch": false,
+            "matteColor": "#f1e6cf"
+          }
+        },
+        "wallOffset": 2.6,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.3249998092651367,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -1.1099999999999999,
+                -1.565
+              ],
+              "world": [
+                36.293590532161595,
+                0.21852668356682847,
+                -41.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                -1.1099999999999999,
+                0
+              ],
+              "world": [
+                36.317064651859,
+                1.7833506243679755,
+                -41.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                -1.1099999999999999,
+                1.565
+              ],
+              "world": [
+                36.3405387715564,
+                3.3481745651691224,
+                -41.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                0,
+                -1.565
+              ],
+              "world": [
+                35.183715404820205,
+                0.23517605919885276,
+                -41.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                35.20718952451761,
+                1.7999999999999998,
+                -41.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                0,
+                1.565
+              ],
+              "world": [
+                35.230663644215014,
+                3.3648239408011467,
+                -41.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                1.1099999999999999,
+                -1.565
+              ],
+              "world": [
+                34.073840277478816,
+                0.25182543483087705,
+                -41.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                1.1099999999999999,
+                0
+              ],
+              "world": [
+                34.09731439717622,
+                1.816649375632024,
+                -41.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                1.1099999999999999,
+                1.565
+              ],
+              "world": [
+                34.120788516873624,
+                3.381473316433171,
+                -41.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            35.20718952451761,
+            1.7999999999999998,
+            -41.44428205490112
+          ],
+          "placement": {
+            "name": "china",
+            "x": 37.80718952451761,
+            "y": 0.020000000596046452,
+            "z": -35.44428205490112,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              37.80718952451761,
+              0.020000000596046452,
+              -35.44428205490112,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "mission_flypod_lost_project",
+        "world": [
+          -71,
+          2,
+          128.33
+        ],
+        "rotationY": 4.71238898038469,
+        "print": {
+          "role": "lost",
+          "path": "art/campaign/flypod-lost-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "uvTrimEmptyMarginAtY": 1357,
+          "physicalTearoffs": 8,
+          "worldSize": [
+            1.7,
+            2.25283203125
+          ]
+        },
+        "wallOffset": 2.08,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.125,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -1.01,
+                -1.266416015625
+              ],
+              "world": [
+                -71,
+                0.7478476292152945,
+                127.30236973333318
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                -1.01,
+                0
+              ],
+              "world": [
+                -71,
+                2.01413953809786,
+                127.32009897838336
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                -1.01,
+                1.266416015625
+              ],
+              "world": [
+                -71,
+                3.280431446980425,
+                127.33782822343352
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                -1.266416015625
+              ],
+              "world": [
+                -71,
+                0.7337080911174345,
+                128.31227075494985
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                -71,
+                2,
+                128.33
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                1.266416015625
+              ],
+              "world": [
+                -71,
+                3.2662919088825655,
+                128.34772924505017
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                1.01,
+                -1.266416015625
+              ],
+              "world": [
+                -71,
+                0.7195685530195746,
+                129.3221717765665
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                1.01,
+                0
+              ],
+              "world": [
+                -71,
+                1.9858604619021398,
+                129.33990102161667
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                1.01,
+                1.266416015625
+              ],
+              "world": [
+                -71,
+                3.2521523707847058,
+                129.35763026666683
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            -71,
+            2,
+            128.33
+          ],
+          "placement": {
+            "name": "vic_a",
+            "x": -65,
+            "y": -0.12,
+            "z": 126.25,
+            "matrix": [
+              2.220446049250313e-16,
+              0,
+              -1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              2.220446049250313e-16,
+              0,
+              -65,
+              -0.12,
+              126.25,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "japantown_flypod_mochi",
+        "world": [
+          -124.5,
+          1.52,
+          -55.6
+        ],
+        "rotationY": -1.5707963267948966,
+        "print": {
+          "role": "mochi",
+          "path": "art/campaign/flypod-mochi-generated.png",
+          "pixels": [
+            1086,
+            1448
+          ],
+          "nativeInset": 1,
+          "worldSize": [
+            1.2,
+            1.5999999999999999
+          ]
+        },
+        "mount": {
+          "support": "Exterior board with four real brackets to existing MOCHI end-window upright posts",
+          "boardFrontLocalX": 15.5,
+          "boardRearLocalX": 15.525,
+          "boardLocalBounds": {
+            "u": [
+              1.86,
+              3.34
+            ],
+            "y": [
+              0.705,
+              2.365
+            ]
+          },
+          "framePostFrontLocalX": 15.585,
+          "glassPlaneLocalX": 15.9325,
+          "mullionFrontLocalX": 15.8875,
+          "shelvesFrontLocalX": 15.72,
+          "goodsFrontLocalX": 15.725,
+          "brackets": [
+            {
+              "framePostLocalU": 1.2933333333333334,
+              "postFrontWorldLocalX": 15.585,
+              "framePadRearLocalZ": -0.085,
+              "boardPadFrontLocalZ": -0.025,
+              "endpoints": [
+                [
+                  -1.3066666666666666,
+                  -0.66,
+                  -0.085
+                ],
+                [
+                  -0.68,
+                  -0.66,
+                  -0.033
+                ]
+              ]
+            },
+            {
+              "framePostLocalU": 1.2933333333333334,
+              "postFrontWorldLocalX": 15.585,
+              "framePadRearLocalZ": -0.085,
+              "boardPadFrontLocalZ": -0.025,
+              "endpoints": [
+                [
+                  -1.3066666666666666,
+                  0.66,
+                  -0.085
+                ],
+                [
+                  -0.68,
+                  0.66,
+                  -0.033
+                ]
+              ]
+            },
+            {
+              "framePostLocalU": 3.64,
+              "postFrontWorldLocalX": 15.585,
+              "framePadRearLocalZ": -0.085,
+              "boardPadFrontLocalZ": -0.025,
+              "endpoints": [
+                [
+                  1.04,
+                  -0.66,
+                  -0.085
+                ],
+                [
+                  0.68,
+                  -0.66,
+                  -0.033
+                ]
+              ]
+            },
+            {
+              "framePostLocalU": 3.64,
+              "postFrontWorldLocalX": 15.585,
+              "framePadRearLocalZ": -0.085,
+              "boardPadFrontLocalZ": -0.025,
+              "endpoints": [
+                [
+                  1.04,
+                  0.66,
+                  -0.085
+                ],
+                [
+                  0.68,
+                  0.66,
+                  -0.033
+                ]
+              ]
+            }
+          ],
+          "paperBackOffset": 0.003,
+          "counterTop": 0.685,
+          "paperBottom": 0.7200000000000001,
+          "counterClearance": 0.03500000000000003,
+          "boardCounterClearance": 0.019999999999999907,
+          "paperTop": 2.32,
+          "norenBottom": 2.3899999999999997,
+          "norenClearance": 0.06999999999999984,
+          "boardNorenClearance": 0.02499999999999991,
+          "tapeWallEndOffset": 0.0008
+        }
+      },
+      {
+        "name": "city_home-kyoto",
+        "world": [
+          211.1549999713898,
+          1.6,
+          246.45999994277955
+        ],
+        "rotationY": 1.5707963267948966,
+        "print": {
+          "role": "desk",
+          "path": "art/campaign/kyoto-wanted-frame-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "nativeInset": 0.928,
+          "worldSize": [
+            1.12,
+            1.6800000000000002
+          ],
+          "deskPhoto": {
+            "source": "art/campaign/kyoto-desk.png",
+            "pixels": [
+              1122,
+              1402
+            ],
+            "crop": false,
+            "stretch": false,
+            "matteColor": "#f1e6cf"
+          }
+        },
+        "wallOffset": 2.6,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.3749999999999716,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -0.7200000000000001,
+                -0.9800000000000001
+              ],
+              "world": [
+                211.15499997138977,
+                0.6114307665117912,
+                247.16818838563958
+              ],
+              "localPlane": -0.3749999999999716,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                -0.7200000000000001,
+                0
+              ],
+              "world": [
+                211.15499997138977,
+                1.5913602073585071,
+                247.1799481034016
+              ],
+              "localPlane": -0.3749999999999716,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                -0.7200000000000001,
+                0.9800000000000001
+              ],
+              "world": [
+                211.15499997138977,
+                2.571289648205223,
+                247.19170782116365
+              ],
+              "localPlane": -0.3749999999999716,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0,
+                -0.9800000000000001
+              ],
+              "world": [
+                211.15499997138977,
+                0.6200705591532841,
+                246.4482402250175
+              ],
+              "localPlane": -0.3749999999999716,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                211.15499997138977,
+                1.6,
+                246.45999994277955
+              ],
+              "localPlane": -0.3749999999999716,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0.9800000000000001
+              ],
+              "world": [
+                211.15499997138977,
+                2.579929440846716,
+                246.47175966054158
+              ],
+              "localPlane": -0.3749999999999716,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                -0.9800000000000001
+              ],
+              "world": [
+                211.15499997138977,
+                0.6287103517947771,
+                245.72829206439545
+              ],
+              "localPlane": -0.3749999999999716,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                0
+              ],
+              "world": [
+                211.15499997138977,
+                1.608639792641493,
+                245.74005178215748
+              ],
+              "localPlane": -0.3749999999999716,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                0.9800000000000001
+              ],
+              "world": [
+                211.15499997138977,
+                2.588569233488209,
+                245.7518114999195
+              ],
+              "localPlane": -0.3749999999999716,
+              "triangle": 12,
+              "material": "corner:wall"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            211.15499997138977,
+            1.6,
+            246.45999994277955
+          ],
+          "placement": {
+            "name": "corner",
+            "x": 205.15499997138977,
+            "y": 0.020000000596046452,
+            "z": 249.15499997138977,
+            "matrix": [
+              2.220446049250313e-16,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              -1,
+              0,
+              2.220446049250313e-16,
+              0,
+              205.15499997138977,
+              0.020000000596046452,
+              249.15499997138977,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "city_home-flypod",
+        "world": [
+          163.83724454792272,
+          4.80896236379519,
+          197
+        ],
+        "rotationY": 3.141592653589793,
+        "print": {
+          "role": "lost",
+          "path": "art/campaign/flypod-lost-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "uvTrimEmptyMarginAtY": 1357,
+          "physicalTearoffs": 8,
+          "worldSize": [
+            1.1,
+            1.45771484375
+          ]
+        },
+        "wallOffset": 2.6,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.125,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -0.7100000000000001,
+                -0.868857421875
+              ],
+              "world": [
+                164.55761946736953,
+                3.9486872944253477,
+                197
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                -0.7100000000000001,
+                0
+              ],
+              "world": [
+                164.54719342853616,
+                4.817482159316662,
+                197
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                -0.7100000000000001,
+                0.868857421875
+              ],
+              "world": [
+                164.5367673897028,
+                5.6862770242079765,
+                197
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0,
+                -0.868857421875
+              ],
+              "world": [
+                163.8476705867561,
+                3.9401674989038753,
+                197
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                163.83724454792272,
+                4.80896236379519,
+                197
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0.868857421875
+              ],
+              "world": [
+                163.82681850908935,
+                5.677757228686504,
+                197
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                -0.868857421875
+              ],
+              "world": [
+                163.13772170614266,
+                3.9316477033824033,
+                197
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                0
+              ],
+              "world": [
+                163.12729566730928,
+                4.800442568273717,
+                197
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                0.868857421875
+              ],
+              "world": [
+                163.1168696284759,
+                5.669237433165032,
+                197
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            163.83724454792272,
+            4.80896236379519,
+            197
+          ],
+          "placement": {
+            "name": "edw",
+            "x": 166.43724454792272,
+            "y": 3.08896236379519,
+            "z": 204,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              166.43724454792272,
+              3.08896236379519,
+              204,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "city_spawn-kyoto",
+        "world": [
+          86.50000038146973,
+          1.6,
+          -44.99999999999999
+        ],
+        "rotationY": 3.141592653589793,
+        "print": {
+          "role": "desk",
+          "path": "art/campaign/kyoto-wanted-frame-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "nativeInset": 0.928,
+          "worldSize": [
+            1.12,
+            1.6800000000000002
+          ],
+          "deskPhoto": {
+            "source": "art/campaign/kyoto-desk.png",
+            "pixels": [
+              1122,
+              1402
+            ],
+            "crop": false,
+            "stretch": false,
+            "matteColor": "#f1e6cf"
+          }
+        },
+        "wallOffset": 2.6,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.1250000000000071,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -0.7200000000000001,
+                -0.9800000000000001
+              ],
+              "world": [
+                87.20818882432978,
+                0.6114307665117912,
+                -45
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "brick:brick"
+            },
+            {
+              "localXY": [
+                -0.7200000000000001,
+                0
+              ],
+              "world": [
+                87.21994854209181,
+                1.5913602073585071,
+                -45
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "brick:brick"
+            },
+            {
+              "localXY": [
+                -0.7200000000000001,
+                0.9800000000000001
+              ],
+              "world": [
+                87.23170825985385,
+                2.571289648205223,
+                -45
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "brick:brick"
+            },
+            {
+              "localXY": [
+                0,
+                -0.9800000000000001
+              ],
+              "world": [
+                86.4882406637077,
+                0.6200705591532841,
+                -45
+              ],
+              "localPlane": -0.1250000000000071,
+              "triangle": 20,
+              "material": "brick:brick"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                86.50000038146973,
+                1.6,
+                -45
+              ],
+              "localPlane": -0.1250000000000071,
+              "triangle": 20,
+              "material": "brick:brick"
+            },
+            {
+              "localXY": [
+                0,
+                0.9800000000000001
+              ],
+              "world": [
+                86.51176009923176,
+                2.579929440846716,
+                -45
+              ],
+              "localPlane": -0.1250000000000071,
+              "triangle": 20,
+              "material": "brick:brick"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                -0.9800000000000001
+              ],
+              "world": [
+                85.76829250308562,
+                0.6287103517947771,
+                -45
+              ],
+              "localPlane": -0.1250000000000071,
+              "triangle": 20,
+              "material": "brick:brick"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                0
+              ],
+              "world": [
+                85.78005222084765,
+                1.608639792641493,
+                -45
+              ],
+              "localPlane": -0.1250000000000071,
+              "triangle": 20,
+              "material": "brick:brick"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                0.9800000000000001
+              ],
+              "world": [
+                85.79181193860968,
+                2.588569233488209,
+                -45
+              ],
+              "localPlane": -0.1250000000000071,
+              "triangle": 20,
+              "material": "brick:brick"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            86.50000038146973,
+            1.6,
+            -45
+          ],
+          "placement": {
+            "name": "brick",
+            "x": 89.10000038146973,
+            "y": -0.12,
+            "z": -37,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              89.10000038146973,
+              -0.12,
+              -37,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "city_spawn-flypod",
+        "world": [
+          147.3249997138977,
+          1.6362329099551547,
+          -8
+        ],
+        "rotationY": 3.141592653589793,
+        "print": {
+          "role": "lost",
+          "path": "art/campaign/flypod-lost-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "uvTrimEmptyMarginAtY": 1357,
+          "physicalTearoffs": 8,
+          "worldSize": [
+            1.1,
+            1.45771484375
+          ]
+        },
+        "wallOffset": 2.6,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.3250007629394531,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -0.7100000000000001,
+                -0.868857421875
+              ],
+              "world": [
+                148.04537463334452,
+                0.7759578405853127,
+                -8
+              ],
+              "localPlane": -0.3250007629394531,
+              "triangle": 40,
+              "material": "deco:stone"
+            },
+            {
+              "localXY": [
+                -0.7100000000000001,
+                0
+              ],
+              "world": [
+                148.03494859451115,
+                1.6447527054766267,
+                -8
+              ],
+              "localPlane": -0.3250007629394531,
+              "triangle": 40,
+              "material": "deco:stone"
+            },
+            {
+              "localXY": [
+                -0.7100000000000001,
+                0.868857421875
+              ],
+              "world": [
+                148.02452255567778,
+                2.5135475703679413,
+                -8
+              ],
+              "localPlane": -0.3250007629394531,
+              "triangle": 40,
+              "material": "deco:stone"
+            },
+            {
+              "localXY": [
+                0,
+                -0.868857421875
+              ],
+              "world": [
+                147.33542575273108,
+                0.7674380450638405,
+                -8
+              ],
+              "localPlane": -0.3250007629394531,
+              "triangle": 40,
+              "material": "deco:stone"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                147.3249997138977,
+                1.6362329099551545,
+                -8
+              ],
+              "localPlane": -0.3250007629394531,
+              "triangle": 40,
+              "material": "deco:stone"
+            },
+            {
+              "localXY": [
+                0,
+                0.868857421875
+              ],
+              "world": [
+                147.31457367506434,
+                2.505027774846469,
+                -8
+              ],
+              "localPlane": -0.3250007629394531,
+              "triangle": 40,
+              "material": "deco:stone"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                -0.868857421875
+              ],
+              "world": [
+                146.62547687211764,
+                0.7589182495423683,
+                -8
+              ],
+              "localPlane": -0.3250007629394531,
+              "triangle": 40,
+              "material": "deco:stone"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                0
+              ],
+              "world": [
+                146.61505083328427,
+                1.6277131144336823,
+                -8
+              ],
+              "localPlane": -0.3250007629394531,
+              "triangle": 40,
+              "material": "deco:stone"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                0.868857421875
+              ],
+              "world": [
+                146.6046247944509,
+                2.4965079793249965,
+                -8
+              ],
+              "localPlane": -0.3250007629394531,
+              "triangle": 40,
+              "material": "deco:stone"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            147.3249997138977,
+            1.6362329099551545,
+            -8
+          ],
+          "placement": {
+            "name": "deco",
+            "x": 150,
+            "y": 0.16623290995515477,
+            "z": 0,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1.144931639820619,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              150,
+              0.16623290995515477,
+              0,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "city_market-kyoto",
+        "world": [
+          93,
+          1.6,
+          66.9
+        ],
+        "rotationY": 1.5707963267948966,
+        "print": {
+          "role": "desk",
+          "path": "art/campaign/kyoto-wanted-frame-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "nativeInset": 0.928,
+          "worldSize": [
+            1.12,
+            1.6800000000000002
+          ],
+          "deskPhoto": {
+            "source": "art/campaign/kyoto-desk.png",
+            "pixels": [
+              1122,
+              1402
+            ],
+            "crop": false,
+            "stretch": false,
+            "matteColor": "#f1e6cf"
+          }
+        },
+        "wallOffset": 2.6,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.125,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -0.7200000000000001,
+                -0.9800000000000001
+              ],
+              "world": [
+                93,
+                0.6114307665117912,
+                67.60818844286005
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                -0.7200000000000001,
+                0
+              ],
+              "world": [
+                93,
+                1.5913602073585071,
+                67.61994816062209
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                -0.7200000000000001,
+                0.9800000000000001
+              ],
+              "world": [
+                93,
+                2.571289648205223,
+                67.63170787838412
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0,
+                -0.9800000000000001
+              ],
+              "world": [
+                93,
+                0.6200705591532841,
+                66.88824028223797
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                93,
+                1.6,
+                66.9
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0.9800000000000001
+              ],
+              "world": [
+                93,
+                2.579929440846716,
+                66.91175971776204
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                -0.9800000000000001
+              ],
+              "world": [
+                93,
+                0.6287103517947771,
+                66.16829212161589
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                0
+              ],
+              "world": [
+                93,
+                1.608639792641493,
+                66.18005183937792
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                0.9800000000000001
+              ],
+              "world": [
+                93,
+                2.588569233488209,
+                66.19181155713996
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            93,
+            1.6,
+            66.9
+          ],
+          "placement": {
+            "name": "edw",
+            "x": 86,
+            "y": -0.12,
+            "z": 69.5,
+            "matrix": [
+              2.220446049250313e-16,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              -1,
+              0,
+              2.220446049250313e-16,
+              0,
+              86,
+              -0.12,
+              69.5,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "city_market-flypod",
+        "world": [
+          52.96271342220255,
+          1.6,
+          78.98499989509583
+        ],
+        "rotationY": 3.141592653589793,
+        "print": {
+          "role": "lost",
+          "path": "art/campaign/flypod-lost-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "uvTrimEmptyMarginAtY": 1357,
+          "physicalTearoffs": 8,
+          "worldSize": [
+            1.1,
+            1.45771484375
+          ]
+        },
+        "wallOffset": 2.525889520645142,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.1550002098083496,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -0.7100000000000001,
+                -0.868857421875
+              ],
+              "world": [
+                53.68308834164935,
+                0.7397249306301581,
+                78.98499989509583
+              ],
+              "localPlane": -0.1550002098083496,
+              "triangle": 20,
+              "material": "vic_c:wall"
+            },
+            {
+              "localXY": [
+                -0.7100000000000001,
+                0
+              ],
+              "world": [
+                53.672662302815986,
+                1.608519795521472,
+                78.98499989509583
+              ],
+              "localPlane": -0.1550002098083496,
+              "triangle": 20,
+              "material": "vic_c:wall"
+            },
+            {
+              "localXY": [
+                -0.7100000000000001,
+                0.868857421875
+              ],
+              "world": [
+                53.66223626398262,
+                2.4773146604127865,
+                78.98499989509583
+              ],
+              "localPlane": -0.1550002098083496,
+              "triangle": 20,
+              "material": "vic_c:wall"
+            },
+            {
+              "localXY": [
+                0,
+                -0.868857421875
+              ],
+              "world": [
+                52.97313946103591,
+                0.7312051351086859,
+                78.98499989509583
+              ],
+              "localPlane": -0.1550002098083496,
+              "triangle": 20,
+              "material": "vic_c:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                52.96271342220255,
+                1.6,
+                78.98499989509583
+              ],
+              "localPlane": -0.1550002098083496,
+              "triangle": 20,
+              "material": "vic_c:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0.868857421875
+              ],
+              "world": [
+                52.95228738336918,
+                2.468794864891314,
+                78.98499989509583
+              ],
+              "localPlane": -0.1550002098083496,
+              "triangle": 20,
+              "material": "vic_c:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                -0.868857421875
+              ],
+              "world": [
+                52.263190580422474,
+                0.7226853395872137,
+                78.98499989509583
+              ],
+              "localPlane": -0.1550002098083496,
+              "triangle": 20,
+              "material": "vic_c:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                0
+              ],
+              "world": [
+                52.25276454158911,
+                1.5914802044785277,
+                78.98499989509583
+              ],
+              "localPlane": -0.1550002098083496,
+              "triangle": 20,
+              "material": "vic_c:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                0.868857421875
+              ],
+              "world": [
+                52.24233850275574,
+                2.460275069369842,
+                78.98499989509583
+              ],
+              "localPlane": -0.1550002098083496,
+              "triangle": 20,
+              "material": "vic_c:wall"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            52.96271342220255,
+            1.6,
+            78.98499989509583
+          ],
+          "placement": {
+            "name": "vic_c",
+            "x": 55.37271339359232,
+            "y": -0.12,
+            "z": 84.98499989509583,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              55.37271339359232,
+              -0.12,
+              84.98499989509583,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "city_chinatown-kyoto",
+        "world": [
+          -13,
+          16.32860688,
+          -47.9
+        ],
+        "rotationY": 4.71238898038469,
+        "print": {
+          "role": "desk",
+          "path": "art/campaign/kyoto-wanted-frame-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "nativeInset": 0.928,
+          "worldSize": [
+            1.12,
+            1.6800000000000002
+          ],
+          "deskPhoto": {
+            "source": "art/campaign/kyoto-desk.png",
+            "pixels": [
+              1122,
+              1402
+            ],
+            "crop": false,
+            "stretch": false,
+            "matteColor": "#f1e6cf"
+          }
+        },
+        "wallOffset": 2.6,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.125,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -0.7200000000000001,
+                -0.9800000000000001
+              ],
+              "world": [
+                -13,
+                15.34003764651179,
+                -48.60818844286004
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                -0.7200000000000001,
+                0
+              ],
+              "world": [
+                -13,
+                16.319967087358506,
+                -48.61994816062207
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                -0.7200000000000001,
+                0.9800000000000001
+              ],
+              "world": [
+                -13,
+                17.29989652820522,
+                -48.631707878384105
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0,
+                -0.9800000000000001
+              ],
+              "world": [
+                -13,
+                15.348677439153283,
+                -47.888240282237966
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                -13,
+                16.32860688,
+                -47.9
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0.9800000000000001
+              ],
+              "world": [
+                -13,
+                17.308536320846716,
+                -47.91175971776203
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                -0.9800000000000001
+              ],
+              "world": [
+                -13,
+                15.357317231794775,
+                -47.16829212161589
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                0
+              ],
+              "world": [
+                -13,
+                16.33724667264149,
+                -47.180051839377924
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                0.9800000000000001
+              ],
+              "world": [
+                -13,
+                17.31717611348821,
+                -47.19181155713996
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "edw:wall"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            -13,
+            16.32860688,
+            -47.9
+          ],
+          "placement": {
+            "name": "edw",
+            "x": -6,
+            "y": 14.60860688,
+            "z": -50.5,
+            "matrix": [
+              2.220446049250313e-16,
+              0,
+              -1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              2.220446049250313e-16,
+              0,
+              -6,
+              14.60860688,
+              -50.5,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "city_downtown-flypod",
+        "world": [
+          36.17579818940613,
+          1.6,
+          -101.44428205490112
+        ],
+        "rotationY": 3.141592653589793,
+        "print": {
+          "role": "lost",
+          "path": "art/campaign/flypod-lost-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "uvTrimEmptyMarginAtY": 1357,
+          "physicalTearoffs": 8,
+          "worldSize": [
+            1.1,
+            1.45771484375
+          ]
+        },
+        "wallOffset": 2.6,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.3249998092651367,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -0.7100000000000001,
+                -0.868857421875
+              ],
+              "world": [
+                36.896173108852935,
+                0.7397249306301581,
+                -101.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                -0.7100000000000001,
+                0
+              ],
+              "world": [
+                36.88574707001957,
+                1.608519795521472,
+                -101.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                -0.7100000000000001,
+                0.868857421875
+              ],
+              "world": [
+                36.8753210311862,
+                2.4773146604127865,
+                -101.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                0,
+                -0.868857421875
+              ],
+              "world": [
+                36.186224228239496,
+                0.7312051351086859,
+                -101.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                36.17579818940613,
+                1.6,
+                -101.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0.868857421875
+              ],
+              "world": [
+                36.165372150572765,
+                2.468794864891314,
+                -101.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                -0.868857421875
+              ],
+              "world": [
+                35.47627534762606,
+                0.7226853395872137,
+                -101.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                0
+              ],
+              "world": [
+                35.46584930879269,
+                1.5914802044785277,
+                -101.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                0.868857421875
+              ],
+              "world": [
+                35.455423269959326,
+                2.460275069369842,
+                -101.44428205490112
+              ],
+              "localPlane": -0.3249998092651367,
+              "triangle": 20,
+              "material": "china:wall"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            36.17579818940613,
+            1.6,
+            -101.44428205490112
+          ],
+          "placement": {
+            "name": "china",
+            "x": 38.77579818940613,
+            "y": 0.020000000596046452,
+            "z": -95.44428205490112,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              38.77579818940613,
+              0.020000000596046452,
+              -95.44428205490112,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "city_mission-kyoto",
+        "world": [
+          -13.35112656126432,
+          1.6,
+          139.00000000000003
+        ],
+        "rotationY": 3.141592653589793,
+        "print": {
+          "role": "desk",
+          "path": "art/campaign/kyoto-wanted-frame-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "nativeInset": 0.928,
+          "worldSize": [
+            1.12,
+            1.6800000000000002
+          ],
+          "deskPhoto": {
+            "source": "art/campaign/kyoto-desk.png",
+            "pixels": [
+              1122,
+              1402
+            ],
+            "crop": false,
+            "stretch": false,
+            "matteColor": "#f1e6cf"
+          }
+        },
+        "wallOffset": 2.37,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.12500000000002842,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -0.7200000000000001,
+                -0.9800000000000001
+              ],
+              "world": [
+                -12.642938118404274,
+                0.6114307665117912,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                -0.7200000000000001,
+                0
+              ],
+              "world": [
+                -12.631178400642241,
+                1.5913602073585071,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                -0.7200000000000001,
+                0.9800000000000001
+              ],
+              "world": [
+                -12.61941868288021,
+                2.571289648205223,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                -0.9800000000000001
+              ],
+              "world": [
+                -13.362886279026352,
+                0.6200705591532841,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                -13.35112656126432,
+                1.6,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0.9800000000000001
+              ],
+              "world": [
+                -13.339366843502287,
+                2.579929440846716,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                -0.9800000000000001
+              ],
+              "world": [
+                -14.082834439648428,
+                0.6287103517947771,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                0
+              ],
+              "world": [
+                -14.071074721886397,
+                1.608639792641493,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                0.9800000000000001
+              ],
+              "world": [
+                -14.059315004124365,
+                2.588569233488209,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            -13.35112656126432,
+            1.6,
+            139
+          ],
+          "placement": {
+            "name": "vic_a",
+            "x": -10.98112656126432,
+            "y": -0.12,
+            "z": 145,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              -10.98112656126432,
+              -0.12,
+              145,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "city_mission-flypod",
+        "world": [
+          -80.88119648591079,
+          1.681684292135711,
+          198.99999999999997
+        ],
+        "rotationY": 3.141592653589793,
+        "print": {
+          "role": "lost",
+          "path": "art/campaign/flypod-lost-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "uvTrimEmptyMarginAtY": 1357,
+          "physicalTearoffs": 8,
+          "worldSize": [
+            1.1,
+            1.45771484375
+          ]
+        },
+        "wallOffset": 2.3800000000000003,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.12499999999997158,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -0.7100000000000001,
+                -0.868857421875
+              ],
+              "world": [
+                -80.160821566464,
+                0.8214092227658689,
+                199
+              ],
+              "localPlane": -0.12499999999997158,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                -0.7100000000000001,
+                0
+              ],
+              "world": [
+                -80.17124760529735,
+                1.6902040876571833,
+                199
+              ],
+              "localPlane": -0.12499999999997158,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                -0.7100000000000001,
+                0.868857421875
+              ],
+              "world": [
+                -80.18167364413071,
+                2.5589989525484973,
+                199
+              ],
+              "localPlane": -0.12499999999997158,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                -0.868857421875
+              ],
+              "world": [
+                -80.87077044707743,
+                0.8128894272443967,
+                199
+              ],
+              "localPlane": -0.12499999999997158,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                -80.88119648591079,
+                1.681684292135711,
+                199
+              ],
+              "localPlane": -0.12499999999997158,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0.868857421875
+              ],
+              "world": [
+                -80.89162252474415,
+                2.5504791570270253,
+                199
+              ],
+              "localPlane": -0.12499999999997158,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                -0.868857421875
+              ],
+              "world": [
+                -81.58071932769086,
+                0.8043696317229245,
+                199
+              ],
+              "localPlane": -0.12499999999997158,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                0
+              ],
+              "world": [
+                -81.59114536652423,
+                1.673164496614239,
+                199
+              ],
+              "localPlane": -0.12499999999997158,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                0.868857421875
+              ],
+              "world": [
+                -81.60157140535759,
+                2.541959361505553,
+                199
+              ],
+              "localPlane": -0.12499999999997158,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            -80.88119648591079,
+            1.681684292135711,
+            199
+          ],
+          "placement": {
+            "name": "vic_a",
+            "x": -78.5011964859108,
+            "y": -0.03831570786428895,
+            "z": 205,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              -78.5011964859108,
+              -0.03831570786428895,
+              205,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "city_marina-kyoto",
+        "world": [
+          -141.8284416552769,
+          13.112360982629134,
+          -119
+        ],
+        "rotationY": 6.283185307179586,
+        "print": {
+          "role": "desk",
+          "path": "art/campaign/kyoto-wanted-frame-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "nativeInset": 0.928,
+          "worldSize": [
+            1.12,
+            1.6800000000000002
+          ],
+          "deskPhoto": {
+            "source": "art/campaign/kyoto-desk.png",
+            "pixels": [
+              1122,
+              1402
+            ],
+            "crop": false,
+            "stretch": false,
+            "matteColor": "#f1e6cf"
+          }
+        },
+        "wallOffset": 2.37,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.125,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -0.7200000000000001,
+                -0.9800000000000001
+              ],
+              "world": [
+                -142.53663009813692,
+                12.123791749140926,
+                -119
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                -0.7200000000000001,
+                0
+              ],
+              "world": [
+                -142.54838981589896,
+                13.103721189987642,
+                -119
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                -0.7200000000000001,
+                0.9800000000000001
+              ],
+              "world": [
+                -142.560149533661,
+                14.083650630834358,
+                -119
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                -0.9800000000000001
+              ],
+              "world": [
+                -141.81668193751486,
+                12.132431541782418,
+                -119
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                -141.8284416552769,
+                13.112360982629134,
+                -119
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0.9800000000000001
+              ],
+              "world": [
+                -141.84020137303892,
+                14.09229042347585,
+                -119
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                -0.9800000000000001
+              ],
+              "world": [
+                -141.0967337768928,
+                12.141071334423911,
+                -119
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                0
+              ],
+              "world": [
+                -141.10849349465482,
+                13.121000775270627,
+                -119
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                0.9800000000000001
+              ],
+              "world": [
+                -141.12025321241686,
+                14.100930216117343,
+                -119
+              ],
+              "localPlane": -0.125,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            -141.8284416552769,
+            13.112360982629134,
+            -119
+          ],
+          "placement": {
+            "name": "vic_a",
+            "x": -144.1984416552769,
+            "y": 11.392360982629134,
+            "z": -125,
+            "matrix": [
+              -1,
+              0,
+              -1.2246467991473532e-16,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1.2246467991473532e-16,
+              0,
+              -1,
+              0,
+              -144.1984416552769,
+              11.392360982629134,
+              -125,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "city_pier-flypod",
+        "world": [
+          84,
+          1.6,
+          -157.30499997138978
+        ],
+        "rotationY": 4.71238898038469,
+        "print": {
+          "role": "lost",
+          "path": "art/campaign/flypod-lost-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "uvTrimEmptyMarginAtY": 1357,
+          "physicalTearoffs": 8,
+          "worldSize": [
+            1.1,
+            1.45771484375
+          ]
+        },
+        "wallOffset": 2.6,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.375,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -0.7100000000000001,
+                -0.868857421875
+              ],
+              "world": [
+                84,
+                0.7397249306301581,
+                -158.0253748908366
+              ],
+              "localPlane": -0.375,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                -0.7100000000000001,
+                0
+              ],
+              "world": [
+                84,
+                1.608519795521472,
+                -158.01494885200322
+              ],
+              "localPlane": -0.375,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                -0.7100000000000001,
+                0.868857421875
+              ],
+              "world": [
+                84,
+                2.4773146604127865,
+                -158.00452281316984
+              ],
+              "localPlane": -0.375,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0,
+                -0.868857421875
+              ],
+              "world": [
+                84,
+                0.7312051351086859,
+                -157.31542601022315
+              ],
+              "localPlane": -0.375,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                84,
+                1.6,
+                -157.30499997138978
+              ],
+              "localPlane": -0.375,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0.868857421875
+              ],
+              "world": [
+                84,
+                2.468794864891314,
+                -157.2945739325564
+              ],
+              "localPlane": -0.375,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                -0.868857421875
+              ],
+              "world": [
+                84,
+                0.7226853395872137,
+                -156.6054771296097
+              ],
+              "localPlane": -0.375,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                0
+              ],
+              "world": [
+                84,
+                1.5914802044785277,
+                -156.59505109077634
+              ],
+              "localPlane": -0.375,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                0.868857421875
+              ],
+              "world": [
+                84,
+                2.460275069369842,
+                -156.58462505194296
+              ],
+              "localPlane": -0.375,
+              "triangle": 12,
+              "material": "corner:wall"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            84,
+            1.6,
+            -157.30499997138978
+          ],
+          "placement": {
+            "name": "corner",
+            "x": 90,
+            "y": 0.020000000596046452,
+            "z": -160,
+            "matrix": [
+              2.220446049250313e-16,
+              0,
+              -1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              2.220446049250313e-16,
+              0,
+              90,
+              0.020000000596046452,
+              -160,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "city_avenues-kyoto",
+        "world": [
+          -397.5400000572205,
+          1.6,
+          18.845000028610233
+        ],
+        "rotationY": 3.141592653589793,
+        "print": {
+          "role": "desk",
+          "path": "art/campaign/kyoto-wanted-frame-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "nativeInset": 0.928,
+          "worldSize": [
+            1.12,
+            1.6800000000000002
+          ],
+          "deskPhoto": {
+            "source": "art/campaign/kyoto-desk.png",
+            "pixels": [
+              1122,
+              1402
+            ],
+            "crop": false,
+            "stretch": false,
+            "matteColor": "#f1e6cf"
+          }
+        },
+        "wallOffset": 2.6,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.37500000000000355,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -0.7200000000000001,
+                -0.9800000000000001
+              ],
+              "world": [
+                -396.83181161436045,
+                0.6114307665117912,
+                18.84500002861023
+              ],
+              "localPlane": -0.37500000000000355,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                -0.7200000000000001,
+                0
+              ],
+              "world": [
+                -396.8200518965984,
+                1.5913602073585071,
+                18.84500002861023
+              ],
+              "localPlane": -0.37500000000000355,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                -0.7200000000000001,
+                0.9800000000000001
+              ],
+              "world": [
+                -396.8082921788364,
+                2.571289648205223,
+                18.84500002861023
+              ],
+              "localPlane": -0.37500000000000355,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0,
+                -0.9800000000000001
+              ],
+              "world": [
+                -397.5517597749825,
+                0.6200705591532841,
+                18.84500002861023
+              ],
+              "localPlane": -0.37500000000000355,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                -397.5400000572205,
+                1.6,
+                18.84500002861023
+              ],
+              "localPlane": -0.37500000000000355,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0.9800000000000001
+              ],
+              "world": [
+                -397.5282403394585,
+                2.579929440846716,
+                18.84500002861023
+              ],
+              "localPlane": -0.37500000000000355,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                -0.9800000000000001
+              ],
+              "world": [
+                -398.2717079356046,
+                0.6287103517947771,
+                18.84500002861023
+              ],
+              "localPlane": -0.37500000000000355,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                0
+              ],
+              "world": [
+                -398.2599482178426,
+                1.608639792641493,
+                18.84500002861023
+              ],
+              "localPlane": -0.37500000000000355,
+              "triangle": 12,
+              "material": "corner:wall"
+            },
+            {
+              "localXY": [
+                0.7200000000000001,
+                0.9800000000000001
+              ],
+              "world": [
+                -398.2481885000805,
+                2.588569233488209,
+                18.84500002861023
+              ],
+              "localPlane": -0.37500000000000355,
+              "triangle": 12,
+              "material": "corner:wall"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            -397.5400000572205,
+            1.6,
+            18.84500002861023
+          ],
+          "placement": {
+            "name": "corner",
+            "x": -394.84500002861023,
+            "y": 0.020000000596046452,
+            "z": 24.84500002861023,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              -394.84500002861023,
+              0.020000000596046452,
+              24.84500002861023,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "city_park-flypod",
+        "world": [
+          -152.83573547968106,
+          1.6,
+          139.00000000000003
+        ],
+        "rotationY": 3.141592653589793,
+        "print": {
+          "role": "lost",
+          "path": "art/campaign/flypod-lost-generated.png",
+          "pixels": [
+            1024,
+            1536
+          ],
+          "uvTrimEmptyMarginAtY": 1357,
+          "physicalTearoffs": 8,
+          "worldSize": [
+            1.1,
+            1.45771484375
+          ]
+        },
+        "wallOffset": 2.3800000000000003,
+        "mount": {
+          "method": "Exact runtime kit wall triangles transformed by original instance matrix; full rotated sheet+tape footprint",
+          "previousRootSignedGap": 0.12500000000002842,
+          "paperBackOffset": 0.003,
+          "tapeWallEndOffset": 0.0008,
+          "samples": [
+            {
+              "localXY": [
+                -0.7100000000000001,
+                -0.868857421875
+              ],
+              "world": [
+                -152.11536056023425,
+                0.7397249306301581,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                -0.7100000000000001,
+                0
+              ],
+              "world": [
+                -152.12578659906762,
+                1.608519795521472,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                -0.7100000000000001,
+                0.868857421875
+              ],
+              "world": [
+                -152.136212637901,
+                2.4773146604127865,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                -0.868857421875
+              ],
+              "world": [
+                -152.8253094408477,
+                0.7312051351086859,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0
+              ],
+              "world": [
+                -152.83573547968106,
+                1.6,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0,
+                0.868857421875
+              ],
+              "world": [
+                -152.84616151851444,
+                2.468794864891314,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                -0.868857421875
+              ],
+              "world": [
+                -153.53525832146113,
+                0.7226853395872137,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                0
+              ],
+              "world": [
+                -153.5456843602945,
+                1.5914802044785277,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            },
+            {
+              "localXY": [
+                0.7100000000000001,
+                0.868857421875
+              ],
+              "world": [
+                -153.55611039912787,
+                2.460275069369842,
+                139
+              ],
+              "localPlane": -0.12500000000002842,
+              "triangle": 20,
+              "material": "vic_a:wall"
+            }
+          ],
+          "facadeWorldPlanePoint": [
+            -152.83573547968106,
+            1.6,
+            139
+          ],
+          "placement": {
+            "name": "vic_a",
+            "x": -150.45573547968107,
+            "y": -0.12,
+            "z": 145,
+            "matrix": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              -150.45573547968107,
+              -0.12,
+              145,
+              1
+            ]
+          }
+        }
+      },
+      {
+        "name": "billboard_frame",
+        "world": [
+          150,
+          0,
+          -64
+        ],
+        "rotationY": 0,
+        "print": {
+          "role": "hero",
+          "path": "art/campaign/kyoto-hero-generated.png",
+          "pixels": [
+            1672,
+            941
+          ],
+          "worldSize": [
+            16,
+            9
+          ],
+          "nativeAspectPreserved": true,
+          "existingFrame": true
+        },
+        "mount": {
+          "method": "Existing city billboard geometry, supports and colliders; approved raster fitted without cropping or stretching"
+        }
+      },
+      {
+        "name": "billboard_frame",
+        "world": [
+          70,
+          0,
+          46
+        ],
+        "rotationY": 3.141592653589793,
+        "print": {
+          "role": "ticket",
+          "path": "art/campaign/flypod-ticket-generated.png",
+          "pixels": [
+            1983,
+            793
+          ],
+          "worldSize": [
+            16,
+            9
+          ],
+          "nativeAspectPreserved": true,
+          "existingFrame": true
+        },
+        "mount": {
+          "method": "Existing city billboard geometry, supports and colliders; approved raster fitted without cropping or stretching"
+        }
+      },
+      {
+        "name": "billboard_frame",
+        "world": [
+          -260.4521160523268,
+          19.000000839233397,
+          -4
+        ],
+        "rotationY": 3.141592653589793,
+        "print": {
+          "role": "hero",
+          "path": "art/campaign/kyoto-hero-generated.png",
+          "pixels": [
+            1672,
+            941
+          ],
+          "worldSize": [
+            16,
+            9
+          ],
+          "nativeAspectPreserved": true,
+          "existingFrame": true
+        },
+        "mount": {
+          "method": "Existing city billboard geometry, supports and colliders; approved raster fitted without cropping or stretching"
+        }
+      },
+      {
+        "name": "billboard_frame",
+        "world": [
+          89.10000038146973,
+          22.979998474121093,
+          -37
+        ],
+        "rotationY": 0,
+        "print": {
+          "role": "ticket",
+          "path": "art/campaign/flypod-ticket-generated.png",
+          "pixels": [
+            1983,
+            793
+          ],
+          "worldSize": [
+            16,
+            9
+          ],
+          "nativeAspectPreserved": true,
+          "existingFrame": true
+        },
+        "mount": {
+          "method": "Existing city billboard geometry, supports and colliders; approved raster fitted without cropping or stretching"
+        }
+      }
+    ]
+  },
+  "textures": {
+    "hero": {
+      "path": "kyoto-hero-generated.png",
+      "width": 1672,
+      "height": 941
+    },
+    "desk": {
+      "path": "kyoto-wanted-frame-generated.png",
+      "width": 1024,
+      "height": 1536
+    },
+    "ticket": {
+      "path": "flypod-ticket-generated.png",
+      "width": 1983,
+      "height": 793
+    },
+    "lost": {
+      "path": "flypod-lost-generated.png",
+      "width": 1024,
+      "height": 1536
+    },
+    "seventh": {
+      "path": "flypod-seventh-generated.png",
+      "width": 768,
+      "height": 2048
+    },
+    "mochi": {
+      "path": "flypod-mochi-generated.png",
+      "width": 1086,
+      "height": 1448
+    }
+  }
+}

@@ -54,3 +54,33 @@ Acceptance: (1) no cream chest wedge or scarf-like block; clean readable necklin
 Local result: removed the high-contrast cream vertex-color wedge and book badge; Dario now wears a plain softer navy shirt with the existing tan trousers/brown shoes. No body geometry, rig, face or encounter logic changed. The final source is `749820cd961a6d98ac8f31d3cd1af5888c105f8809144b50775a7c9a6875713a`, cache version `20261014dario8`. Seven native views independently accepted; all 14 existing interaction checks pass and the current browser console is empty. Sam and Elon retain their previous styling. Published as v34 (`1792014237-71c5`) at the same URL, 186 files (2 changed, 184 unchanged). Downloaded source exactly matches the local bytes; served index contains the exact local HTML and all 29 new cache tokens. Publication evidence is in `art/verification/dario-rework-20261014/published-v34-checks.json`.
 
 Final state: local preview restored to title with version `20261014dario8`, freeze false and no review camera. Fresh v34 public viewer still reports its loading timeout; screenshot saved. Source, local visuals/interactions and published byte readback are verified, hosted playback is not. Clothing correction is complete and committed separately; unrelated `teaser/` remains untouched.
+
+
+## Active — Brazilian Portuguese and city campaign visibility (2026-10-16)
+
+Scope: add an English/Brazilian Portuguese language choice for player-facing UI, controls, menus, objectives, dialogue and dynamically painted text. Inspect the existing Kyoto Agent/Flypod campaign assets and native placements, then repair missing distribution/visibility with the approved artwork. Preserve gameplay, character assets and unrelated teaser work. Use the existing publication URL and local commits under the prior authorization.
+
+Acceptance checks:
+1. PT-BR covers title/pause/end, HUD and controls, map/albums, quests/abilities/dialogue, loading/accessibility; language selection persists and English can be restored.
+2. Existing campaign art loads without missing assets; Kyoto Agent and Flypod ads/flyers are physically placed and visible on normal city routes, with native screenshots and placement/texture evidence.
+3. Gameplay checks remain functional, no unexpected runtime errors, desktop/mobile labels fit, and no change to model assets or movement pace.
+4. Document what happened to the campaign, verify published bytes and keep commits scoped.
+
+Bound: two implementation/verification passes, then reassess specific remaining failures; do not weaken acceptance. Current finding: six campaign print placements still exist; visibility and distribution need live inspection.
+
+Local implementation and verification complete; publication awaits action-time confirmation under the latest user-supplied AGENTS.md.
+
+| Check | Verdict | Evidence |
+| --- | --- | --- |
+| PT-BR UI, persistent choice and English restoration | PASS in sampled title/pause/results, map, photos, family, abilities, HUD and Flypod flow | Desktop/mobile JPGs; `localization-checks.json`; `final-preview.json` |
+| Original art loads and distributed physical campaign | PASS: 24 prints = 6 originals + 14 new supported-facade flyers + 4 existing billboard faces | `ads-native.json`, `ads-checks.json`, both flyer street/detail views and billboard detail views |
+| Behavior and layout | PASS: 14 CEO checks; one full Flypod pickup/delivery/install with 1,000-token reward; 60 Hz actual walk 16/sprint 22.08; phone 390x844 labels fit; clean final console | `ceos-checks.json`, `flypod-delivery-checks.json`, `movement-60hz.json`, `mobile-*.jpg`, `browser-console.json` |
+| Preserve assets, scoped commit and publication readback | Local preservation PASS; publication PENDING | Original six campaign rasters and hoodie byte-equal to HEAD; `source-checks.json`; deployment patch prepared outside checkout |
+
+Final code version: `20261016ptbr5`; 680+ dictionary entries, canonical per-node/attribute source tracking, explicit display setters and text-texture redraw. The independent reviewer found two P2s (ambiguous reverse lookup and per-frame quest DOM replacement); both were fixed and independently accepted. Existing CEO and delivery evidence was obtained on ptbr4 with the same corrected runtime/display code; ptbr5 adds catalog corrections and selects a western existing billboard frame. Final title, mobile screens, movement, ads/assets and console were checked on ptbr5. No gameplay movement constants or model assets changed.
+
+Diagnosis: the six old prints were never removed. Three were at Oracle Park, with one flyer each downtown, Mission and Japantown. Ordinary 180-unit culling plus this sparse clustering made them easy to miss. Fourteen new paper placements have nine actual facade-triangle contacts each; all image inputs load, with zero pending/error. Four existing frames retain their geometry/supports/colliders and fit the approved original art without stretching or cropping.
+
+Limits: the original raster ads remain in English. Billboard visibility depends on buildings and viewing angle; flyer and Market billboard street views use the normal camera, while billboard detail views use staged cameras. Sampled UI coverage is verified, not an exhaustive walkthrough of every random line. No hosted change or new hosted playback claim has been made. Latest AGENTS.md requires confirmation immediately before publication, superseding earlier blanket deployment authorization.
+
+Outputs: `art/verification/ptbr-city-20261016/`; runtime patch and old/new SHA manifest at `/Users/fjll/Documents/Codex/2026-10-14/kyotokens-quality-evidence/deployment-v35/` (21 runtime files, expected hosted total 188). The local preview is restored to the normal title with PT-BR persisted, freeze false and no review camera. Unrelated `teaser/` remains untouched. Next: confirm publication to the same Claude artifact, then read back every changed file's bytes and the served HTML.

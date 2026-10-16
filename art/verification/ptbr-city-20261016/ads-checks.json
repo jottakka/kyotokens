@@ -1,0 +1,13 @@
+{
+  "version": "20261016ptbr5",
+  "prints": 24,
+  "route_flyers": 14,
+  "city_billboards": 4,
+  "pending": 0,
+  "errors": [],
+  "all_catalog_images_loaded": true,
+  "all_new_facades_have_nine_contacts": true,
+  "max_new_facade_local_plane_spread": 7.105427357601002e-15,
+  "artwork_language": "Original approved raster artwork remains in English; game UI supports PT-BR.",
+  "visual_limits": "Flyers and Market Flypod billboard verified from normal camera. Billboard detail views use staged cameras; visibility varies with intervening buildings."
+}

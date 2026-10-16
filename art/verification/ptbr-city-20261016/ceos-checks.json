@@ -1,0 +1,58 @@
+[
+  {
+    "name": "legacy duo suppressed",
+    "pass": true
+  },
+  {
+    "name": "all four dialogue moods",
+    "pass": true
+  },
+  {
+    "name": "distant bark ignored",
+    "pass": true
+  },
+  {
+    "name": "actual bark scares both CEOs",
+    "pass": true
+  },
+  {
+    "name": "generous reward and physical token shower",
+    "pass": true
+  },
+  {
+    "name": "same encounter cannot be farmed",
+    "pass": true
+  },
+  {
+    "name": "flee movement",
+    "pass": true
+  },
+  {
+    "name": "flee cleanup",
+    "pass": true
+  },
+  {
+    "name": "restart clears encounters",
+    "pass": true
+  },
+  {
+    "name": "Elon drops rocket on bark",
+    "pass": true
+  },
+  {
+    "name": "rocket persists after Elon leaves",
+    "pass": true
+  },
+  {
+    "name": "touch grants one shared rocket",
+    "pass": true
+  },
+  {
+    "name": "pickup banner delivered from queue",
+    "pass": true
+  },
+  {
+    "name": "pickup is one-shot",
+    "pass": true
+  }
+]
