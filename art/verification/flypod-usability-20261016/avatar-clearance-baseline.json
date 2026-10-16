@@ -1,0 +1,86 @@
+{
+  "max": 1.9118486049143144,
+  "results": [
+    {
+      "clip": "idle",
+      "phase": 0.1,
+      "radius": 1.6909307857800433
+    },
+    {
+      "clip": "idle",
+      "phase": 0.35,
+      "radius": 1.6909657051097542
+    },
+    {
+      "clip": "idle",
+      "phase": 0.6,
+      "radius": 1.6922836164823625
+    },
+    {
+      "clip": "idle",
+      "phase": 0.85,
+      "radius": 1.6910851163611986
+    },
+    {
+      "clip": "walk",
+      "phase": 0.1,
+      "radius": 1.6905818187969608
+    },
+    {
+      "clip": "walk",
+      "phase": 0.35,
+      "radius": 1.6896704158411413
+    },
+    {
+      "clip": "walk",
+      "phase": 0.6,
+      "radius": 1.7336464272125185
+    },
+    {
+      "clip": "walk",
+      "phase": 0.85,
+      "radius": 1.713533900183316
+    },
+    {
+      "clip": "trot",
+      "phase": 0.1,
+      "radius": 1.7129961828650304
+    },
+    {
+      "clip": "trot",
+      "phase": 0.35,
+      "radius": 1.728389023741285
+    },
+    {
+      "clip": "trot",
+      "phase": 0.6,
+      "radius": 1.7003274987064654
+    },
+    {
+      "clip": "trot",
+      "phase": 0.85,
+      "radius": 1.7135116169994726
+    },
+    {
+      "clip": "run",
+      "phase": 0.1,
+      "radius": 1.8102869497187923
+    },
+    {
+      "clip": "run",
+      "phase": 0.35,
+      "radius": 1.7406734789036031
+    },
+    {
+      "clip": "run",
+      "phase": 0.6,
+      "radius": 1.9118486049143144
+    },
+    {
+      "clip": "run",
+      "phase": 0.85,
+      "radius": 1.8528830031096937
+    }
+  ],
+  "rotorEnvelope": 2.0416433890176293
+}

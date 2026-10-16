@@ -163,7 +163,10 @@
     button.setAttribute('aria-pressed', String(enabled));
     const target = destinations();
     const title = enabled ? 'TREAT SENSE · ON' : 'TREAT SENSE · R';
-    const detail = !enabled ? 'Sniff a street route' : target.mode === 'delivering' ? 'Wait for your treats…' : target.mode === 'complete' ? 'All five projects delivered' : route?.status !== 'ready' ? 'No safe scent trail here' : remaining < 2 ? target.mode === 'tray' ? 'Follow the E prompt to deliver' : 'Fetch the folder when E appears' : route.target.name + ' · ' + Math.ceil(remaining) + 'm by street';
+    // Walking can enter the planner's extra 0.2m margin. Actual interaction readiness wins.
+    const deliveryCaption = K.coarse ? 'Tap the delivery button' : 'Follow the E prompt to deliver';
+    const readyToDeliver = C.carried?.phase === 'carried' && C.pads.some(p => C.padInReach(p));
+    const detail = !enabled ? 'Sniff a street route' : target.mode === 'delivering' ? 'Wait for your treats…' : target.mode === 'complete' ? 'All five projects delivered' : readyToDeliver ? deliveryCaption : route?.status !== 'ready' ? 'No safe scent trail here' : remaining < 2 ? target.mode === 'tray' ? deliveryCaption : 'Fetch the folder when E appears' : route.target.name + ' · ' + Math.ceil(remaining) + 'm by street';
     const copy = K.i18n.language + title + detail; if (copy === lastCopy) return; lastCopy = copy;
     K.i18n.set(headline, 'textContent', title); K.i18n.set(caption, 'textContent', detail); K.i18n.attribute(button, 'aria-label', title + '. ' + detail);
   }

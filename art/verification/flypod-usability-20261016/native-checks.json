@@ -1,0 +1,4470 @@
+{
+  "pickupJP": {
+    "carried": "mochi",
+    "input": "E",
+    "phase": "carried",
+    "setup": "player placed near actual project stand"
+  },
+  "walkJP": {
+    "P": [
+      -132.96872054568223,
+      0,
+      -31.69708402859137
+    ],
+    "enabled": true,
+    "input": "12 frames W then release, no position changes during approach",
+    "reach": true,
+    "relativeZ": 4.3029159714086305
+  },
+  "eligibility": {
+    "air": false,
+    "back": false,
+    "busy": false,
+    "skate": false,
+    "spot": true,
+    "tooClose": false,
+    "tooFar": false,
+    "wideFront": true
+  },
+  "version": "20261016flypod5",
+  "mobilePT": {
+    "aria": "FLYPOD · Toque · Entregar pasta",
+    "enabled": true,
+    "hitButton": true,
+    "label": "FLYPODToque · Entregar pasta",
+    "onScreen": true,
+    "prompt": "TOQUE · Coloque a pasta na bandeja dianteira",
+    "rect": {
+      "height": 48.4921875,
+      "width": 190,
+      "x": 187.9609375,
+      "y": 368.1078186035156
+    },
+    "scent": "CHEIRO DE PETISCOS · SIMToque no botão de entrega",
+    "touch": true,
+    "visibility": "visible"
+  },
+  "tapStartJP": {
+    "controlled": true,
+    "job": "settle",
+    "pad": "settle"
+  },
+  "handoffJP": [
+    {
+      "dog": [
+        0.031279454317768796,
+        0,
+        4.3029159714086305
+      ],
+      "insideVertices": 0,
+      "mesh": "Kyoto",
+      "minVertexToFascia": 0.38582874645989174,
+      "phase": "settle",
+      "vertices": 115243
+    },
+    {
+      "dog": [
+        0.025977658500011103,
+        0,
+        4.209058759074061
+      ],
+      "insideVertices": 0,
+      "mesh": "Kyoto",
+      "minVertexToFascia": 0.33873807243750137,
+      "phase": "release",
+      "vertices": 115243
+    },
+    {
+      "dog": [
+        0.025977658500011103,
+        0,
+        4.234984685000001
+      ],
+      "insideVertices": 0,
+      "mesh": "Kyoto",
+      "minVertexToFascia": 0.3474138327495214,
+      "phase": "drop",
+      "vertices": 115243
+    },
+    {
+      "dog": [
+        0.025977658500011103,
+        0,
+        4.3861352438429435
+      ],
+      "insideVertices": 0,
+      "mesh": "Kyoto",
+      "minVertexToFascia": 0.42418945903273814,
+      "phase": "back-off",
+      "vertices": 115243
+    },
+    {
+      "dog": [
+        0.025977658500011103,
+        0,
+        4.929987972311157
+      ],
+      "insideVertices": 0,
+      "mesh": "Kyoto",
+      "minVertexToFascia": 0.8603239722178344,
+      "phase": "back-off",
+      "vertices": 115243
+    },
+    {
+      "dog": [
+        0.025977658500011103,
+        0,
+        5.014984684999998
+      ],
+      "insideVertices": 0,
+      "mesh": "Kyoto",
+      "minVertexToFascia": 0.937965558132172,
+      "phase": "arm-lower",
+      "vertices": 115243
+    },
+    {
+      "dog": [
+        0.025977658500011103,
+        0,
+        5.014984684999998
+      ],
+      "insideVertices": 0,
+      "mesh": "Kyoto",
+      "minVertexToFascia": 0.937965558132172,
+      "phase": "arm-unroll",
+      "vertices": 115243
+    },
+    {
+      "dog": [
+        0.025977658500011103,
+        0,
+        5.014984684999998
+      ],
+      "insideVertices": 0,
+      "mesh": "Kyoto",
+      "minVertexToFascia": 0.937965558132172,
+      "phase": "arm-unroll",
+      "vertices": 115243
+    },
+    {
+      "dog": [
+        0.025977658500011103,
+        0,
+        5.014984684999998
+      ],
+      "insideVertices": 0,
+      "mesh": "Kyoto",
+      "minVertexToFascia": 0.937965558132172,
+      "phase": "arm-forward",
+      "vertices": 115243
+    },
+    {
+      "dog": [
+        0.025977658500011103,
+        0,
+        5.014984684999998
+      ],
+      "insideVertices": 0,
+      "mesh": "Kyoto",
+      "minVertexToFascia": 0.937965558132172,
+      "phase": "arm-forward",
+      "vertices": 115243
+    },
+    {
+      "dog": [
+        0.025977658500011103,
+        0,
+        5.014984684999998
+      ],
+      "insideVertices": 0,
+      "mesh": "Kyoto",
+      "minVertexToFascia": 0.937965558132172,
+      "phase": "arm-up",
+      "vertices": 115243
+    }
+  ],
+  "deliveryJP": {
+    "carriedAnchorWorld": null,
+    "carriedJobId": null,
+    "elapsed": 29.46666666667376,
+    "jobs": [
+      {
+        "delivered": true,
+        "folderWorld": [
+          -133,
+          0.18200000000000005,
+          -35.9
+        ],
+        "id": "mochi",
+        "installed": true,
+        "name": "Mochi menu",
+        "phase": "rewarded",
+        "rewarded": true,
+        "value": 1000
+      },
+      {
+        "delivered": false,
+        "folderWorld": [
+          -32.38112925350836,
+          1.82,
+          148.32883018569208
+        ],
+        "id": "taco",
+        "installed": false,
+        "name": "Taco tracker",
+        "phase": "available",
+        "rewarded": false,
+        "value": 1150
+      },
+      {
+        "delivered": false,
+        "folderWorld": [
+          83.84832679335335,
+          1.82,
+          -208.92600968098805
+        ],
+        "id": "sea-lion",
+        "installed": false,
+        "name": "Sea-lion fan page",
+        "phase": "available",
+        "rewarded": false,
+        "value": 1300
+      },
+      {
+        "delivered": false,
+        "folderWorld": [
+          -186.93534248236952,
+          1.82,
+          107.4763679955774
+        ],
+        "id": "fog",
+        "installed": false,
+        "name": "Fog forecast",
+        "phase": "available",
+        "rewarded": false,
+        "value": 1450
+      },
+      {
+        "delivered": false,
+        "folderWorld": [
+          170,
+          1.82,
+          124
+        ],
+        "id": "ballpark",
+        "installed": false,
+        "name": "Ballpark scoreboard",
+        "phase": "available",
+        "rewarded": false,
+        "value": 1600
+      }
+    ],
+    "ledger": [
+      {
+        "completedAt": 20.841666666670573,
+        "jobId": "mochi",
+        "runId": 1,
+        "value": 1000
+      }
+    ],
+    "pads": [
+      {
+        "approachWorld": [
+          -132.9740223415,
+          0,
+          -31.45
+        ],
+        "completedPayloads": [
+          "mochi"
+        ],
+        "controlledDog": false,
+        "dogBackedOff": true,
+        "droneWorld": [
+          -133,
+          0.82,
+          -36
+        ],
+        "elbow": [
+          -132.24,
+          1.4844145292701891,
+          -35.88888290585404
+        ],
+        "folderWorld": null,
+        "gripClosed": 0,
+        "id": "jp",
+        "jobId": null,
+        "phase": "idle",
+        "phaseElapsed": 6.075000000001757,
+        "rewardOpen": 0,
+        "safetyActive": true,
+        "shoulder": [
+          -133,
+          0.82,
+          -35.6
+        ],
+        "trayWorld": [
+          -133,
+          1.746,
+          -33.7
+        ],
+        "wrist": [
+          -133,
+          0.76,
+          -35.9
+        ]
+      },
+      {
+        "approachWorld": [
+          175.0259776585,
+          0,
+          119.55
+        ],
+        "completedPayloads": [],
+        "controlledDog": false,
+        "dogBackedOff": false,
+        "droneWorld": [
+          175,
+          0.82,
+          115
+        ],
+        "elbow": [
+          175.76,
+          1.4844145292701891,
+          115.11111709414595
+        ],
+        "folderWorld": null,
+        "gripClosed": 0,
+        "id": "oracle",
+        "jobId": null,
+        "phase": "idle",
+        "phaseElapsed": 29.46666666667376,
+        "rewardOpen": 0,
+        "safetyActive": true,
+        "shoulder": [
+          175,
+          0.82,
+          115.4
+        ],
+        "trayWorld": [
+          175,
+          1.746,
+          117.3
+        ],
+        "wrist": [
+          175,
+          0.76,
+          115.1
+        ]
+      }
+    ],
+    "runId": 1,
+    "savings": 1000,
+    "total": 6500
+  },
+  "routes": [
+    {
+      "distance": 142.63463109372353,
+      "invalid": 0,
+      "points": [
+        {
+          "x": 1.80844879921594,
+          "y": 0.9279839006019424,
+          "z": -29.58492877503138
+        },
+        {
+          "cell": 36450,
+          "street": true,
+          "x": 4,
+          "y": 0.7902171015739441,
+          "z": -30
+        },
+        {
+          "cell": 36730,
+          "street": true,
+          "x": 0,
+          "y": 0.31258511543273926,
+          "z": -26
+        },
+        {
+          "cell": 36729,
+          "street": true,
+          "x": -4,
+          "y": 0.5337972640991211,
+          "z": -26
+        },
+        {
+          "cell": 36728,
+          "street": true,
+          "x": -8,
+          "y": 0.7214120030403137,
+          "z": -26
+        },
+        {
+          "cell": 36727,
+          "street": true,
+          "x": -12,
+          "y": 0.8378279805183411,
+          "z": -26
+        },
+        {
+          "cell": 36726,
+          "street": true,
+          "x": -16,
+          "y": 0.8621556758880615,
+          "z": -26
+        },
+        {
+          "cell": 36725,
+          "street": true,
+          "x": -20,
+          "y": 0.7902171015739441,
+          "z": -26
+        },
+        {
+          "cell": 36724,
+          "street": true,
+          "x": -24,
+          "y": 0.6345461010932922,
+          "z": -26
+        },
+        {
+          "cell": 36723,
+          "street": true,
+          "x": -28,
+          "y": 0.4243879914283752,
+          "z": -26
+        },
+        {
+          "cell": 36722,
+          "street": true,
+          "x": -32,
+          "y": 0.20569999516010284,
+          "z": -26
+        },
+        {
+          "cell": 36721,
+          "street": true,
+          "x": -36,
+          "y": 0.04115087911486626,
+          "z": -26
+        },
+        {
+          "cell": 36720,
+          "street": true,
+          "x": -40,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36719,
+          "street": true,
+          "x": -44,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36718,
+          "street": true,
+          "x": -48,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36717,
+          "street": true,
+          "x": -52,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36716,
+          "street": true,
+          "x": -56,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36715,
+          "street": true,
+          "x": -60,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36714,
+          "street": true,
+          "x": -64,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36713,
+          "street": true,
+          "x": -68,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36712,
+          "street": true,
+          "x": -72,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36711,
+          "street": true,
+          "x": -76,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36710,
+          "street": true,
+          "x": -80,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36709,
+          "street": true,
+          "x": -84,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36708,
+          "street": true,
+          "x": -88,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36707,
+          "street": true,
+          "x": -92,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36706,
+          "street": true,
+          "x": -96,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36705,
+          "street": true,
+          "x": -100,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36704,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36703,
+          "street": true,
+          "x": -108,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36702,
+          "street": true,
+          "x": -112,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36420,
+          "street": true,
+          "x": -116,
+          "y": 0,
+          "z": -30
+        },
+        {
+          "cell": 36419,
+          "street": false,
+          "x": -120,
+          "y": 0,
+          "z": -30
+        },
+        {
+          "cell": 36418,
+          "street": false,
+          "x": -124,
+          "y": 0,
+          "z": -30
+        },
+        {
+          "x": -132.9740223415,
+          "y": 0,
+          "z": -31.45
+        }
+      ],
+      "segments": 34,
+      "start": [
+        1.80844879921594,
+        -29.58492877503138
+      ],
+      "status": "ready",
+      "target": {
+        "id": "jp",
+        "x": -132.9740223415,
+        "y": 0,
+        "z": -31.45
+      }
+    },
+    {
+      "distance": 274.97467561765285,
+      "invalid": 0,
+      "points": [
+        {
+          "x": 1.80844879921594,
+          "y": 0.9279839006019424,
+          "z": -29.58492877503138
+        },
+        {
+          "cell": 36450,
+          "street": true,
+          "x": 4,
+          "y": 0.7902171015739441,
+          "z": -30
+        },
+        {
+          "cell": 36732,
+          "street": true,
+          "x": 8,
+          "y": 0.0033319999929517508,
+          "z": -26
+        },
+        {
+          "cell": 37014,
+          "street": true,
+          "x": 12,
+          "y": 0,
+          "z": -22
+        },
+        {
+          "cell": 37296,
+          "street": true,
+          "x": 16,
+          "y": 0,
+          "z": -18
+        },
+        {
+          "cell": 37578,
+          "street": true,
+          "x": 20,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37579,
+          "street": true,
+          "x": 24,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37580,
+          "street": true,
+          "x": 28,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37581,
+          "street": true,
+          "x": 32,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37582,
+          "street": true,
+          "x": 36,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37583,
+          "street": true,
+          "x": 40,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37584,
+          "street": true,
+          "x": 44,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37585,
+          "street": true,
+          "x": 48,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37586,
+          "street": true,
+          "x": 52,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37587,
+          "street": true,
+          "x": 56,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37588,
+          "street": true,
+          "x": 60,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37589,
+          "street": true,
+          "x": 64,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37871,
+          "street": true,
+          "x": 68,
+          "y": 0,
+          "z": -10
+        },
+        {
+          "cell": 38153,
+          "street": true,
+          "x": 72,
+          "y": 0,
+          "z": -6
+        },
+        {
+          "cell": 38435,
+          "street": true,
+          "x": 76,
+          "y": 0,
+          "z": -2
+        },
+        {
+          "cell": 38716,
+          "street": true,
+          "x": 76,
+          "y": 0,
+          "z": 2
+        },
+        {
+          "cell": 38997,
+          "street": true,
+          "x": 76,
+          "y": 0,
+          "z": 6
+        },
+        {
+          "cell": 39278,
+          "street": true,
+          "x": 76,
+          "y": 0,
+          "z": 10
+        },
+        {
+          "cell": 39560,
+          "street": true,
+          "x": 80,
+          "y": 0,
+          "z": 14
+        },
+        {
+          "cell": 39842,
+          "street": true,
+          "x": 84,
+          "y": 0,
+          "z": 18
+        },
+        {
+          "cell": 40124,
+          "street": true,
+          "x": 88,
+          "y": 0,
+          "z": 22
+        },
+        {
+          "cell": 40125,
+          "street": true,
+          "x": 92,
+          "y": 0,
+          "z": 22
+        },
+        {
+          "cell": 40407,
+          "street": true,
+          "x": 96,
+          "y": 0,
+          "z": 26
+        },
+        {
+          "cell": 40689,
+          "street": true,
+          "x": 100,
+          "y": 0,
+          "z": 30
+        },
+        {
+          "cell": 40971,
+          "street": true,
+          "x": 104,
+          "y": 0,
+          "z": 34
+        },
+        {
+          "cell": 41253,
+          "street": true,
+          "x": 108,
+          "y": 0,
+          "z": 38
+        },
+        {
+          "cell": 41535,
+          "street": true,
+          "x": 112,
+          "y": 0,
+          "z": 42
+        },
+        {
+          "cell": 41817,
+          "street": true,
+          "x": 116,
+          "y": 0,
+          "z": 46
+        },
+        {
+          "cell": 41818,
+          "street": true,
+          "x": 120,
+          "y": 0,
+          "z": 46
+        },
+        {
+          "cell": 42100,
+          "street": true,
+          "x": 124,
+          "y": 0,
+          "z": 50
+        },
+        {
+          "cell": 42382,
+          "street": true,
+          "x": 128,
+          "y": 0,
+          "z": 54
+        },
+        {
+          "cell": 42664,
+          "street": true,
+          "x": 132,
+          "y": 0,
+          "z": 58
+        },
+        {
+          "cell": 42946,
+          "street": true,
+          "x": 136,
+          "y": 0,
+          "z": 62
+        },
+        {
+          "cell": 43227,
+          "street": true,
+          "x": 136,
+          "y": 0,
+          "z": 66
+        },
+        {
+          "cell": 43508,
+          "street": true,
+          "x": 136,
+          "y": 0,
+          "z": 70
+        },
+        {
+          "cell": 43789,
+          "street": true,
+          "x": 136,
+          "y": 0,
+          "z": 74
+        },
+        {
+          "cell": 44070,
+          "street": true,
+          "x": 136,
+          "y": 0,
+          "z": 78
+        },
+        {
+          "cell": 44351,
+          "street": true,
+          "x": 136,
+          "y": 0,
+          "z": 82
+        },
+        {
+          "cell": 44632,
+          "street": true,
+          "x": 136,
+          "y": 0,
+          "z": 86
+        },
+        {
+          "cell": 44913,
+          "street": true,
+          "x": 136,
+          "y": 0,
+          "z": 90
+        },
+        {
+          "cell": 45194,
+          "street": true,
+          "x": 136,
+          "y": 0,
+          "z": 94
+        },
+        {
+          "cell": 45476,
+          "street": true,
+          "x": 140,
+          "y": 0,
+          "z": 98
+        },
+        {
+          "cell": 45758,
+          "street": true,
+          "x": 144,
+          "y": 0,
+          "z": 102
+        },
+        {
+          "cell": 46040,
+          "street": true,
+          "x": 148,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46041,
+          "street": true,
+          "x": 152,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46042,
+          "street": true,
+          "x": 156,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46043,
+          "street": true,
+          "x": 160,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46044,
+          "street": true,
+          "x": 164,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46045,
+          "street": true,
+          "x": 168,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46326,
+          "street": false,
+          "x": 168,
+          "y": 0,
+          "z": 110
+        },
+        {
+          "cell": 46607,
+          "street": false,
+          "x": 168,
+          "y": 0,
+          "z": 114
+        },
+        {
+          "cell": 46888,
+          "street": false,
+          "x": 168,
+          "y": 0,
+          "z": 118
+        },
+        {
+          "cell": 47169,
+          "street": false,
+          "x": 168,
+          "y": 0,
+          "z": 122
+        },
+        {
+          "cell": 47170,
+          "street": false,
+          "x": 172,
+          "y": 0,
+          "z": 122
+        },
+        {
+          "cell": 47171,
+          "street": false,
+          "x": 176,
+          "y": 0,
+          "z": 122
+        },
+        {
+          "x": 175.0259776585,
+          "y": 0,
+          "z": 119.55
+        }
+      ],
+      "segments": 60,
+      "start": [
+        1.80844879921594,
+        -29.58492877503138
+      ],
+      "status": "ready",
+      "target": {
+        "id": "oracle",
+        "x": 175.0259776585,
+        "y": 0,
+        "z": 119.55
+      }
+    },
+    {
+      "distance": 246.90588100751071,
+      "invalid": 0,
+      "points": [
+        {
+          "x": -25.83220951192512,
+          "y": 0,
+          "z": 143.47055035351255
+        },
+        {
+          "cell": 48525,
+          "street": true,
+          "x": -28,
+          "y": 0,
+          "z": 142
+        },
+        {
+          "cell": 48243,
+          "street": true,
+          "x": -32,
+          "y": 0,
+          "z": 138
+        },
+        {
+          "cell": 47961,
+          "street": true,
+          "x": -36,
+          "y": 0,
+          "z": 134
+        },
+        {
+          "cell": 47679,
+          "street": true,
+          "x": -40,
+          "y": 0,
+          "z": 130
+        },
+        {
+          "cell": 47397,
+          "street": true,
+          "x": -44,
+          "y": 0,
+          "z": 126
+        },
+        {
+          "cell": 47116,
+          "street": true,
+          "x": -44,
+          "y": 0,
+          "z": 122
+        },
+        {
+          "cell": 46834,
+          "street": true,
+          "x": -48,
+          "y": 0,
+          "z": 118
+        },
+        {
+          "cell": 46552,
+          "street": true,
+          "x": -52,
+          "y": 0,
+          "z": 114
+        },
+        {
+          "cell": 46270,
+          "street": true,
+          "x": -56,
+          "y": 0,
+          "z": 110
+        },
+        {
+          "cell": 45988,
+          "street": true,
+          "x": -60,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 45706,
+          "street": true,
+          "x": -64,
+          "y": 0,
+          "z": 102
+        },
+        {
+          "cell": 45424,
+          "street": true,
+          "x": -68,
+          "y": 0,
+          "z": 98
+        },
+        {
+          "cell": 45423,
+          "street": true,
+          "x": -72,
+          "y": 0,
+          "z": 98
+        },
+        {
+          "cell": 45422,
+          "street": true,
+          "x": -76,
+          "y": 0,
+          "z": 98
+        },
+        {
+          "cell": 45421,
+          "street": true,
+          "x": -80,
+          "y": 0,
+          "z": 98
+        },
+        {
+          "cell": 45420,
+          "street": true,
+          "x": -84,
+          "y": 0,
+          "z": 98
+        },
+        {
+          "cell": 45138,
+          "street": true,
+          "x": -88,
+          "y": 0,
+          "z": 94
+        },
+        {
+          "cell": 45137,
+          "street": true,
+          "x": -92,
+          "y": 0,
+          "z": 94
+        },
+        {
+          "cell": 45136,
+          "street": true,
+          "x": -96,
+          "y": 0,
+          "z": 94
+        },
+        {
+          "cell": 45135,
+          "street": true,
+          "x": -100,
+          "y": 0,
+          "z": 94
+        },
+        {
+          "cell": 45134,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 94
+        },
+        {
+          "cell": 44853,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 90
+        },
+        {
+          "cell": 44572,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 86
+        },
+        {
+          "cell": 44291,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 82
+        },
+        {
+          "cell": 44010,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 78
+        },
+        {
+          "cell": 43729,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 74
+        },
+        {
+          "cell": 43448,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 70
+        },
+        {
+          "cell": 43167,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 66
+        },
+        {
+          "cell": 42886,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 62
+        },
+        {
+          "cell": 42605,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 58
+        },
+        {
+          "cell": 42324,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 54
+        },
+        {
+          "cell": 42043,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 50
+        },
+        {
+          "cell": 41762,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 46
+        },
+        {
+          "cell": 41481,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 42
+        },
+        {
+          "cell": 41200,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 38
+        },
+        {
+          "cell": 40919,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 34
+        },
+        {
+          "cell": 40638,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": 30
+        },
+        {
+          "cell": 40356,
+          "street": true,
+          "x": -108,
+          "y": 0,
+          "z": 26
+        },
+        {
+          "cell": 40075,
+          "street": true,
+          "x": -108,
+          "y": 0,
+          "z": 22
+        },
+        {
+          "cell": 39793,
+          "street": true,
+          "x": -112,
+          "y": 0,
+          "z": 18
+        },
+        {
+          "cell": 39512,
+          "street": true,
+          "x": -112,
+          "y": 0,
+          "z": 14
+        },
+        {
+          "cell": 39230,
+          "street": true,
+          "x": -116,
+          "y": 0,
+          "z": 10
+        },
+        {
+          "cell": 38949,
+          "street": true,
+          "x": -116,
+          "y": 0,
+          "z": 6
+        },
+        {
+          "cell": 38668,
+          "street": true,
+          "x": -116,
+          "y": 0,
+          "z": 2
+        },
+        {
+          "cell": 38387,
+          "street": true,
+          "x": -116,
+          "y": 0,
+          "z": -2
+        },
+        {
+          "cell": 38106,
+          "street": true,
+          "x": -116,
+          "y": 0,
+          "z": -6
+        },
+        {
+          "cell": 37825,
+          "street": true,
+          "x": -116,
+          "y": 0,
+          "z": -10
+        },
+        {
+          "cell": 37544,
+          "street": true,
+          "x": -116,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37263,
+          "street": true,
+          "x": -116,
+          "y": 0,
+          "z": -18
+        },
+        {
+          "cell": 36982,
+          "street": true,
+          "x": -116,
+          "y": 0,
+          "z": -22
+        },
+        {
+          "cell": 36701,
+          "street": true,
+          "x": -116,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36420,
+          "street": true,
+          "x": -116,
+          "y": 0,
+          "z": -30
+        },
+        {
+          "cell": 36419,
+          "street": false,
+          "x": -120,
+          "y": 0,
+          "z": -30
+        },
+        {
+          "cell": 36418,
+          "street": false,
+          "x": -124,
+          "y": 0,
+          "z": -30
+        },
+        {
+          "x": -132.9740223415,
+          "y": 0,
+          "z": -31.45
+        }
+      ],
+      "segments": 55,
+      "start": [
+        -25.83220951192512,
+        143.47055035351255
+      ],
+      "status": "ready",
+      "target": {
+        "id": "jp",
+        "x": -132.9740223415,
+        "y": 0,
+        "z": -31.45
+      }
+    },
+    {
+      "distance": 244.8540065456535,
+      "invalid": 0,
+      "points": [
+        {
+          "x": -25.83220951192512,
+          "y": 0,
+          "z": 143.47055035351255
+        },
+        {
+          "cell": 48525,
+          "street": true,
+          "x": -28,
+          "y": 0,
+          "z": 142
+        },
+        {
+          "cell": 48244,
+          "street": true,
+          "x": -28,
+          "y": 0,
+          "z": 138
+        },
+        {
+          "cell": 47963,
+          "street": true,
+          "x": -28,
+          "y": 0,
+          "z": 134
+        },
+        {
+          "cell": 47683,
+          "street": true,
+          "x": -24,
+          "y": 0,
+          "z": 130
+        },
+        {
+          "cell": 47684,
+          "street": true,
+          "x": -20,
+          "y": 0,
+          "z": 130
+        },
+        {
+          "cell": 47404,
+          "street": true,
+          "x": -16,
+          "y": 0,
+          "z": 126
+        },
+        {
+          "cell": 47124,
+          "street": true,
+          "x": -12,
+          "y": 0,
+          "z": 122
+        },
+        {
+          "cell": 46844,
+          "street": true,
+          "x": -8,
+          "y": 0,
+          "z": 118
+        },
+        {
+          "cell": 46845,
+          "street": true,
+          "x": -4,
+          "y": 0,
+          "z": 118
+        },
+        {
+          "cell": 46565,
+          "street": true,
+          "x": 0,
+          "y": 0,
+          "z": 114
+        },
+        {
+          "cell": 46285,
+          "street": true,
+          "x": 4,
+          "y": 0,
+          "z": 110
+        },
+        {
+          "cell": 46286,
+          "street": true,
+          "x": 8,
+          "y": 0,
+          "z": 110
+        },
+        {
+          "cell": 46287,
+          "street": true,
+          "x": 12,
+          "y": 0,
+          "z": 110
+        },
+        {
+          "cell": 46007,
+          "street": true,
+          "x": 16,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46008,
+          "street": true,
+          "x": 20,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46009,
+          "street": true,
+          "x": 24,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46010,
+          "street": true,
+          "x": 28,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46011,
+          "street": true,
+          "x": 32,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46012,
+          "street": true,
+          "x": 36,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46013,
+          "street": true,
+          "x": 40,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46014,
+          "street": true,
+          "x": 44,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46015,
+          "street": true,
+          "x": 48,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46016,
+          "street": true,
+          "x": 52,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46017,
+          "street": true,
+          "x": 56,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46018,
+          "street": true,
+          "x": 60,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46019,
+          "street": true,
+          "x": 64,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46020,
+          "street": true,
+          "x": 68,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46021,
+          "street": true,
+          "x": 72,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46022,
+          "street": true,
+          "x": 76,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46023,
+          "street": true,
+          "x": 80,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46024,
+          "street": true,
+          "x": 84,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46025,
+          "street": true,
+          "x": 88,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46026,
+          "street": true,
+          "x": 92,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46027,
+          "street": true,
+          "x": 96,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46028,
+          "street": true,
+          "x": 100,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46029,
+          "street": true,
+          "x": 104,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46030,
+          "street": true,
+          "x": 108,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46031,
+          "street": true,
+          "x": 112,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46032,
+          "street": true,
+          "x": 116,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46033,
+          "street": true,
+          "x": 120,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46034,
+          "street": true,
+          "x": 124,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46035,
+          "street": true,
+          "x": 128,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46036,
+          "street": true,
+          "x": 132,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46037,
+          "street": true,
+          "x": 136,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46038,
+          "street": true,
+          "x": 140,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46039,
+          "street": true,
+          "x": 144,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46040,
+          "street": true,
+          "x": 148,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46041,
+          "street": true,
+          "x": 152,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46042,
+          "street": true,
+          "x": 156,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46043,
+          "street": true,
+          "x": 160,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46044,
+          "street": true,
+          "x": 164,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46045,
+          "street": true,
+          "x": 168,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 46326,
+          "street": false,
+          "x": 168,
+          "y": 0,
+          "z": 110
+        },
+        {
+          "cell": 46607,
+          "street": false,
+          "x": 168,
+          "y": 0,
+          "z": 114
+        },
+        {
+          "cell": 46888,
+          "street": false,
+          "x": 168,
+          "y": 0,
+          "z": 118
+        },
+        {
+          "cell": 47169,
+          "street": false,
+          "x": 168,
+          "y": 0,
+          "z": 122
+        },
+        {
+          "cell": 47170,
+          "street": false,
+          "x": 172,
+          "y": 0,
+          "z": 122
+        },
+        {
+          "cell": 47171,
+          "street": false,
+          "x": 176,
+          "y": 0,
+          "z": 122
+        },
+        {
+          "x": 175.0259776585,
+          "y": 0,
+          "z": 119.55
+        }
+      ],
+      "segments": 59,
+      "start": [
+        -25.83220951192512,
+        143.47055035351255
+      ],
+      "status": "ready",
+      "target": {
+        "id": "oracle",
+        "x": 175.0259776585,
+        "y": 0,
+        "z": 119.55
+      }
+    },
+    {
+      "distance": 400.1745324954028,
+      "invalid": 0,
+      "points": [
+        {
+          "x": 170.10499878012735,
+          "y": 0,
+          "z": 122.804602469397
+        },
+        {
+          "cell": 46326,
+          "street": false,
+          "x": 168,
+          "y": 0,
+          "z": 110
+        },
+        {
+          "cell": 46045,
+          "street": true,
+          "x": 168,
+          "y": 0,
+          "z": 106
+        },
+        {
+          "cell": 45763,
+          "street": true,
+          "x": 164,
+          "y": 0,
+          "z": 102
+        },
+        {
+          "cell": 45762,
+          "street": true,
+          "x": 160,
+          "y": 0,
+          "z": 102
+        },
+        {
+          "cell": 45761,
+          "street": true,
+          "x": 156,
+          "y": 0,
+          "z": 102
+        },
+        {
+          "cell": 45479,
+          "street": true,
+          "x": 152,
+          "y": 0,
+          "z": 98
+        },
+        {
+          "cell": 45478,
+          "street": true,
+          "x": 148,
+          "y": 0,
+          "z": 98
+        },
+        {
+          "cell": 45196,
+          "street": true,
+          "x": 144,
+          "y": 0,
+          "z": 94
+        },
+        {
+          "cell": 45195,
+          "street": true,
+          "x": 140,
+          "y": 0,
+          "z": 94
+        },
+        {
+          "cell": 45194,
+          "street": true,
+          "x": 136,
+          "y": 0,
+          "z": 94
+        },
+        {
+          "cell": 44913,
+          "street": true,
+          "x": 136,
+          "y": 0,
+          "z": 90
+        },
+        {
+          "cell": 44632,
+          "street": true,
+          "x": 136,
+          "y": 0,
+          "z": 86
+        },
+        {
+          "cell": 44351,
+          "street": true,
+          "x": 136,
+          "y": 0,
+          "z": 82
+        },
+        {
+          "cell": 44069,
+          "street": true,
+          "x": 132,
+          "y": 0,
+          "z": 78
+        },
+        {
+          "cell": 43787,
+          "street": true,
+          "x": 128,
+          "y": 0,
+          "z": 74
+        },
+        {
+          "cell": 43505,
+          "street": true,
+          "x": 124,
+          "y": 0,
+          "z": 70
+        },
+        {
+          "cell": 43224,
+          "street": true,
+          "x": 124,
+          "y": 0,
+          "z": 66
+        },
+        {
+          "cell": 42943,
+          "street": true,
+          "x": 124,
+          "y": 0,
+          "z": 62
+        },
+        {
+          "cell": 42662,
+          "street": true,
+          "x": 124,
+          "y": 0,
+          "z": 58
+        },
+        {
+          "cell": 42381,
+          "street": true,
+          "x": 124,
+          "y": 0,
+          "z": 54
+        },
+        {
+          "cell": 42100,
+          "street": true,
+          "x": 124,
+          "y": 0,
+          "z": 50
+        },
+        {
+          "cell": 41818,
+          "street": true,
+          "x": 120,
+          "y": 0,
+          "z": 46
+        },
+        {
+          "cell": 41817,
+          "street": true,
+          "x": 116,
+          "y": 0,
+          "z": 46
+        },
+        {
+          "cell": 41535,
+          "street": true,
+          "x": 112,
+          "y": 0,
+          "z": 42
+        },
+        {
+          "cell": 41253,
+          "street": true,
+          "x": 108,
+          "y": 0,
+          "z": 38
+        },
+        {
+          "cell": 40971,
+          "street": true,
+          "x": 104,
+          "y": 0,
+          "z": 34
+        },
+        {
+          "cell": 40689,
+          "street": true,
+          "x": 100,
+          "y": 0,
+          "z": 30
+        },
+        {
+          "cell": 40688,
+          "street": true,
+          "x": 96,
+          "y": 0,
+          "z": 30
+        },
+        {
+          "cell": 40406,
+          "street": true,
+          "x": 92,
+          "y": 0,
+          "z": 26
+        },
+        {
+          "cell": 40124,
+          "street": true,
+          "x": 88,
+          "y": 0,
+          "z": 22
+        },
+        {
+          "cell": 39842,
+          "street": true,
+          "x": 84,
+          "y": 0,
+          "z": 18
+        },
+        {
+          "cell": 39560,
+          "street": true,
+          "x": 80,
+          "y": 0,
+          "z": 14
+        },
+        {
+          "cell": 39278,
+          "street": true,
+          "x": 76,
+          "y": 0,
+          "z": 10
+        },
+        {
+          "cell": 38996,
+          "street": true,
+          "x": 72,
+          "y": 0,
+          "z": 6
+        },
+        {
+          "cell": 38714,
+          "street": true,
+          "x": 68,
+          "y": 0,
+          "z": 2
+        },
+        {
+          "cell": 38432,
+          "street": true,
+          "x": 64,
+          "y": 0,
+          "z": -2
+        },
+        {
+          "cell": 38151,
+          "street": true,
+          "x": 64,
+          "y": 0,
+          "z": -6
+        },
+        {
+          "cell": 37870,
+          "street": true,
+          "x": 64,
+          "y": 0,
+          "z": -10
+        },
+        {
+          "cell": 37589,
+          "street": true,
+          "x": 64,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37588,
+          "street": true,
+          "x": 60,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37587,
+          "street": true,
+          "x": 56,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37586,
+          "street": true,
+          "x": 52,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37585,
+          "street": true,
+          "x": 48,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37584,
+          "street": true,
+          "x": 44,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37583,
+          "street": true,
+          "x": 40,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37582,
+          "street": true,
+          "x": 36,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37581,
+          "street": true,
+          "x": 32,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37580,
+          "street": true,
+          "x": 28,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37579,
+          "street": true,
+          "x": 24,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37578,
+          "street": true,
+          "x": 20,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37577,
+          "street": true,
+          "x": 16,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37576,
+          "street": true,
+          "x": 12,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37575,
+          "street": true,
+          "x": 8,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37574,
+          "street": true,
+          "x": 4,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37573,
+          "street": true,
+          "x": 0,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37572,
+          "street": true,
+          "x": -4,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37571,
+          "street": true,
+          "x": -8,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37570,
+          "street": true,
+          "x": -12,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37569,
+          "street": true,
+          "x": -16,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37568,
+          "street": true,
+          "x": -20,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37567,
+          "street": true,
+          "x": -24,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37566,
+          "street": true,
+          "x": -28,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37565,
+          "street": true,
+          "x": -32,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37564,
+          "street": true,
+          "x": -36,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37563,
+          "street": true,
+          "x": -40,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37562,
+          "street": true,
+          "x": -44,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37561,
+          "street": true,
+          "x": -48,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37560,
+          "street": true,
+          "x": -52,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37559,
+          "street": true,
+          "x": -56,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37558,
+          "street": true,
+          "x": -60,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37557,
+          "street": true,
+          "x": -64,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37556,
+          "street": true,
+          "x": -68,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37555,
+          "street": true,
+          "x": -72,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37554,
+          "street": true,
+          "x": -76,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37553,
+          "street": true,
+          "x": -80,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37552,
+          "street": true,
+          "x": -84,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37551,
+          "street": true,
+          "x": -88,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37550,
+          "street": true,
+          "x": -92,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37549,
+          "street": true,
+          "x": -96,
+          "y": 0,
+          "z": -14
+        },
+        {
+          "cell": 37267,
+          "street": true,
+          "x": -100,
+          "y": 0,
+          "z": -18
+        },
+        {
+          "cell": 37266,
+          "street": true,
+          "x": -104,
+          "y": 0,
+          "z": -18
+        },
+        {
+          "cell": 36984,
+          "street": true,
+          "x": -108,
+          "y": 0,
+          "z": -22
+        },
+        {
+          "cell": 36702,
+          "street": true,
+          "x": -112,
+          "y": 0,
+          "z": -26
+        },
+        {
+          "cell": 36420,
+          "street": true,
+          "x": -116,
+          "y": 0,
+          "z": -30
+        },
+        {
+          "cell": 36419,
+          "street": false,
+          "x": -120,
+          "y": 0,
+          "z": -30
+        },
+        {
+          "cell": 36418,
+          "street": false,
+          "x": -124,
+          "y": 0,
+          "z": -30
+        },
+        {
+          "x": -132.9740223415,
+          "y": 0,
+          "z": -31.45
+        }
+      ],
+      "segments": 87,
+      "start": [
+        170.10499878012735,
+        122.804602469397
+      ],
+      "status": "ready",
+      "target": {
+        "id": "jp",
+        "x": -132.9740223415,
+        "y": 0,
+        "z": -31.45
+      }
+    },
+    {
+      "distance": 8.586174063130114,
+      "invalid": 0,
+      "points": [
+        {
+          "x": 170.10499878012735,
+          "y": 0,
+          "z": 122.804602469397
+        },
+        {
+          "cell": 47171,
+          "street": false,
+          "x": 176,
+          "y": 0,
+          "z": 122
+        },
+        {
+          "x": 175.0259776585,
+          "y": 0,
+          "z": 119.55
+        }
+      ],
+      "segments": 2,
+      "start": [
+        170.10499878012735,
+        122.804602469397
+      ],
+      "status": "ready",
+      "target": {
+        "id": "oracle",
+        "x": 175.0259776585,
+        "y": 0,
+        "z": 119.55
+      }
+    }
+  ],
+  "pickupOracle": {
+    "carried": "ballpark",
+    "input": "E",
+    "phase": "carried",
+    "setup": "player placed near actual ballpark stand"
+  },
+  "walkOracle": {
+    "P": [
+      176.42367552404315,
+      0,
+      119.09643733802469
+    ],
+    "enabled": false,
+    "input": "12 frames W then release",
+    "reach": false,
+    "relativeZ": 4.0964373380246855
+  },
+  "mobileEN": {
+    "aria": "FLYPOD · Tap · Deliver folder",
+    "enabled": false,
+    "hitButton": true,
+    "label": "FLYPODTap · Deliver folder",
+    "onScreen": true,
+    "position": [
+      176.42367552404315,
+      0,
+      119.09643733802469
+    ],
+    "rect": {
+      "height": 53.7890625,
+      "width": 210,
+      "x": 338,
+      "y": 119.9109344482422
+    },
+    "touch": true,
+    "visibility": "visible"
+  },
+  "oracleFront": {
+    "blocked": false,
+    "label": "FLYPODTap · Deliver folder",
+    "onScreen": true,
+    "position": [
+      175.0259776585,
+      0,
+      119.55
+    ],
+    "ready": true,
+    "rect": {
+      "height": 53.7890625,
+      "width": 210,
+      "x": 374.2000122070313,
+      "y": 125.61093139648438
+    },
+    "setup": "player staged on route-verified front marker; no delivery state modified"
+  },
+  "keyStartOracle": {
+    "controlled": true,
+    "job": "settle",
+    "pad": "settle"
+  },
+  "deliveryOracle": {
+    "carriedAnchorWorld": null,
+    "carriedJobId": null,
+    "elapsed": 55.549999999995045,
+    "jobs": [
+      {
+        "delivered": true,
+        "folderWorld": [
+          -133,
+          0.18200000000000005,
+          -35.9
+        ],
+        "id": "mochi",
+        "installed": true,
+        "name": "Mochi menu",
+        "phase": "rewarded",
+        "rewarded": true,
+        "value": 1000
+      },
+      {
+        "delivered": false,
+        "folderWorld": [
+          -32.38112925350836,
+          1.82,
+          148.32883018569208
+        ],
+        "id": "taco",
+        "installed": false,
+        "name": "Taco tracker",
+        "phase": "available",
+        "rewarded": false,
+        "value": 1150
+      },
+      {
+        "delivered": false,
+        "folderWorld": [
+          83.84832679335335,
+          1.82,
+          -208.92600968098805
+        ],
+        "id": "sea-lion",
+        "installed": false,
+        "name": "Sea-lion fan page",
+        "phase": "available",
+        "rewarded": false,
+        "value": 1300
+      },
+      {
+        "delivered": false,
+        "folderWorld": [
+          -186.93534248236952,
+          1.82,
+          107.4763679955774
+        ],
+        "id": "fog",
+        "installed": false,
+        "name": "Fog forecast",
+        "phase": "available",
+        "rewarded": false,
+        "value": 1450
+      },
+      {
+        "delivered": true,
+        "folderWorld": [
+          175,
+          0.18200000000000005,
+          115.1
+        ],
+        "id": "ballpark",
+        "installed": true,
+        "name": "Ballpark scoreboard",
+        "phase": "rewarded",
+        "rewarded": true,
+        "value": 1600
+      }
+    ],
+    "ledger": [
+      {
+        "completedAt": 20.841666666670573,
+        "jobId": "mochi",
+        "runId": 1,
+        "value": 1000
+      },
+      {
+        "completedAt": 46.24999999999954,
+        "jobId": "ballpark",
+        "runId": 1,
+        "value": 1600
+      }
+    ],
+    "pads": [
+      {
+        "approachWorld": [
+          -132.9740223415,
+          0,
+          -31.45
+        ],
+        "completedPayloads": [
+          "mochi"
+        ],
+        "controlledDog": false,
+        "dogBackedOff": true,
+        "droneWorld": [
+          -133,
+          0.82,
+          -36
+        ],
+        "elbow": [
+          -132.24,
+          1.4844145292701891,
+          -35.88888290585404
+        ],
+        "folderWorld": null,
+        "gripClosed": 0,
+        "id": "jp",
+        "jobId": null,
+        "phase": "idle",
+        "phaseElapsed": 32.158333333321984,
+        "rewardOpen": 0,
+        "safetyActive": true,
+        "shoulder": [
+          -133,
+          0.82,
+          -35.6
+        ],
+        "trayWorld": [
+          -133,
+          1.746,
+          -33.7
+        ],
+        "wrist": [
+          -133,
+          0.76,
+          -35.9
+        ]
+      },
+      {
+        "approachWorld": [
+          175.0259776585,
+          0,
+          119.55
+        ],
+        "completedPayloads": [
+          "ballpark"
+        ],
+        "controlledDog": false,
+        "dogBackedOff": true,
+        "droneWorld": [
+          175,
+          0.82,
+          115
+        ],
+        "elbow": [
+          175.76,
+          1.4844145292701891,
+          115.11111709414595
+        ],
+        "folderWorld": null,
+        "gripClosed": 0,
+        "id": "oracle",
+        "jobId": null,
+        "phase": "idle",
+        "phaseElapsed": 6.699999999996069,
+        "rewardOpen": 0,
+        "safetyActive": true,
+        "shoulder": [
+          175,
+          0.82,
+          115.4
+        ],
+        "trayWorld": [
+          175,
+          1.746,
+          117.3
+        ],
+        "wrist": [
+          175,
+          0.76,
+          115.1
+        ]
+      }
+    ],
+    "runId": 1,
+    "savings": 2600,
+    "total": 6500
+  },
+  "once": {
+    "deployed": 2,
+    "ledger": [
+      {
+        "completedAt": 20.841666666670573,
+        "jobId": "mochi",
+        "runId": 1,
+        "value": 1000
+      },
+      {
+        "completedAt": 46.24999999999954,
+        "jobId": "ballpark",
+        "runId": 1,
+        "value": 1600
+      }
+    ],
+    "modelErrors": [],
+    "pads": [
+      {
+        "id": "jp",
+        "phase": "idle",
+        "safetyActive": true
+      },
+      {
+        "id": "oracle",
+        "phase": "idle",
+        "safetyActive": true
+      }
+    ],
+    "pending": 0,
+    "savings": 2600
+  },
+  "console": [],
+  "fasciaPoses": [
+    {
+      "clip": "idle",
+      "phase": 0.1,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.08089726289231569,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2160952196134531,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.3745346457482774,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2173281238688043,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "idle",
+      "phase": 0.35,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.21820787579751189,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2160952176678284,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.4086505992397905,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2173281222232433,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "idle",
+      "phase": 0.6,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.0793232159867272,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.216095219613449,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.3761099845019756,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2173281238688003,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "idle",
+      "phase": 0.85,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.21986893619724543,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2160952176678284,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.4082137227555618,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2173281222232433,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "walk",
+      "phase": 0.1,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.08343002499062768,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.320120169667491,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 0.4800469631895523,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.1064015251974466,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "walk",
+      "phase": 0.35,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.11634117996600102,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2238099607148452,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.35340509472791276,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.209221449216825,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "walk",
+      "phase": 0.6,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.03885570428323737,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.1356653521932978,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.3718557833450278,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2909075708714388,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "walk",
+      "phase": 0.85,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.08672250443266583,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.178840026416868,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.2097115377668488,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2504201847249188,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "trot",
+      "phase": 0.1,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.06563971230205956,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2488613800304886,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.2935820663643498,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.182232920564067,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "trot",
+      "phase": 0.35,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.07093155121678185,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.189233013809583,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.3456217938685437,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2440951427832807,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "trot",
+      "phase": 0.6,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.06975373276505925,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.1820045330835414,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.37187888635931743,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2487855395661365,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "trot",
+      "phase": 0.85,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.10643895321277476,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2334945046665793,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.37671656937106535,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2010151419704365,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "run",
+      "phase": 0.1,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.10244855331589192,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.1878022963878732,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.3313556926067305,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2448339836987814,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "run",
+      "phase": 0.35,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.03126741678836842,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2678093928953351,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 0.474168333542353,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.1642649689754665,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "run",
+      "phase": 0.6,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.09305679587615988,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2217442101885423,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.19881790925885623,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2031671949067675,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    },
+    {
+      "clip": "run",
+      "phase": 0.85,
+      "headings": [
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 0,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.18833643981964612,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 1.5707963267948966,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.177842222170352,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 3.141592653589793,
+          "insideVertices": 0,
+          "mesh": "Kyoto",
+          "minVertexToFascia": 0.1953303766849772,
+          "phase": "idle",
+          "vertices": 115243
+        },
+        {
+          "dog": [
+            0,
+            0,
+            4.300000000000001
+          ],
+          "heading": 4.71238898038469,
+          "insideVertices": 0,
+          "mesh": "kyoto_agent_hoodie",
+          "minVertexToFascia": 1.2540531748069443,
+          "phase": "idle",
+          "vertices": 115243
+        }
+      ]
+    }
+  ],
+  "fasciaTriangles": [
+    {
+      "clip": "idle",
+      "timeFraction": 0.1,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "idle",
+      "timeFraction": 0.35,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "idle",
+      "timeFraction": 0.6,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "idle",
+      "timeFraction": 0.85,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "walk",
+      "timeFraction": 0.1,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "walk",
+      "timeFraction": 0.35,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "walk",
+      "timeFraction": 0.6,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "walk",
+      "timeFraction": 0.85,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "trot",
+      "timeFraction": 0.1,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "trot",
+      "timeFraction": 0.35,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "trot",
+      "timeFraction": 0.6,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "trot",
+      "timeFraction": 0.85,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "run",
+      "timeFraction": 0.1,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "run",
+      "timeFraction": 0.35,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "run",
+      "timeFraction": 0.6,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    },
+    {
+      "clip": "run",
+      "timeFraction": 0.85,
+      "headings": [
+        {
+          "candidates": 0,
+          "heading": 0,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 1.5707963267948966,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 3.141592653589793,
+          "hits": 0,
+          "tested": 130995
+        },
+        {
+          "candidates": 0,
+          "heading": 4.71238898038469,
+          "hits": 0,
+          "tested": 130995
+        }
+      ]
+    }
+  ],
+  "reset": {
+    "buttons": [
+      {
+        "disabled": true,
+        "label": "FLYPODBring a project folder"
+      },
+      {
+        "disabled": true,
+        "label": "FLYPODBring a project folder"
+      }
+    ],
+    "campaign": {
+      "carriedAnchorWorld": null,
+      "carriedJobId": null,
+      "elapsed": 5.16666666666364,
+      "jobs": [
+        {
+          "delivered": false,
+          "folderWorld": [
+            -127,
+            1.82,
+            -29
+          ],
+          "id": "mochi",
+          "installed": false,
+          "name": "Mochi menu",
+          "phase": "available",
+          "rewarded": false,
+          "value": 1000
+        },
+        {
+          "delivered": false,
+          "folderWorld": [
+            -32.38112925350836,
+            1.82,
+            148.32883018569208
+          ],
+          "id": "taco",
+          "installed": false,
+          "name": "Taco tracker",
+          "phase": "available",
+          "rewarded": false,
+          "value": 1150
+        },
+        {
+          "delivered": false,
+          "folderWorld": [
+            83.84832679335335,
+            1.82,
+            -208.92600968098805
+          ],
+          "id": "sea-lion",
+          "installed": false,
+          "name": "Sea-lion fan page",
+          "phase": "available",
+          "rewarded": false,
+          "value": 1300
+        },
+        {
+          "delivered": false,
+          "folderWorld": [
+            -186.93534248236952,
+            1.82,
+            107.4763679955774
+          ],
+          "id": "fog",
+          "installed": false,
+          "name": "Fog forecast",
+          "phase": "available",
+          "rewarded": false,
+          "value": 1450
+        },
+        {
+          "delivered": false,
+          "folderWorld": [
+            170,
+            1.82,
+            124
+          ],
+          "id": "ballpark",
+          "installed": false,
+          "name": "Ballpark scoreboard",
+          "phase": "available",
+          "rewarded": false,
+          "value": 1600
+        }
+      ],
+      "ledger": [],
+      "pads": [
+        {
+          "approachWorld": [
+            -132.9740223415,
+            0,
+            -31.45
+          ],
+          "completedPayloads": [],
+          "controlledDog": false,
+          "dogBackedOff": true,
+          "droneWorld": [
+            -133,
+            0.82,
+            -36
+          ],
+          "elbow": [
+            -132.24,
+            1.4844145292701891,
+            -35.88888290585404
+          ],
+          "folderWorld": null,
+          "gripClosed": 0,
+          "id": "jp",
+          "jobId": null,
+          "phase": "idle",
+          "phaseElapsed": 5.16666666666364,
+          "rewardOpen": 0,
+          "safetyActive": true,
+          "shoulder": [
+            -133,
+            0.82,
+            -35.6
+          ],
+          "trayWorld": [
+            -133,
+            1.746,
+            -33.7
+          ],
+          "wrist": [
+            -133,
+            0.76,
+            -35.9
+          ]
+        },
+        {
+          "approachWorld": [
+            175.0259776585,
+            0,
+            119.55
+          ],
+          "completedPayloads": [],
+          "controlledDog": false,
+          "dogBackedOff": true,
+          "droneWorld": [
+            175,
+            0.82,
+            115
+          ],
+          "elbow": [
+            175.76,
+            1.4844145292701891,
+            115.11111709414595
+          ],
+          "folderWorld": null,
+          "gripClosed": 0,
+          "id": "oracle",
+          "jobId": null,
+          "phase": "idle",
+          "phaseElapsed": 5.16666666666364,
+          "rewardOpen": 0,
+          "safetyActive": true,
+          "shoulder": [
+            175,
+            0.82,
+            115.4
+          ],
+          "trayWorld": [
+            175,
+            1.746,
+            117.3
+          ],
+          "wrist": [
+            175,
+            0.76,
+            115.1
+          ]
+        }
+      ],
+      "runId": 2,
+      "savings": 0,
+      "total": 6500
+    },
+    "errors": [],
+    "state": "paused"
+  },
+  "finalSurfaceVersion": "20261016flypod6",
+  "finalDesktop": {
+    "buttonHit": true,
+    "coarse": false,
+    "label": "FLYPODE · Entregar pasta",
+    "marker": [
+      0.0259776585,
+      0.06,
+      4.55
+    ],
+    "ready": true,
+    "scent": "CHEIRO DE PETISCOS · SIMAperte E quando aparecer para entregar",
+    "source": "http://127.0.0.1:8874/src/feat_campaign.js?v=20261016flypod6"
+  },
+  "finalConsole": [],
+  "consoleHistory": [
+    {
+      "level": "error",
+      "message": "THREE.Sprite: \"Raycaster.camera\" needs to be set in order to raycast against sprites.",
+      "timestamp": "2026-10-16T19:06:44.847Z",
+      "url": "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"
+    }
+  ],
+  "consoleNote": "One earlier diagnostic raycast omitted Raycaster.camera and logged a Sprite warning; corrected mesh-only probe succeeded. Current final navigation has no warnings or errors.",
+  "finalNavigationStart": "2026-10-16T19:07:24.147Z"
+}

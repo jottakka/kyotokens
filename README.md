@@ -59,7 +59,9 @@ a few more ads appear around the city. Japantown includes a Peace Pagoda, cherry
 shops, and a bronze Kyoto memorial thanking him for helping San Francisco against Godzilla.
 
 **Flypod Fetch:** find five lime project folders, press `E` to fetch them, then bring them to
-one of the friendly Flypod bots in Japantown or near Oracle Park and press `E` to deploy. Open the
+one of the friendly Flypod bots in Japantown or near Oracle Park. The official logo on its front
+marks the receiving tray; walk to the floor marker and press `E` or tap **Deliver folder**. The
+front interaction point is 0.8m closer, with a wider trigger and a visible ready/busy status. Open the
 map with `L` or tap the objective card: `F` marks folders and `D` marks deploy bots.
 Completed projects earn 6,500 tokens in total. The savings are a fictional game score;
 the quest makes no external deployments or claims about real hosting costs. A new run resets it.

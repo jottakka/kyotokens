@@ -1,5 +1,15 @@
 /* Brazilian Portuguese player-facing copy. Keys remain the canonical source text. */
 window.K.localePtBR = {
+  "TAP · place folder on front tray": "TOQUE · Coloque a pasta na bandeja dianteira",
+  "Tap the delivery button": "Toque no botão de entrega",
+  "Tap · Deliver folder": "Toque · Entregar pasta",
+  "FLYPOD · Tap · Deliver folder": "FLYPOD · Toque · Entregar pasta",
+  "Delivery in progress": "Entrega em andamento",
+  "E · Deliver folder": "E · Entregar pasta",
+  "Bring a project folder": "Traga uma pasta de projeto",
+  "FLYPOD · Delivery in progress": "FLYPOD · Entrega em andamento",
+  "FLYPOD · E · Deliver folder": "FLYPOD · E · Entregar pasta",
+  "FLYPOD · Bring a project folder": "FLYPOD · Traga uma pasta de projeto",
   "Kyoto! Komm zu Papa!": "Kyoto! Venha para o papai!",
   "Kyoto, bitte! Komm her, mein Schatz!": "Kyoto, por favor! Venha cá, meu querido!",
   "Wo bist du, Kyoto?!": "Onde você está, Kyoto?!",
