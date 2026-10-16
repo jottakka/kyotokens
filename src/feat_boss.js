@@ -110,7 +110,7 @@ function logoTex() {
   const gr = g.createLinearGradient(20, 0, 150, 0); gr.addColorStop(0, '#2fd4c4'); gr.addColorStop(1, '#2a6df0');
   g.lineWidth = 22; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = gr;
   g.beginPath(); g.moveTo(28, 40); g.lineTo(62, 120); g.lineTo(88, 62); g.lineTo(114, 120); g.lineTo(148, 40); g.stroke();   // stylised W mark
-  g.font = 'bold 92px "Nunito", "Titan One", sans-serif'; g.fillStyle = '#2b2f38'; g.textBaseline = 'middle'; g.fillText('waymo', 172, 84);
+  g.font = 'bold 92px "Nunito", "Titan One", sans-serif'; g.fillStyle = '#2b2f38'; g.textBaseline = 'middle'; g.fillText(K.i18n.t('waymo'), 172, 84);
   const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
 }
 function merged(parts) { const gs = parts.map(([geo, x, y, z, rx, ry]) => { geo.rotateX(rx || 0); geo.rotateY(ry || 0); geo.translate(x, y, z); return geo; }); const m = T.BufferGeometryUtils.mergeBufferGeometries(gs); gs.forEach(g => g.dispose()); return m; }

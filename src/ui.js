@@ -12,13 +12,13 @@ const WORD_TEXT = { w_paused: 'PAUSED', w_play: 'PLAY', w_resume: 'RESUME', w_re
 const WORD_GOLD = { w_paused: 1, w_goodboy: 1, w_leashed: 1, w_go: 1 };
 function paintWord(cv, txt, gold) {
   const g = cv.getContext('2d'), w = cv.width, h = cv.height; g.clearRect(0, 0, w, h);
-  let size = h * .62; g.font = `${size}px "Titan One", "Bangers", Impact, sans-serif`; const mw = g.measureText(txt).width, maxW = w * .9; if (mw > maxW) size *= maxW / mw;
+  let size = h * .62; g.font = `${size}px "Titan One", "Bangers", Impact, sans-serif`; const mw = g.measureText(K.i18n.t(txt)).width, maxW = w * .9; if (mw > maxW) size *= maxW / mw;
   g.font = `${size}px "Titan One", "Bangers", Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   const cx = w / 2, cy = h * .52, d = Math.round(size * .07), side = gold ? '#b8421c' : '#7a5aa8', face = g.createLinearGradient(0, cy - size * .5, 0, cy + size * .5);
   (gold ? [[0, '#fffbe0'], [.45, '#ffd84a'], [1, '#ff9a1f']] : [[0, '#ffffff'], [1, '#ffeccc']]).forEach(([t, c]) => face.addColorStop(t, c));
-  for (let i = d; i > 0; i--) { g.fillStyle = side; g.fillText(txt, cx + i * .5, cy + i); }
-  g.lineWidth = size * .17; g.strokeStyle = '#1a1026'; g.strokeText(txt, cx + d * .5, cy + d); g.strokeText(txt, cx, cy);
-  g.fillStyle = face; g.fillText(txt, cx, cy);
+  for (let i = d; i > 0; i--) { g.fillStyle = side; g.fillText(K.i18n.t(txt), cx + i * .5, cy + i); }
+  g.lineWidth = size * .17; g.strokeStyle = '#1a1026'; g.strokeText(K.i18n.t(txt), cx + d * .5, cy + d); g.strokeText(K.i18n.t(txt), cx, cy);
+  g.fillStyle = face; g.fillText(K.i18n.t(txt), cx, cy);
 }
 function word(name, scale) {
   const G = K.assets.ui3d; const g = new T.Group(); g.name = 'W_' + name;
@@ -28,6 +28,7 @@ function word(name, scale) {
     const cv = document.createElement('canvas'); cv.width = 1024; cv.height = Math.max(128, Math.min(512, Math.round(1024 * ph / pw)));
     const tex = new T.CanvasTexture(cv); tex.encoding = T.sRGBEncoding; tex.anisotropy = 8;
     const draw = () => { paintWord(cv, txt, WORD_GOLD[name]); tex.needsUpdate = true; }; draw();
+    K.i18n.watchTexture(tex, draw);
     if (document.fonts && document.fonts.load) document.fonts.load('100px "Titan One"').then(draw).catch(() => {});
     const m = new T.Mesh(new T.PlaneGeometry(pw, ph), new T.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: .02, depthWrite: false }));
     m.position.set(ctr.x, ctr.y, 0); m.material.userData.menuOwned = true; g.add(m);
@@ -206,7 +207,7 @@ UI.buildHud = function () {
   hud.tokens = $('#tokNum'); hud.ctx = $('#ctxBar'); hud.paws = $('#paws'); hud.stam = $('#stamBar'); hud.chips = $('#chips'); hud.prompt = $('#prompt'); hud.promptT = $('#promptText');
   hud.radio = $('#radio'); hud.arrow = $('#pArrow'); hud.timer = $('#timer'); hud.banner = $('#banner');
   hud.mm = $('#minimap'); hud.mmg = hud.mm.getContext('2d'); hud.mm.style.cursor = 'pointer'; hud.mm.style.pointerEvents = 'auto'; hud.mm.addEventListener('click', () => K.game.mapKey && K.game.mapKey());
-  hud.paws.innerHTML = '<i></i><i></i><i></i>';
+  K.i18n.set(hud.paws,"innerHTML",'<i></i><i></i><i></i>');
   hud.prompt.addEventListener('click', () => { if (promptSelected && promptSelected.onActivate) promptSelected.onActivate(); else K.testKey('KeyE'); });
   hud.prompt.setAttribute('role', 'button'); hud.prompt.setAttribute('aria-live', 'polite');
   const utility = document.createElement('div'); utility.id = 'utilityBar'; $('#hud').appendChild(utility);
@@ -216,23 +217,23 @@ UI.buildHud = function () {
   hud.albBtn.addEventListener('click', () => { hud.albBtn.blur(); K.game.albumKey(); });   // blur: Space/Enter must stay game keys
   $('#albX').addEventListener('click', () => { $('#albX').blur(); K.game.pause(false); });
   $('#album').addEventListener('pointerdown', e => { if (e.target.id === 'album') K.game.pause(false); });
-  $('#albGrid').addEventListener('click', e => { const c = e.target.closest('.ac.got'); if (!c) return; const s = K.A.photos[+c.dataset.i], z = $('#albZoom'); UI.photoImage(z.querySelector('img'), s); z.querySelector('b').textContent = s.label; z.hidden = false; K.sfx.click(); });
+  $('#albGrid').addEventListener('click', e => { const c = e.target.closest('.ac.got'); if (!c) return; const s = K.A.photos[+c.dataset.i], z = $('#albZoom'); UI.photoImage(z.querySelector('img'), s); K.i18n.set(z.querySelector('b'),"textContent",s.label); z.hidden = false; K.sfx.click(); });
   $('#albZoom').addEventListener('click', () => { $('#albZoom').hidden = true; });
 };
 
 /* ---------- cinematic: letterbox, caption, skip hint, iris wipe, camera flash ---------- */
 UI.cine = function (on) { const lb = $('#lbox'); lb.hidden = false; lb.classList.toggle('on', on); if (!on) { UI.caption(null); UI.skipHint(false); } };
-UI.caption = t => { const c = $('#cap'); if (t) c.textContent = t; c.classList.toggle('on', !!t); };
+UI.caption = t => { const c = $('#cap'); if (t) K.i18n.set(c,"textContent",t); c.classList.toggle('on', !!t); };
 UI.skipHint = on => $('#skipHint').classList.toggle('on', !!on);
 UI.iris = function () { const e = $('#iris'); if (K.reduceMotion || !e.animate) { e.hidden = true; return; } e.hidden = false;
   e.animate([{ width: '0px', height: '0px' }, { width: '0px', height: '0px', offset: .18 }, { width: '12vmax', height: '12vmax', offset: .4 }, { width: '300vmax', height: '300vmax' }], { duration: 900, easing: 'ease-in' }).onfinish = () => { e.hidden = true; }; };
 UI.flash = function () { const f = $('#flashFx'); if (f.animate && !K.reduceMotion) f.animate([{ opacity: .92 }, { opacity: 0 }], { duration: 450, easing: 'ease-out' }); };
 
 /* ---------- photo album: polaroid pop → fly into the album button, grid overlay ---------- */
-UI.setAlbum = function (n, total, bump) { if (!hud.albN) return; hud.albN.textContent = n + '/' + total; hud.albBtn.classList.toggle('full', n >= total); if (bump) { hud.albBtn.classList.remove('bump'); void hud.albBtn.offsetWidth; hud.albBtn.classList.add('bump'); } };
+UI.setAlbum = function (n, total, bump) { if (!hud.albN) return; K.i18n.set(hud.albN,"textContent",n + '/' + total); hud.albBtn.classList.toggle('full', n >= total); if (bump) { hud.albBtn.classList.remove('bump'); void hud.albBtn.offsetWidth; hud.albBtn.classList.add('bump'); } };
 UI.polaroid = function (s, onLand) {
   const box = $('#snapPol'), el = document.createElement('div'); el.className = 'pol';
-  el.innerHTML = '<img alt=""><b></b><i class="stk">+1<br>PHOTO</i>'; UI.photoImage(el.querySelector('img'), s); el.querySelector('b').textContent = s.label;
+  K.i18n.set(el,"innerHTML",'<img alt=""><b></b><i class="stk">+1<br>PHOTO</i>'); UI.photoImage(el.querySelector('img'), s); K.i18n.set(el.querySelector('b'),"textContent",s.label);
   box.appendChild(el); box.hidden = false;
   let fin = false; const gen = UI.polGen; const done = () => { if (fin) return; fin = true; el.remove(); if (!box.children.length) box.hidden = true; if (onLand && gen === UI.polGen) onLand(); };
   setTimeout(done, K.reduceMotion || !el.animate ? 1600 : 2500);   // fallback if animation frames are throttled
@@ -246,21 +247,21 @@ UI.polaroid = function (s, onLand) {
   ], { duration: 2200 }).onfinish = done;
 };
 UI.photoImage = function (img, s) {
-  img.alt = s.label; img.onerror = () => { img.onerror = null; img.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280"><rect width="400" height="280" fill="%23fff0cb"/><text x="200" y="145" text-anchor="middle" font-size="24" fill="%23263546">POSTCARD COLLECTED</text></svg>'.replaceAll('%23', '#')); };
+  K.i18n.set(img,"alt",s.label); img.onerror = () => { img.onerror = null; img.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280"><rect width="400" height="280" fill="%23fff0cb"/><text x="200" y="145" text-anchor="middle" font-size="24" fill="%23263546">POSTCARD COLLECTED</text></svg>'.replaceAll('%23', '#')); };
   img.src = K.A.photoSrc(s.id);
 };
 UI.albumOpen = false;
 UI.album = function (on) {
   const el = $('#album'); UI.albumOpen = !!on; $('#hud').classList.toggle('photos-open', !!on); el.hidden = !on; $('#albZoom').hidden = true; if (!on) return;
-  const list = K.A.photos; $('#albCount').textContent = list.filter(s => s.got).length + '/' + list.length;
-  $('#albGrid').innerHTML = list.map((s, i) => { const r = `style="--r:${((i * 7) % 5 - 2) * 1.6}deg"`; return s.got ? `<button type="button" class="ac got" data-i="${i}" ${r}><img alt="${s.label}"><span>${s.label}</span></button>` : `<div class="ac" ${r}><i></i><span>${s.label}</span></div>`; }).join('');
+  const list = K.A.photos; K.i18n.set($('#albCount'),"textContent",list.filter(s => s.got).length + '/' + list.length);
+  K.i18n.set($('#albGrid'),"innerHTML",list.map((s, i) => { const r = `style="--r:${((i * 7) % 5 - 2) * 1.6}deg"`; return s.got ? `<button type="button" class="ac got" data-i="${i}" ${r}><img alt="${s.label}"><span>${s.label}</span></button>` : `<div class="ac" ${r}><i></i><span>${s.label}</span></div>`; }).join(''));
   $('#albGrid').querySelectorAll('.got').forEach(c => UI.photoImage(c.querySelector('img'), list[+c.dataset.i]));
 };
 let bannerTO = 0, bannerAge = 0, bannerActive = null;
 const bannerQueue = [];
 function showBanner(item) {
   const b = hud.banner; bannerActive = item; bannerAge = 0;
-  b.querySelector('.big').textContent = item.big; const small = b.querySelector('.small'); small.textContent = item.small; small.hidden = !item.small;
+  K.i18n.set(b.querySelector('.big'),"textContent",item.big); const small = b.querySelector('.small'); K.i18n.set(small,"textContent",item.small); small.hidden = !item.small;
   b.className = item.cls; b.hidden = false; void b.offsetWidth; b.classList.add('show');
 }
 UI.banner = function (big, small = '', cls = '', group = '') {
@@ -275,7 +276,7 @@ UI.updateBanner = function (dt) {
   if (bannerAge >= 1.9) { if (bannerQueue.length) showBanner(bannerQueue.shift()); else { bannerActive = null; hud.banner.hidden = true; } }
 };
 let radioTO = 0;
-UI.radio = function (title) { if (!hud.radio) return; hud.radio.querySelector('b').textContent = title; hud.radio.hidden = false; hud.radio.classList.remove('in'); void hud.radio.offsetWidth; hud.radio.classList.add('in'); clearTimeout(radioTO); radioTO = setTimeout(() => { hud.radio.hidden = true; }, 4200); };
+UI.radio = function (title) { if (!hud.radio) return; K.i18n.set(hud.radio.querySelector('b'),"textContent",title); hud.radio.hidden = false; hud.radio.classList.remove('in'); void hud.radio.offsetWidth; hud.radio.classList.add('in'); clearTimeout(radioTO); radioTO = setTimeout(() => { hud.radio.hidden = true; }, 4200); };
 let promptLast = null, promptSelected = null;
 const promptOffers = new Map();
 UI.clearPrompt = source => { promptOffers.delete(source); UI.resolvePrompt(); };
@@ -295,20 +296,20 @@ UI.resolvePrompt = function () {
   const chosen = g && g.state === 'play' && !(K.agent && K.agent.open) && promptSelected ? promptSelected.text : null;
   const text = chosen && K.coarse ? chosen.replace(/^[EF] · /, 'TAP · ') : chosen;
   hud.prompt.hidden = !text; hud.prompt.dataset.source = text ? promptSelected.source : '';
-  if (text !== promptLast) { promptLast = text; hud.promptT.textContent = text || ''; }
+  if (text !== promptLast) { promptLast = text; K.i18n.set(hud.promptT,"textContent",text || ''); }
 };
 UI.polGen = 0;
 UI.reset = function () { bannerQueue.length = 0; bannerActive = null; bannerAge = 0; promptOffers.clear(); UI.polGen++; UI.bigMap(false); $('#hud').classList.remove('photos-open'); $('#hud').style.visibility = ''; clearTimeout(bannerTO); clearTimeout(radioTO); ['#banner', '#radio', '#mag', '#pArrow', '#album', '#snapPol'].forEach(id => $(id).hidden = true); UI.albumOpen = false; UI.prompt(null); document.querySelectorAll('.sfx,.floater,.ring,#snapPol .pol').forEach(e => { e.getAnimations && e.getAnimations().forEach(a => a.cancel()); e.remove(); }); if (K.A.tags) K.A.tags.forEach(t => { t.bt = 0; t.b.hidden = true; }); };
 UI.setLetter = (i, on) => hud.letters[i].classList.toggle('got', on);
 UI.hudUpdate = function (g) {
-  const P = K.A.player; hud.tokens.textContent = U.fmt(g.tokens); hud.ctx.style.width = (U.clamp(g.tokens / 200000, 0, 1) * 100).toFixed(1) + '%';
+  const P = K.A.player; K.i18n.set(hud.tokens,"textContent",U.fmt(g.tokens)); hud.ctx.style.width = (U.clamp(g.tokens / 200000, 0, 1) * 100).toFixed(1) + '%';
   [...hud.paws.children].forEach((e, i) => e.classList.toggle('off', i >= g.wiggles));
   hud.stam.style.width = ((g.buffs.buzz > 0 ? 1 : P.stamina) * 100).toFixed(0) + '%';
-  hud.timer.textContent = U.mmss(g.time);
-  const patrol = $('#patrolN'); if (patrol) { patrol.textContent = '🐾' + (g.hydrants || 0); patrol.title = 'Paw Patrol: ' + (g.hydrants || 0) + ' hydrants marked'; }
+  K.i18n.set(hud.timer,"textContent",U.mmss(g.time));
+  const patrol = $('#patrolN'); if (patrol) { K.i18n.set(patrol,"textContent",'🐾' + (g.hydrants || 0)); K.i18n.set(patrol,"title",'Paw Patrol: ' + (g.hydrants || 0) + ' hydrants marked'); }
   const chips = []; if (P.mode === 'car') chips.push(['🚗', Math.ceil(P.carT)]); if (P.board > 0) chips.push(['🛹', Math.ceil(P.board)]); if (P.mode === 'cable') chips.push(['🚋', '']);
   const icons = { ghost: '👻', magnet: '🧲', turbo: '⚡', jammer: '📡', buzz: '🍺' }; for (const k in icons) if (g.buffs[k] > 0) chips.push([icons[k], Math.ceil(g.buffs[k])]);
-  const html = chips.map(c => `<span class="chip">${c[0]}<b>${c[1]}</b></span>`).join(''); if (hud.chips._h !== html) { hud.chips.innerHTML = html; hud.chips._h = html; }
+  const html = chips.map(c => `<span class="chip">${c[0]}<b>${c[1]}</b></span>`).join(''); if (hud.chips._h !== html) { K.i18n.set(hud.chips,"innerHTML",html); hud.chips._h = html; }
   // Pascal off-screen arrow
   const pz = K.A.pascal; const d = Math.hypot(pz.x - P.x, pz.z - P.z);
   if (d < 90 && pz.wait <= 0) { const v = new T.Vector3(pz.x, pz.y + 3, pz.z).project(camera); const on = v.z < 1 && Math.abs(v.x) < .92 && Math.abs(v.y) < .9;
@@ -330,14 +331,14 @@ UI.buildShortcuts = () => {
   if (shortcutBar) return;
   const dock = document.createElement('div'); dock.id = 'shortcutDock';
   shortcutToggle = document.createElement('button'); shortcutToggle.id = 'shortcutToggle'; shortcutToggle.type = 'button';
-  shortcutToggle.textContent = '⌨'; shortcutToggle.title = 'Show or hide controls'; shortcutToggle.setAttribute('aria-label', 'Show or hide controls'); shortcutToggle.setAttribute('aria-expanded', 'true');
-  shortcutBar = document.createElement('div'); shortcutBar.id = 'shortcutBar'; shortcutBar.setAttribute('role', 'toolbar'); shortcutBar.setAttribute('aria-label', 'Game controls');
+  K.i18n.set(shortcutToggle,"textContent",'⌨'); K.i18n.set(shortcutToggle,"title",'Show or hide controls'); K.i18n.attribute(shortcutToggle,'aria-label','Show or hide controls'); shortcutToggle.setAttribute('aria-expanded', 'true');
+  shortcutBar = document.createElement('div'); shortcutBar.id = 'shortcutBar'; shortcutBar.setAttribute('role', 'toolbar'); K.i18n.attribute(shortcutBar,'aria-label','Game controls');
   shortcutToggle.setAttribute('aria-controls', 'shortcutBar');
   shortcutToggle.onclick = () => { shortcutBar.hidden = !shortcutBar.hidden; shortcutToggle.setAttribute('aria-expanded', String(!shortcutBar.hidden)); shortcutToggle.blur(); };
   for (const [code,key,verb,icon] of shortcutDefs) {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.code = code;
-    b.innerHTML = '<i aria-hidden="true">'+icon+'</i><kbd>'+key+'</kbd><span>'+verb+'</span>';
-    b.setAttribute('aria-label', verb+' ('+key+')'); b.title = verb+' · '+key;
+    K.i18n.set(b,"innerHTML",'<i aria-hidden="true">'+icon+'</i><kbd>'+key+'</kbd><span>'+verb+'</span>');
+    K.i18n.attribute(b,'aria-label',verb+' ('+key+')'); K.i18n.set(b,"title",verb+' · '+key);
     // Movement remains keyboard-held; action/menu shortcuts are also clickable.
     if (code === 'KeyW' || code === 'ShiftLeft') { b.tabIndex = -1; b.setAttribute('aria-disabled', 'true'); }
     else b.onclick = () => { if (K.game.state === 'play') { K.testKey(code); K.keys[code] = false; } b.blur(); };
@@ -366,9 +367,9 @@ function placeBadge(index, x, y, z, key, label, waymo, drawn) {
   if (!key && !(K.sceneCam && K.sceneCam.noClip) && W.clipCamera && W.clipCamera(K.camera.position, badgePoint, .05) < .94) return index;
   if (drawn && sameActionCueNearby(key,p,drawn)) return index;
   let b = badgePool[index];
-  if (!b) { b = document.createElement('div'); b.innerHTML = '<kbd></kbd><span></span>'; cueLayer.appendChild(b); badgePool.push(b); }
+  if (!b) { b = document.createElement('div'); K.i18n.set(b,"innerHTML",'<kbd></kbd><span></span>'); cueLayer.appendChild(b); badgePool.push(b); }
   b.hidden = false; b.className = waymo ? 'world-cue waymo-cue' : 'world-cue';
-  b.firstChild.textContent = key; b.firstChild.hidden = !key; b.lastChild.textContent = label;
+  K.i18n.set(b.firstChild,"textContent",key); b.firstChild.hidden = !key; K.i18n.set(b.lastChild,"textContent",label);
   const css = getComputedStyle(cueLayer), safeLeft = parseFloat(css.getPropertyValue('--cue-safe-left')) || 0,
     safeRight = parseFloat(css.getPropertyValue('--cue-safe-right')) || 0, safeTop = parseFloat(css.getPropertyValue('--cue-safe-top')) || 0,
     safeBottom = parseFloat(css.getPropertyValue('--cue-safe-bottom')) || 0;
@@ -433,7 +434,7 @@ UI.minimap = function () {
   const to = (x, z) => { const dx = (x - P.x) * k, dz = (z - P.z) * k; return [R + dx * cr - dz * sr, R + dx * sr + dz * cr]; };
   const dot = (x, z, r, col, edge, label) => { let [sx, sy] = to(x, z); const dx = sx - R, dy = sy - R, dd = Math.hypot(dx, dy); if (dd > R - 10) { if (!edge) return; sx = R + dx / dd * (R - 10); sy = R + dy / dd * (R - 10); }
     g.fillStyle = '#241634'; g.beginPath(); g.arc(sx, sy, r + 2.5, 0, 7); g.fill(); g.fillStyle = col; g.beginPath(); g.arc(sx, sy, r, 0, 7); g.fill();
-    if (label) { g.fillStyle = '#241634'; g.font = `bold ${Math.round(r * 1.3)}px Bangers, Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, sx, sy + 1); } };
+    if (label) { g.fillStyle = '#241634'; g.font = `bold ${Math.round(r * 1.3)}px Bangers, Impact, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(K.i18n.t(label), sx, sy + 1); } };
   const icon = (x,z,kind,color,edge=false) => {
     let [sx,sy]=to(x,z); const dx=sx-R,dy=sy-R,d=Math.hypot(dx,dy);
     if(d>R-13){if(!edge)return;sx=R+dx/d*(R-13);sy=R+dy/d*(R-13);}
@@ -441,7 +442,7 @@ UI.minimap = function () {
     if(kind==='car'){g.fillRect(-8,-5,16,10);g.strokeRect(-8,-5,16,10);g.fillStyle='#29bbc9';g.fillRect(-3,-3,6,6);g.fillStyle='#241634';for(const x0 of [-6,4]){g.fillRect(x0,-7,3,3);g.fillRect(x0,4,3,3);}}
     else if(kind==='mail'){g.fillRect(-8,-6,16,12);g.strokeRect(-8,-6,16,12);g.beginPath();g.moveTo(-7,-5);g.lineTo(0,1);g.lineTo(7,-5);g.stroke();}
     else if(kind==='vespa'){g.beginPath();g.moveTo(-7,4);g.lineTo(4,4);g.lineTo(4,-7);g.lineTo(0,-7);g.stroke();g.fillRect(-7,-2,10,6);g.beginPath();g.arc(-6,6,3,0,7);g.arc(6,6,3,0,7);g.fill();g.stroke();}
-    else{g.beginPath();g.arc(0,0,9,0,7);g.fill();g.stroke();g.fillStyle='#241634';g.font='bold 11px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(kind,0,1);}
+    else{g.beginPath();g.arc(0,0,9,0,7);g.fill();g.stroke();g.fillStyle='#241634';g.font='bold 11px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(K.i18n.t(kind),0,1);}
     g.restore();
   };
   K.A.cars.forEach(c2 => { if(c2.kind==='waymo')icon(c2.x,c2.z,'car','#fff'); });
@@ -597,8 +598,8 @@ UI.bigMap = function (on) {
   let el = document.getElementById('bigmap');
   if (!on) { if (el) el.hidden = true; UI.mapOpen = false; return; }
   if (!el) {
-    el = document.createElement('div'); el.id = 'bigmap'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'San Francisco map'); el.setAttribute('aria-modal', 'true');
-    el.innerHTML = '<div class="bm-card"><div class="bm-title">SAN FRANCISCO</div><div class="bm-content"><canvas width="1100" height="900"></canvas><div class="bm-sidebar"><div class="bm-legend"><span class="bm-item"><span class="k">➤</span> You (Kyoto)</span><span class="bm-item"><span class="p">●</span> Pascal</span><span class="bm-item"><span class="l">●</span> letters</span><span class="bm-item"><span class="c">●</span> photos</span><span class="bm-item bm-landmark"><span class="lm">①</span> landmarks · see key</span><span class="bm-item bm-waymo"><span class="w">●</span> Waymo</span><span class="bm-item"><span class="f">F</span> folder</span><span class="bm-item"><span class="d"><i>D</i></span> deploy</span></div><div class="bm-scroll-cue" aria-hidden="true">LANDMARK KEY · SCROLL FOR MORE ↓</div><div class="bm-key" aria-label="Numbered landmarks" hidden></div></div></div><button class="bm-close" aria-label="Close map">✕</button></div>';
+    el = document.createElement('div'); el.id = 'bigmap'; el.setAttribute('role', 'dialog'); K.i18n.attribute(el,'aria-label','San Francisco map'); el.setAttribute('aria-modal', 'true');
+    K.i18n.set(el,"innerHTML",'<div class="bm-card"><div class="bm-title">SAN FRANCISCO</div><div class="bm-content"><canvas width="1100" height="900"></canvas><div class="bm-sidebar"><div class="bm-legend"><span class="bm-item"><span class="k">➤</span> You (Kyoto)</span><span class="bm-item"><span class="p">●</span> Pascal</span><span class="bm-item"><span class="l">●</span> letters</span><span class="bm-item"><span class="c">●</span> photos</span><span class="bm-item bm-landmark"><span class="lm">①</span> landmarks · see key</span><span class="bm-item bm-waymo"><span class="w">●</span> Waymo</span><span class="bm-item"><span class="f">F</span> folder</span><span class="bm-item"><span class="d"><i>D</i></span> deploy</span></div><div class="bm-scroll-cue" aria-hidden="true">LANDMARK KEY · SCROLL FOR MORE ↓</div><div class="bm-key" aria-label="Numbered landmarks" hidden></div></div></div><button class="bm-close" aria-label="Close map">✕</button></div>');
     const st = document.createElement('style'); st.textContent = `#bigmap{--bm-safe-top:env(safe-area-inset-top,0px);--bm-safe-right:env(safe-area-inset-right,0px);--bm-safe-bottom:env(safe-area-inset-bottom,0px);--bm-safe-left:env(safe-area-inset-left,0px);position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:calc(12px + var(--bm-safe-top)) calc(12px + var(--bm-safe-right)) calc(20px + var(--bm-safe-bottom)) calc(12px + var(--bm-safe-left));background:rgba(20,12,34,.55);backdrop-filter:blur(3px)}
 #bigmap[hidden]{display:none}.bm-card{position:relative;background:#fff4dc;border:5px solid #241634;border-radius:22px;box-shadow:0 10px 0 #241634,0 24px 60px rgba(0,0,0,.45);box-sizing:border-box;padding:14px;max-width:min(94vw,1100px);max-height:92vh;display:flex;flex-direction:column;align-items:center;transform:rotate(-.6deg)}
 .bm-content{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}.bm-sidebar{width:100%;min-width:0}.bm-card canvas{width:100%;height:auto;flex-shrink:0;object-fit:contain;border-radius:14px;border:4px solid #241634;background:#2f7fa0}
@@ -625,7 +626,7 @@ UI.bigMap = function (on) {
   const insetH = px(cardStyle.paddingTop) + px(cardStyle.paddingBottom) + px(cardStyle.borderTopWidth) + px(cardStyle.borderBottomWidth) + px(canvasStyle.borderTopWidth) + px(canvasStyle.borderBottomWidth);
   let cssW = Math.max(100, availableW - insetW), reservedHeight = 0;
   const wideLandscape=innerWidth>=700&&innerHeight<=500;
-  const sidebar=el.querySelector('.bm-sidebar');sidebar.setAttribute('role','region');sidebar.setAttribute('aria-label','Map legend and landmark key');sidebar.tabIndex=wideLandscape?0:-1;
+  const sidebar=el.querySelector('.bm-sidebar');sidebar.setAttribute('role','region');K.i18n.attribute(sidebar,'aria-label','Map legend and landmark key');sidebar.tabIndex=wideLandscape?0:-1;
   const title=el.querySelector('.bm-title'),legend=el.querySelector('.bm-legend'),keyPanel=el.querySelector('.bm-key');
   keyPanel.tabIndex=wideLandscape?-1:0;
   if(wideLandscape){
@@ -658,11 +659,11 @@ UI.bigMap = function (on) {
   const playerBox = reserve(playerX,playerY,2*playerRadius,2*playerRadius,'player','you');
   // The NW sea corner is reserved before placing markers, so the compass cannot paint over one.
   const compassX = 50*dpr, compassY = 50*dpr, compass = reserve(compassX,compassY,66*unit,66*unit,'compass','north');
-  paintMarker(()=>{g.save(); g.translate(compassX,compassY); g.scale(unit*.8,unit*.8); g.fillStyle='#fff4dc';g.strokeStyle='#241634';g.lineWidth=4;g.beginPath();g.arc(0,0,36,0,7);g.fill();g.stroke();g.fillStyle='#ff4fa3';g.beginPath();g.moveTo(0,-28);g.lineTo(10,4);g.lineTo(-10,4);g.closePath();g.fill();g.fillStyle='#241634';g.font='bold 16px Bangers, Impact';g.textAlign='center';g.textBaseline='middle';g.fillText('N',0,16);g.restore();});
+  paintMarker(()=>{g.save(); g.translate(compassX,compassY); g.scale(unit*.8,unit*.8); g.fillStyle='#fff4dc';g.strokeStyle='#241634';g.lineWidth=4;g.beginPath();g.arc(0,0,36,0,7);g.fill();g.stroke();g.fillStyle='#ff4fa3';g.beginPath();g.moveTo(0,-28);g.lineTo(10,4);g.lineTo(-10,4);g.closePath();g.fill();g.fillStyle='#241634';g.font='bold 16px Bangers, Impact';g.textAlign='center';g.textBaseline='middle';g.fillText(K.i18n.t('N'),0,16);g.restore();});
   g.textAlign = 'center'; g.textBaseline = 'middle';
   for (const k in LM_ICONS) { const l = W.landmark && W.landmark[k]; if (!l || !l.o) continue; const p = l.o.getWorldPosition(new T.Vector3()); const [sx,sy] = to(p.x,p.z);
-    if(!compact){paintMarker(()=>{g.font=`${26*unit}px system-ui,"Apple Color Emoji",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(LM_ICONS[k][0],sx,sy);});reserve(sx,sy,28*unit,28*unit,'landmark',k);}labels.push({key:k,text:LM_ICONS[k][1],sx,sy,number:Object.keys(LM_ICONS).indexOf(k)+1}); }
-  { const [hx,hy]=to(W.HOME.x,W.HOME.z);paintMarker(()=>{g.font=`${26*unit}px system-ui,"Apple Color Emoji"`;g.textAlign='center';g.textBaseline='middle';g.fillText('🏡',hx,hy);});reserve(hx,hy,28*unit,28*unit,'home','home'); }
+    if(!compact){paintMarker(()=>{g.font=`${26*unit}px system-ui,"Apple Color Emoji",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(K.i18n.t(LM_ICONS[k][0]),sx,sy);});reserve(sx,sy,28*unit,28*unit,'landmark',k);}labels.push({key:k,text:LM_ICONS[k][1],sx,sy,number:Object.keys(LM_ICONS).indexOf(k)+1}); }
+  { const [hx,hy]=to(W.HOME.x,W.HOME.z);paintMarker(()=>{g.font=`${26*unit}px system-ui,"Apple Color Emoji"`;g.textAlign='center';g.textBaseline='middle';g.fillText(K.i18n.t('🏡'),hx,hy);});reserve(hx,hy,28*unit,28*unit,'home','home'); }
   let compactLayout=null;
   if(compact){
     const requests=[];
@@ -671,7 +672,7 @@ UI.bigMap = function (on) {
     K.A.letters.forEach((l,i)=>{if(!l.got)requestPin(l.x,l.z,14,'letter-'+i);});
     requestPin(K.A.pascal.x,K.A.pascal.z,15,'pascal');
     if(K.campaign){K.campaign.jobs.forEach((j,i)=>{if(!K.campaign.collected.has(j))requestPin(j.x,j.z,12,'folder-'+i);});K.campaign.kiosks.forEach((q,i)=>requestPin(q.x,q.z,14,'deploy-'+i,'deploy',17,-15));}
-    compactLayout=layoutCompactMapNames(labels,occupied,CW,CH,dpr,text=>g.measureText(text).width,[],requests);
+    compactLayout=layoutCompactMapNames(labels,occupied,CW,CH,dpr,text=>g.measureText(K.i18n.t(text)).width,[],requests);
     for(const b of compactLayout.fallbacks)occupied.push({x:b.x,y:b.y,w:b.w,h:b.h,kind:b.kind,id:b.id});
   }
   // Keep nearby markers separate. Short leaders retain the exact original world location.
@@ -695,7 +696,7 @@ UI.bigMap = function (on) {
     return [x,y];
   };
   const pin=(x,z,r,col,label,id)=>{r*=unit;const [ax,ay]=to(x,z),[sx,sy]=placeMarker(ax,ay,r+3*unit,id);paintMarker(()=>{g.fillStyle='#241634';g.beginPath();g.arc(sx,sy,r+3*unit,0,7);g.fill();g.fillStyle=col;g.beginPath();g.arc(sx,sy,r,0,7);g.fill();
-    if(label){g.fillStyle='#241634';g.font=`bold ${Math.round(r*1.25)}px Bangers,Impact,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(label,sx,sy+unit*.5);}});};
+    if(label){g.fillStyle='#241634';g.font=`bold ${Math.round(r*1.25)}px Bangers,Impact,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(K.i18n.t(label),sx,sy+unit*.5);}});};
   if(!compact)K.A.cars.forEach((c,i)=>{if(c.kind==='waymo')pin(c.x,c.z,4,'#e8edf5',null,'waymo-'+i);});
   (K.A.photos||[]).forEach((p,i)=>{if(!p.got)pin(p.x,p.z,7,'#ff4fa3',null,'photo-'+i);});
   K.A.letters.forEach((l,i)=>{if(!l.got)pin(l.x,l.z,11,'#ffcf3f',l.ch,'letter-'+i);});
@@ -706,7 +707,7 @@ UI.bigMap = function (on) {
     const next=targets.slice().sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];
     if(next){const [x,y]=to(P.x,P.z),[tx,ty]=to(next.x,next.z);g.save();g.strokeStyle='#50631d';g.lineWidth=3*dpr;g.setLineDash([6*dpr,4*dpr]);g.beginPath();g.moveTo(x,y);g.lineTo(tx,ty);g.stroke();g.restore();}
     K.campaign.jobs.forEach((j,i)=>{if(!K.campaign.collected.has(j))pin(j.x,j.z,9,'#b7f84a','F','folder-'+i);});
-    K.campaign.kiosks.forEach((q,i)=>{const [ax,ay]=to(q.x,q.z),[x,y]=placeMarker(ax,ay,14*unit,'deploy-'+i,'deploy',17*unit,-15*unit);paintMarker(()=>{g.save();g.translate(x,y);g.fillStyle='#8aa1a8';g.strokeStyle='#241634';g.lineWidth=3*unit;g.beginPath();g.moveTo(0,-12*unit);g.lineTo(12*unit,0);g.lineTo(0,12*unit);g.lineTo(-12*unit,0);g.closePath();g.fill();g.stroke();g.fillStyle='#241634';g.font=`bold ${14*unit}px sans-serif`;g.textAlign='center';g.fillText('D',0,unit*.5);g.restore();});});
+    K.campaign.kiosks.forEach((q,i)=>{const [ax,ay]=to(q.x,q.z),[x,y]=placeMarker(ax,ay,14*unit,'deploy-'+i,'deploy',17*unit,-15*unit);paintMarker(()=>{g.save();g.translate(x,y);g.fillStyle='#8aa1a8';g.strokeStyle='#241634';g.lineWidth=3*unit;g.beginPath();g.moveTo(0,-12*unit);g.lineTo(12*unit,0);g.lineTo(0,12*unit);g.lineTo(-12*unit,0);g.closePath();g.fill();g.stroke();g.fillStyle='#241634';g.font=`bold ${14*unit}px sans-serif`;g.textAlign='center';g.fillText(K.i18n.t('D'),0,unit*.5);g.restore();});});
   }
   // A halo and heading arrow identify Kyoto; collectibles retain their KYOTO letters.
   paintMarker(()=>{g.save();g.translate(playerX,playerY);g.fillStyle='#ffb020';g.strokeStyle='#241634';g.lineWidth=2*unit;g.beginPath();g.arc(0,0,16*unit,0,7);g.fill();g.stroke();g.strokeStyle='#fff';g.lineWidth=3*unit;g.beginPath();g.arc(0,0,13.5*unit,0,7);g.stroke();
@@ -720,11 +721,11 @@ UI.bigMap = function (on) {
     for(const l of routeProof.routed){g.strokeStyle="#3c294c";g.lineWidth=dpr;g.beginPath();g.moveTo(...l.points[0]);for(const p of l.points.slice(1))g.lineTo(...p);g.stroke();}
     markerPaint.forEach(draw=>draw());
     g.font=`bold ${labelFont*dpr}px system-ui,sans-serif`;g.textAlign="center";g.textBaseline="middle";
-    for(const b of compactLayout.placements){g.fillStyle="#fff4dc";g.fillRect(b.x,b.y,b.w,b.h);g.fillStyle="#241634";g.fillText(b.text,b.x+b.w/2,b.y+b.h/2);placements.push(b);occupied.push(b);}
-    for(const l of compactLayout.fallbacks){g.fillStyle="#fff4dc";g.strokeStyle="#241634";g.lineWidth=2*dpr;g.beginPath();g.arc(l.sx,l.sy,9*dpr,0,7);g.fill();g.stroke();g.fillStyle="#241634";g.font=`bold ${11*dpr}px system-ui,sans-serif`;g.fillText(l.number,l.sx,l.sy);}
-    el.querySelector(".bm-key").innerHTML=compactLayout.fallbacks.map(l=>`<span><b>${l.number}</b>${l.text}</span>`).join("");
+    for(const b of compactLayout.placements){g.fillStyle="#fff4dc";g.fillRect(b.x,b.y,b.w,b.h);g.fillStyle="#241634";g.fillText(K.i18n.t(b.text),b.x+b.w/2,b.y+b.h/2);placements.push(b);occupied.push(b);}
+    for(const l of compactLayout.fallbacks){g.fillStyle="#fff4dc";g.strokeStyle="#241634";g.lineWidth=2*dpr;g.beginPath();g.arc(l.sx,l.sy,9*dpr,0,7);g.fill();g.stroke();g.fillStyle="#241634";g.font=`bold ${11*dpr}px system-ui,sans-serif`;g.fillText(K.i18n.t(l.number),l.sx,l.sy);}
+    K.i18n.set(el.querySelector(".bm-key"),"innerHTML",compactLayout.fallbacks.map(l=>`<span><b>${l.number}</b>${l.text}</span>`).join(""));
   }else for(const label of labels){
-    const w=g.measureText(label.text).width+8*dpr,h=(compact?16:20)*dpr,pad=4*dpr,candidates=[];
+    const w=g.measureText(K.i18n.t(label.text)).width+8*dpr,h=(compact?16:20)*dpr,pad=4*dpr,candidates=[];
     for(const dy of [27,-27,49,-49,71,-71,93,-93])for(const dx of [0,-40,40,-80,80,-120,120])candidates.push([label.sx+dx*dpr,label.sy+dy*dpr]);
     const boxAt=(x,y)=>({x:Math.max(pad,Math.min(CW-w-pad,x-w/2)),y:Math.max(pad,Math.min(CH-h-pad,y-h/2)),w,h,kind:'label'});
     let box=candidates.map(([x,y])=>boxAt(x,y)).find(b=>!occupied.some(o=>intersects(b,o)));
@@ -732,7 +733,7 @@ UI.bigMap = function (on) {
     if(!box)continue;
     occupied.push(box);const x=box.x+w/2,y=box.y+h/2;
     if(Math.hypot(x-label.sx,y-label.sy)>34*dpr){g.strokeStyle='#3c294c';g.lineWidth=2*dpr;g.beginPath();g.moveTo(label.sx,label.sy);g.lineTo(Math.max(box.x,Math.min(box.x+w,label.sx)),Math.max(box.y,Math.min(box.y+h,label.sy)));g.stroke();}
-    g.fillStyle='#fff4dc';g.fillRect(box.x,box.y,w,h);g.fillStyle='#241634';g.fillText(label.text,x,y);placements.push({...label,...box});
+    g.fillStyle='#fff4dc';g.fillRect(box.x,box.y,w,h);g.fillStyle='#241634';g.fillText(K.i18n.t(label.text),x,y);placements.push({...label,...box});
   }
   const overlappingMarkers=[];for(let i=0;i<markers.length;i++)for(let j=i+1;j<markers.length;j++)if(intersects(markers[i],markers[j]))overlappingMarkers.push([markers[i].id,markers[j].id]);
   const compassCoveredMarkers=markers.filter(m=>intersects(m,compass)).map(m=>m.id);

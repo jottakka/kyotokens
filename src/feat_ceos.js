@@ -86,7 +86,7 @@ function fallback(id, mood) {
       if (mood === 'angry') { c.beginPath(); c.moveTo(x - 12, x < 128 ? 94 : 102); c.lineTo(x + 12, x < 128 ? 102 : 94); c.stroke(); }
     }
     c.beginPath(); c.moveTo(97, 168); c.quadraticCurveTo(128, mood === 'happy' ? 202 : mood === 'sad' ? 145 : 172, 159, 168); c.stroke();
-    c.font = 'bold 18px sans-serif'; c.textAlign = 'center'; c.fillText(id.toUpperCase(), 128, 240);
+    c.font = 'bold 18px sans-serif'; c.textAlign = 'center'; c.fillText(K.i18n.t(id.toUpperCase()), 128, 240);
   });
 }
 function mood(a, name) {

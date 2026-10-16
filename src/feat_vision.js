@@ -48,14 +48,14 @@
   function hudIcons() {
     const mute = $('#muteBtn'), fm = $('#fmBtn'), pause = $('#pauseBtn');
     if (mute) {
-      mute.innerHTML = svg('<path d="M4 9h4l5-4v14l-5-4H4z"/><path class="kv-on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="kv-off" d="m16 9 5 6m0-6-5 6"/>') +
-        '<span class="kv-l kv-on">SOUND</span><span class="kv-l kv-off">MUTED</span>';
-      mute.title = 'Mute (M)'; mute.setAttribute('aria-keyshortcuts', 'M');
+      K.i18n.set(mute,"innerHTML",svg('<path d="M4 9h4l5-4v14l-5-4H4z"/><path class="kv-on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/><path class="kv-off" d="m16 9 5 6m0-6-5 6"/>') +
+        '<span class="kv-l kv-on">SOUND</span><span class="kv-l kv-off">MUTED</span>');
+      K.i18n.set(mute,"title",'Mute (M)'); mute.setAttribute('aria-keyshortcuts', 'M');
       const sync = () => mute.setAttribute('aria-pressed', String(mute.classList.contains('off')));
       sync(); new MutationObserver(sync).observe(mute, { attributes: true, attributeFilter: ['class'] });
     }
-    if (fm) { fm.innerHTML = svg('<path d="M9 17V5l10-2v12"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>') + '<span class="kv-l">SONG</span>'; fm.title = 'Next song (N)'; fm.setAttribute('aria-keyshortcuts', 'N'); }
-    if (pause) { pause.innerHTML = svg('<path d="M8.5 5v14M15.5 5v14"/>') + '<span class="kv-l">PAUSE</span>'; pause.title = 'Pause (P / Esc)'; pause.setAttribute('aria-keyshortcuts', 'P Escape'); }
+    if (fm) { K.i18n.set(fm,"innerHTML",svg('<path d="M9 17V5l10-2v12"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>') + '<span class="kv-l">SONG</span>'); K.i18n.set(fm,"title",'Next song (N)'); fm.setAttribute('aria-keyshortcuts', 'N'); }
+    if (pause) { K.i18n.set(pause,"innerHTML",svg('<path d="M8.5 5v14M15.5 5v14"/>') + '<span class="kv-l">PAUSE</span>'); K.i18n.set(pause,"title",'Pause (P / Esc)'); pause.setAttribute('aria-keyshortcuts', 'P Escape'); }
   }
 
   function tween() {
@@ -67,7 +67,7 @@
   }
   function set(v) {
     on = !!v; K.store.set(KEY, on ? '1' : '0');
-    if (btn) { btn.setAttribute('aria-pressed', String(on)); chip.textContent = on ? 'ON' : 'OFF'; }
+    if (btn) { btn.setAttribute('aria-pressed', String(on)); K.i18n.set(chip,"textContent",on ? 'ON' : 'OFF'); }
     if (!raf) tween();
   }
   K.vision = { get on() { return on; }, set };
@@ -82,9 +82,9 @@
     const style = document.createElement('style'); style.id = 'kv-style'; style.textContent = css; document.head.appendChild(style);
     hudIcons();
     btn = document.createElement('button'); btn.id = 'kvBtn'; btn.type = 'button'; btn.hidden = true;
-    btn.setAttribute('aria-label', 'Kyoto vision: dog colour view'); btn.setAttribute('aria-keyshortcuts', 'V'); btn.title = 'Kyoto vision — see SF in dog colours (V)';
-    btn.innerHTML = svg('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><path class="kv-y" d="M12 8.2a3.8 3.8 0 0 0 0 7.6z"/><path class="kv-b" d="M12 8.2a3.8 3.8 0 0 1 0 7.6z"/><circle cx="12" cy="12" r="3.8"/>') +
-      '<span>KYOTO VISION</span><b aria-hidden="true"></b>';
+    K.i18n.attribute(btn,'aria-label','Kyoto vision: dog colour view'); btn.setAttribute('aria-keyshortcuts', 'V'); K.i18n.set(btn,"title",'Kyoto vision — see SF in dog colours (V)');
+    K.i18n.set(btn,"innerHTML",svg('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><path class="kv-y" d="M12 8.2a3.8 3.8 0 0 0 0 7.6z"/><path class="kv-b" d="M12 8.2a3.8 3.8 0 0 1 0 7.6z"/><circle cx="12" cy="12" r="3.8"/>') +
+      '<span>KYOTO VISION</span><b aria-hidden="true"></b>');
     chip = btn.querySelector('b');
     btn.addEventListener('click', e => { set(!on); if (e.detail) btn.blur(); if (K.sfx && K.sfx.click) try { K.sfx.click(); } catch (_) {} });
     // Keyboard activation must not leak Space/Enter into jump/act on the window listener.

@@ -114,7 +114,7 @@ function decorate() {
     g2.position.set(sx, 0, z); g2.rotation.y = face; g2.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); scene.add(g2); K.inkShell(g2, .05); W.addCull(g2, sx, z, 460);
     W.addBox(sx - 4, sx + 4, z - 5, z + 5, 7.5);
   }
-  const archTex = K.canvasTex(512, 128, (c) => { c.fillStyle = '#1f4f7a'; c.fillRect(0, 0, 512, 128); c.strokeStyle = '#ffcf3f'; c.lineWidth = 10; c.strokeRect(8, 8, 496, 112); c.font = '78px Bangers, Impact'; c.fillStyle = '#fff4de'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('PIER 39', 256, 70); });
+  const archTex = K.canvasTex(512, 128, (c) => { c.fillStyle = '#1f4f7a'; c.fillRect(0, 0, 512, 128); c.strokeStyle = '#ffcf3f'; c.lineWidth = 10; c.strokeRect(8, 8, 496, 112); c.font = '78px Bangers, Impact'; c.fillStyle = '#fff4de'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(K.i18n.t('PIER 39'), 256, 70); });
   for (const s of [-1, 1]) { const p = new T.Mesh(new T.BoxGeometry(1.2, 9, 1.2), K.toon('#6b4a36')); p.position.set(84 + s * 9, 4.5, -207); p.castShadow = true; scene.add(p); W.addBox(84 + s * 9 - .6, 84 + s * 9 + .6, -207.6, -206.4, 9); }
   const banner = new T.Mesh(new T.BoxGeometry(20, 4.2, .6), [K.toon('#1f4f7a'), K.toon('#1f4f7a'), K.toon('#1f4f7a'), K.toon('#1f4f7a'), K.toon('#ffffff', { map: archTex }), K.toon('#ffffff', { map: archTex })]); banner.position.set(84, 8.4, -207); banner.castShadow = true; scene.add(banner);
   // LOD: trees swap to canopy blobs with the buildings, lamps and signs fade at ~300, small street clutter at ~190; only canopies and lamp poles cast shadows
@@ -196,8 +196,8 @@ function endGame(win) {
   stageReunion();
   const M = MUSIC(); if (M && g.musicInit) try { M.stinger(win ? 'win' : 'caught'); } catch (e) {}
   if (win) { const b = parseFloat(K.store.get('kyotokens-best') || ''); if (!(b > 0) || g.time < b) K.store.set('kyotokens-best', String(g.time)); }
-  $('#stBeer').textContent = g.beers || 0; $('#stTime').textContent = U.mmss(g.time); $('#stTok').textContent = U.fmt(g.tokens); $('#stLet').textContent = A.letters.filter(l => l.got).length + '/5'; $('#stPh').textContent = (g.photos || 0) + '/' + (A.photos ? A.photos.length : 15);
-  const best = parseFloat(K.store.get('kyotokens-best') || ''); $('#stBest').textContent = best > 0 ? U.mmss(best) : '—';
+  K.i18n.set($('#stBeer'),"textContent",g.beers || 0); K.i18n.set($('#stTime'),"textContent",U.mmss(g.time)); K.i18n.set($('#stTok'),"textContent",U.fmt(g.tokens)); K.i18n.set($('#stLet'),"textContent",A.letters.filter(l => l.got).length + '/5'); K.i18n.set($('#stPh'),"textContent",(g.photos || 0) + '/' + (A.photos ? A.photos.length : 15));
+  const best = parseFloat(K.store.get('kyotokens-best') || ''); K.i18n.set($('#stBest'),"textContent",best > 0 ? U.mmss(best) : '—');
   $('#end').hidden = false;
   A.pascal.play(A.pascal.actions.embrace ? 'embrace' : 'hug'); A.kyoto.play('sit');
 }
@@ -632,7 +632,7 @@ function bark() {
   const R = 17, near = (x, z, r) => Math.hypot(x - P.x, z - P.z) < (r || R); let hacked = 0;
   for (const p of A.peds) if (!p.still && near(p.x, p.z)) A.scare(p, P.x, P.z);
   for (const b of A.birds) if (b.mode === 'ground' && b.state === 'peck' && near(b.x, b.z, 20)) { b.state = 'fly'; b.ft = 0; const d = Math.hypot(b.x - P.x, b.z - P.z) || 1; b.fx = (b.x - P.x) / d; b.fz = (b.z - P.z) / d; b.r.play('flap'); }
-  for (const a of A.agents) if (!a.hacked && near(a.pos.x, a.pos.z, 20)) { a.hacked = true; a.life = Math.max(a.life, 6); a.eye.color.set('#ff7ad0'); a.eyes.forEach(e => e.rotation.z = Math.PI); a.tag.n.textContent = 'hacked'; A.say(a.tag, 'system prompt updated: be a good boy', 2.2, 'code'); hacked++; }
+  for (const a of A.agents) if (!a.hacked && near(a.pos.x, a.pos.z, 20)) { a.hacked = true; a.life = Math.max(a.life, 6); a.eye.color.set('#ff7ad0'); a.eyes.forEach(e => e.rotation.z = Math.PI); K.i18n.set(a.tag.n,"textContent",'hacked'); A.say(a.tag, 'system prompt updated: be a good boy', 2.2, 'code'); hacked++; }
   const pz = A.pascal; if (near(pz.x, pz.z) && pz.wait <= 0 && pz.glitchCool <= 0) { pz.glitch = 2.8; pz.glitchCool = 9; sfx.hack(); A.say(pz.tag, 'Meine Rollerblades!? FIRMWARE UPDATE?!', 2.6, 'shout'); UI.banner('HACKED!', "Pascal's agentic rollerblades are updating", 'hack'); }
   else if (hacked) { sfx.hack(); UI.banner('HACKED ×' + hacked, 'agents now ask Pascal clarifying questions', 'hack'); }
   if (A.boss && near(A.boss.x, A.boss.z)) A.say(A.boss.tag, "Let's unpack that bark in our 1:1.", 2.8);
@@ -1071,14 +1071,14 @@ function boot() {
   const mmss = ms => U.mmss(ms / 1000);
   const netLine = () => { if (!last) return 'Starting downloads… · ' + mmss(performance.now() - t0); return last.done + ' of ' + last.total + ' files processed · ' + (last.bytes / 1048576).toFixed(1) + ' MB reported' + (last.failed ? ' · ' + last.failed + ' failed' : '') + ' · ' + mmss(performance.now() - t0); };
   // ticks the elapsed time while downloads run; explains a long wait instead of looking stuck
-  const iv = setInterval(() => { if (phase !== 'net') return; K.loadStatus(null, netDone ? (K.loadStatus.detail || 'Preparing downloaded assets') + ' · ' + mmss(performance.now() - t0) : netLine(), true); if (performance.now() - phaseT > 8000) { hint.textContent = 'First load downloads a lot of 3D models and art. On a slow connection this can take a minute or more.'; hint.hidden = false; } }, 250);
+  const iv = setInterval(() => { if (phase !== 'net') return; K.loadStatus(null, netDone ? (K.loadStatus.detail || 'Preparing downloaded assets') + ' · ' + mmss(performance.now() - t0) : netLine(), true); if (performance.now() - phaseT > 8000) { K.i18n.set(hint,"textContent",'First load downloads a lot of 3D models and art. On a slow connection this can take a minute or more.'); hint.hidden = false; } }, 250);
   K.loadStatus('Downloading 3D models & textures', netLine(), true);
-  K.loadAll(LIST, (p, key, s) => { if (!s) { bar.style.width = Math.round(p * 100) + '%'; return; } last = s; bar.style.width = (s.done / s.total * 100) + '%'; track.setAttribute('aria-valuemax', String(s.total)); track.setAttribute('aria-valuenow', String(s.done)); track.setAttribute('aria-valuetext', s.done + ' of ' + s.total + ' files processed' + (s.failed ? ', ' + s.failed + ' failed' : '')); if (s.done === s.total) netDone = true; if (!netDone) K.loadStatus(null, netLine(), true); }).then(async () => {
+  K.loadAll(LIST, (p, key, s) => { if (!s) { bar.style.width = Math.round(p * 100) + '%'; return; } last = s; bar.style.width = (s.done / s.total * 100) + '%'; track.setAttribute('aria-valuemax', String(s.total)); track.setAttribute('aria-valuenow', String(s.done)); K.i18n.attribute(track,'aria-valuetext',s.done + ' of ' + s.total + ' files processed' + (s.failed ? ', ' + s.failed + ' failed' : '')); if (s.done === s.total) netDone = true; if (!netDone) K.loadStatus(null, netLine(), true); }).then(async () => {
     phase = 'build'; clearInterval(iv);
-    hint.textContent = 'These steps run on your CPU. The page can stop responding for a few seconds, longer on slower computers. It is working, not stuck.'; hint.hidden = false;
+    K.i18n.set(hint,"textContent",'These steps run on your CPU. The page can stop responding for a few seconds, longer on slower computers. It is working, not stuck.'); hint.hidden = false;
     const N = 6; let i = 0;
-    track.setAttribute('aria-valuemax', String(N)); track.setAttribute('aria-valuenow', '0'); track.setAttribute('aria-valuetext', 'Preparing the game world');
-    const step = async msg => { i++; bar.style.width = (i / N * 100) + '%'; track.setAttribute('aria-valuenow', String(i)); track.setAttribute('aria-valuetext', msg); K.loadStatus(msg, 'Step ' + i + ' of ' + N + ' · ' + mmss(performance.now() - t0)); await paint(); await paint(); };
+    track.setAttribute('aria-valuemax', String(N)); track.setAttribute('aria-valuenow', '0'); K.i18n.attribute(track,'aria-valuetext','Preparing the game world');
+    const step = async msg => { i++; bar.style.width = (i / N * 100) + '%'; track.setAttribute('aria-valuenow', String(i)); K.i18n.attribute(track,'aria-valuetext',msg); K.loadStatus(msg, 'Step ' + i + ' of ' + N + ' · ' + mmss(performance.now() - t0)); await paint(); await paint(); };
     try {
       const missing = ['kyoto', 'human', 'ui3d'].filter(key => !K.assets[key]); if (missing.length) throw new Error('Missing required models: ' + missing.join(', ') + '. Restore models/ and reload.');
       await step('Building San Francisco');
@@ -1098,14 +1098,14 @@ function boot() {
       // compile shaders now, behind the loading screen, instead of on the first title frame
       try { K.renderer.compile(scene, camera); if (K.uiScene) K.renderer.compile(K.uiScene, K.uiCam); } catch (e) { console.warn('precompile', e); }
       try { g.prewarmIntro(); } catch (e) { console.warn('prewarm', e); }
-    } catch (e) { console.error(e); g.state = 'error'; $('#loading').classList.add('error'); K.loadStatus('Build error', e.message || 'Reload the page to try again.'); hint.textContent = 'The game could not finish initializing. Reload the page to try again.'; hint.hidden = false; return; }
+    } catch (e) { console.error(e); g.state = 'error'; $('#loading').classList.add('error'); K.loadStatus('Build error', e.message || 'Reload the page to try again.'); K.i18n.set(hint,"textContent",'The game could not finish initializing. Reload the page to try again.'); hint.hidden = false; return; }
     g.booting = true; g.state = 'title'; A.letters.forEach(l => { l.beam.visible = false; });
     await paint(); await paint();   // first title frame renders under the loading screen
     g.booting = false; $('#loading').hidden = true;
     const SC = /[?&]scene=(\w+)/.exec(location.search); if (SC) setTimeout(() => { try { K.sceneSetup(SC[1]); } catch (e) { console.error('scene', e); document.title = 'SCENE-ERR'; } }, 60);
-    const best = parseFloat(K.store.get('kyotokens-best') || ''); if (best > 0) $('#bestTitle').textContent = 'best ' + U.mmss(best);
+    const best = parseFloat(K.store.get('kyotokens-best') || ''); if (best > 0) K.i18n.set($('#bestTitle'),"textContent",'best ' + U.mmss(best));
     $('#help').hidden = false;
-  }).catch(e => { clearInterval(iv); console.error('game load failed', e); g.state = 'error'; $('#loading').classList.add('error'); K.loadStatus('Game loading failed', e && e.message ? e.message : 'Reload the page to try again.'); hint.textContent = 'The game could not finish loading. Reload the page to try again.'; hint.hidden = false; });
+  }).catch(e => { clearInterval(iv); console.error('game load failed', e); g.state = 'error'; $('#loading').classList.add('error'); K.loadStatus('Game loading failed', e && e.message ? e.message : 'Reload the page to try again.'); K.i18n.set(hint,"textContent",'The game could not finish loading. Reload the page to try again.'); hint.hidden = false; });
   requestAnimationFrame(frame);
 }
 /* Player-initiated start: acknowledge at once, let that paint, then run the (blocking) reset. g.start stays synchronous for scripted callers. */
@@ -1113,11 +1113,11 @@ g.requestStart = function (restart) {
   if (g.booting || g.starting) return;
   if (K.stepping) return g.start(restart);   // scripted steps (scene checks) expect the old synchronous start
   g.starting = true; sfx.init(); sfx.resume();
-  const el = $('#starting'); $('#startMsg').textContent = restart ? 'Restarting the run' : 'Starting the run'; el.hidden = false;
+  const el = $('#starting'); K.i18n.set($('#startMsg'),"textContent",restart ? 'Restarting the run' : 'Starting the run'); el.hidden = false;
   (async () => {
     let failed = false;
     try { await paint(); await paint(); g.start(restart); }
-    catch (e) { failed = true; console.error('game start failed', e); g.state = 'error'; el.classList.add('error'); $('#startMsg').textContent = 'The run could not start'; $('#startHint').textContent = 'The city could not be reset. Reload the page to try again.'; }
+    catch (e) { failed = true; console.error('game start failed', e); g.state = 'error'; el.classList.add('error'); K.i18n.set($('#startMsg'),"textContent",'The run could not start'); K.i18n.set($('#startHint'),"textContent",'The city could not be reset. Reload the page to try again.'); }
     finally { g.starting = false; if (!failed) el.hidden = true; }
   })();
 };

@@ -927,7 +927,7 @@ function buildStadium() {
     }
     c.fillStyle = '#fff0b5'; c.font = 'bold 64px sans-serif'; c.textAlign = 'center';
     c.textBaseline = 'middle';
-    ['335', '365', '399', '421', '365'].forEach((n, i) => c.fillText(n, 190 + i * 417, 112));
+    ['335', '365', '399', '421', '365'].forEach((n, i) => c.fillText(K.i18n.t(n), 190 + i * 417, 112));
   });
   add(sweep([[wallR, .12, wallR, 3.5], [wallR + .35, 3.5, wallR + .35, .12]]), toon('#ffffff', { map: pads }), 0);
   add(sweep(ringProfile(wallR + .175, .53, 3.55, .18)), toon('#f6c744'), 0);

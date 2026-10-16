@@ -157,11 +157,11 @@ K.on('build', () => {
   p.root.name = 'sf_cap_fan'; p.tag = A.tag(p.root, 'SF FAN · B / ↓', null, 3.8, 30);
   prepareFanMotion(); hat.cap = makeCap(); fitNPC(); addHairFlower();
 });
-K.on('start', () => { if (hat.motion) { hat.motion.reaction = 0; hat.motion.greetingArmed = true; hat.motion.nextGreeting = 0; hat.motion.attention = 0; } hat.npc.play('idle', .15, 1); hat.owned = false; A.player.sfHat = false; hat.npc.tag.n.textContent = 'SF FAN · B / ↓'; fitNPC(); });
+K.on('start', () => { if (hat.motion) { hat.motion.reaction = 0; hat.motion.greetingArmed = true; hat.motion.nextGreeting = 0; hat.motion.attention = 0; } hat.npc.play('idle', .15, 1); hat.owned = false; A.player.sfHat = false; K.i18n.set(hat.npc.tag.n,"textContent",'SF FAN · B / ↓'); fitNPC(); });
 K.on('step', dt => animateFan(dt));
 K.on('bark', p => {
   if (hat.owned || !hat.npc || Math.hypot(p.x - hat.npc.x, p.z - hat.npc.z) > RANGE || Math.abs(p.y - hat.npc.y) > 3) return;
-  hat.motion.reaction = 2.25; hat.motion.greetingArmed = false; hat.motion.nextGreeting = hat.motion.time + 12; hat.npc.play('wave', .22, .85); hat.owned = true; p.sfHat = true; fitKyoto(); hat.npc.tag.n.textContent = 'SF FAN';
+  hat.motion.reaction = 2.25; hat.motion.greetingArmed = false; hat.motion.nextGreeting = hat.motion.time + 12; hat.npc.play('wave', .22, .85); hat.owned = true; p.sfHat = true; fitKyoto(); K.i18n.set(hat.npc.tag.n,"textContent",'SF FAN');
   A.say(hat.npc.tag, 'Looking good, little Giants fan!', 3); K.UI.banner('SF CAP!', 'A little San Francisco souvenir. Yours for this run.', 'gold'); K.sfx.coin();
 });
 K.scenes = K.scenes || {};

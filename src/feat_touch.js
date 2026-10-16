@@ -26,8 +26,8 @@
   };
   function button(label, icon, code, cls) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'touch-button ' + (cls || '');
-    b.setAttribute('aria-label', label); b.dataset.code = code;
-    b.innerHTML = (icon ? '<svg viewBox="0 0 34 34" aria-hidden="true">' + icons[icon] + '</svg>' : '') + '<span>' + label + '</span>';
+    K.i18n.attribute(b,'aria-label',label); b.dataset.code = code;
+    K.i18n.set(b,"innerHTML",(icon ? '<svg viewBox="0 0 34 34" aria-hidden="true">' + icons[icon] + '</svg>' : '') + '<span>' + label + '</span>');
     b.addEventListener('pointerdown', e => {
       if (e.button !== 0 || held.has(e.pointerId)) return;
       e.preventDefault(); e.stopPropagation();
@@ -50,7 +50,7 @@
   function press(code) {
     if (code === 'menu') {
       if (menuArmedUntil > performance.now()) { location.reload(); return; }
-      menuArmedUntil = performance.now() + 3000; home.querySelector('span').textContent = 'LEAVE RUN?'; home.setAttribute('aria-label', 'Tap again within three seconds to leave this run'); return;
+      menuArmedUntil = performance.now() + 3000; K.i18n.set(home.querySelector('span'),"textContent",'LEAVE RUN?'); K.i18n.attribute(home,'aria-label','Tap again within three seconds to leave this run'); return;
     }
     K.testKey(code);
     if (K.sfx) { K.sfx.init(); K.sfx.resume(); }
@@ -108,15 +108,15 @@
     if (!root || !active || !K.game) return;
     if (UI.cam && UI.cam.position) UI.cam.position.z = -12 * (Math.max(1, 1.55 / (innerWidth / innerHeight)) - 1);
     const familyAlbum = document.getElementById('lf-album');
-    if (menuArmedUntil && (performance.now() >= menuArmedUntil || K.game.state !== 'paused')) { menuArmedUntil = 0; home.querySelector('span').textContent = 'MENU'; home.setAttribute('aria-label', 'Return to menu'); }
+    if (menuArmedUntil && (performance.now() >= menuArmedUntil || K.game.state !== 'paused')) { menuArmedUntil = 0; K.i18n.set(home.querySelector('span'),"textContent",'MENU'); K.i18n.attribute(home,'aria-label','Return to menu'); }
     const state = K.game.state, album = !document.getElementById('album').hidden || !!UI.mapOpen || !!(familyAlbum && !familyAlbum.hidden), wheel = !!(K.agent && K.agent.open);
     if (state !== lastState || album !== lastAlbum || wheel !== lastWheel) {
       reset(); lastState = state; lastAlbum = album; lastWheel = wheel;
       root.hidden = !['title', 'intro', 'play', 'paused', 'end'].includes(state) || album || wheel;
       playUI.hidden = state !== 'play'; toolbar.hidden = state !== 'play' && state !== 'intro';
       menu.hidden = !['title', 'paused', 'end'].includes(state) || album || wheel;
-      primary.querySelector('span').textContent = state === 'title' ? 'LET’S GO!' : state === 'end' ? 'AGAIN!' : 'KEEP RUNNING';
-      primary.setAttribute('aria-label', state === 'title' ? 'Start game' : state === 'end' ? 'Play again' : 'Resume game');
+      K.i18n.set(primary.querySelector('span'),"textContent",state === 'title' ? 'LET’S GO!' : state === 'end' ? 'AGAIN!' : 'KEEP RUNNING');
+      K.i18n.attribute(primary,'aria-label',state === 'title' ? 'Start game' : state === 'end' ? 'Play again' : 'Resume game');
       primary.dataset.code = state === 'paused' ? 'KeyP' : 'Enter';
       restart.hidden = home.hidden = state !== 'paused';
       document.body.dataset.touchState = state;
@@ -174,13 +174,13 @@
     root = document.createElement('div'); root.id = 'touch-controls'; root.hidden = true;
     playUI = document.createElement('div'); playUI.id = 'touch-play';
     for (const side of ['left', 'right']) {
-      const zone = document.createElement('div'); zone.className = 'touch-zone touch-' + side; zone.setAttribute('aria-label', side === 'left' ? 'Move joystick' : 'Drag to look; pinch to zoom');
+      const zone = document.createElement('div'); zone.className = 'touch-zone touch-' + side; K.i18n.attribute(zone,'aria-label',side === 'left' ? 'Move joystick' : 'Drag to look; pinch to zoom');
       zone.addEventListener('pointerdown', down); zone.addEventListener('pointermove', move);
       zone.addEventListener('pointerup', up); zone.addEventListener('pointercancel', up); zone.addEventListener('lostpointercapture', up); playUI.appendChild(zone);
     }
-    hint = document.createElement('div'); hint.id = 'touch-hint'; hint.innerHTML = '<b>✥</b>DRAG TO RUN<small>Push farther for zoomies</small>'; playUI.appendChild(hint);
+    hint = document.createElement('div'); hint.id = 'touch-hint'; K.i18n.set(hint,"innerHTML",'<b>✥</b>DRAG TO RUN<small>Push farther for zoomies</small>'); playUI.appendChild(hint);
     stick = document.createElement('div'); stick.id = 'touch-stick'; stick.hidden = true;
-    knob = document.createElement('div'); knob.id = 'touch-knob'; knob.textContent = '✥'; stick.appendChild(knob); playUI.appendChild(stick);
+    knob = document.createElement('div'); knob.id = 'touch-knob'; K.i18n.set(knob,"textContent",'✥'); stick.appendChild(knob); playUI.appendChild(stick);
     const actions = document.createElement('div'); actions.id = 'touch-actions';
     actions.appendChild(button('JUMP', 'jump', 'Space', 'touch-jump'));
     actions.appendChild(button('BARK', 'bark', 'KeyB', 'touch-bark'));

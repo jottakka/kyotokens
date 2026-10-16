@@ -13,7 +13,7 @@ const U = K.U = {
   smooth: t => { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); },
   angDiff: (a, b) => { let d = a - b; while (d > Math.PI) d -= Math.PI * 2; while (d < -Math.PI) d += Math.PI * 2; return d; },
   damp: (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt)),
-  fmt: n => Math.round(n).toLocaleString('en-US'),
+  fmt: n => Math.round(n).toLocaleString(K.i18n && K.i18n.language === 'pt-BR' ? 'pt-BR' : 'en-US'),
   mmss: s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'),
   hash: (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); },
 };
@@ -160,8 +160,13 @@ K.toon = function (color, o) {
   return m;
 };
 K.canvasTex = function (w, h, draw, repeat) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const context = c.getContext('2d'), fill = context.fillText.bind(context), stroke = context.strokeText.bind(context); let hasText = false;
+  context.fillText = (...args) => { hasText = true; return fill(...args); };
+  context.strokeText = (...args) => { hasText = true; return stroke(...args); };
+  const paint = () => { context.clearRect(0, 0, w, h); draw(context, w, h); }; paint();
   const t = new T.CanvasTexture(c); t.flipY = true; t.encoding = T.sRGBEncoding; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  if (hasText && K.i18n) K.i18n.watchTexture(t, paint);
   if (repeat) t.wrapS = t.wrapT = T.RepeatWrapping; return t;
 };
 const texVariants = new WeakMap();
@@ -244,7 +249,7 @@ K.assets = {};
 })();
 const loader = new T.GLTFLoader();
 /* Boot status line (loading screen): phase text + a detail line; no invented percentages. */
-K.loadStatus = function (msg, detail, keep) { const m = document.getElementById('loadMsg'), d = document.getElementById('loadDetail'); if (m && msg != null) m.textContent = msg; if (detail != null && !keep) K.loadStatus.detail = detail; if (d && detail != null) d.textContent = detail; };
+K.loadStatus = function (msg, detail, keep) { const m = document.getElementById('loadMsg'), d = document.getElementById('loadDetail'); if (m && msg != null) K.i18n.set(m,"textContent",msg); if (detail != null && !keep) K.loadStatus.detail = detail; if (d && detail != null) K.i18n.set(d,"textContent",detail); };
 K.loadAll = function (list, onProgress) {
   let done = 0, failed = 0; const bytes = {};
   const info = () => { let b = 0; for (const k in bytes) b += bytes[k]; return { done, total: list.length, failed, bytes: b }; };

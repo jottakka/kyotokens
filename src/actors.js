@@ -23,11 +23,11 @@ A.tag = function (obj, name, cls, headY, maxD) {
   const el = document.createElement('div'); el.className = 'tag ' + (cls || '');
   const inr = document.createElement('div'); inr.className = 'in';
   const b = document.createElement('div'); b.className = 'bubble'; b.hidden = true;
-  const n = document.createElement('div'); n.className = 'name'; n.textContent = name || ''; n.hidden = !name;
+  const n = document.createElement('div'); n.className = 'name'; K.i18n.set(n,"textContent",name || ''); n.hidden = !name;
   inr.append(b, n); el.appendChild(inr); labels.appendChild(el);
   const t = { obj, el, b, n, headY, maxD: maxD || 90, bt: 0, shown: null }; A.tags.push(t); return t;
 };
-A.say = function (t, text, dur, kind) { if (!t) return; t.b.textContent = text; t.b.className = 'bubble ' + (kind || 'speech'); t.b.hidden = false; t.bt = dur || 2.8; };
+A.say = function (t, text, dur, kind) { if (!t) return; K.i18n.set(t.b,"textContent",text); t.b.className = 'bubble ' + (kind || 'speech'); t.b.hidden = false; t.bt = dur || 2.8; };
 A.untag = t => { if (!t) return; t.el.remove(); const i = A.tags.indexOf(t); if (i >= 0) A.tags.splice(i, 1); };
 const wp = new T.Vector3();
 A.project = v => { tv.copy(v).project(K.camera); return { x: (tv.x * .5 + .5) * K.VW, y: (-tv.y * .5 + .5) * K.VH, ok: tv.z < 1 && tv.z > -1 }; };
@@ -39,8 +39,8 @@ A.updateTags = function (dt) {
     if (show !== t.shown) { t.el.style.display = show ? '' : 'none'; t.shown = show; }
   }
 };
-A.sfxText = function (x, y, z, text, cls) { wp.set(x, y, z); const p = A.project(wp); if (!p.ok) return; const d = document.createElement('div'); d.className = 'sfx ' + (cls || ''); d.textContent = text; d.style.left = p.x + 'px'; d.style.top = p.y + 'px'; d.style.setProperty('--r', (U.rand(-12, 12)).toFixed(0) + 'deg'); labels.appendChild(d); setTimeout(() => d.remove(), 1100); };
-A.floater = function (x, y, z, text, cls) { wp.set(x, y, z); const p = A.project(wp); if (!p.ok) return; const d = document.createElement('div'); d.className = 'floater ' + (cls || ''); d.textContent = text; d.style.left = p.x + 'px'; d.style.top = p.y + 'px'; labels.appendChild(d); setTimeout(() => d.remove(), 1100); };
+A.sfxText = function (x, y, z, text, cls) { wp.set(x, y, z); const p = A.project(wp); if (!p.ok) return; const d = document.createElement('div'); d.className = 'sfx ' + (cls || ''); K.i18n.set(d,"textContent",text); d.style.left = p.x + 'px'; d.style.top = p.y + 'px'; d.style.setProperty('--r', (U.rand(-12, 12)).toFixed(0) + 'deg'); labels.appendChild(d); setTimeout(() => d.remove(), 1100); };
+A.floater = function (x, y, z, text, cls) { wp.set(x, y, z); const p = A.project(wp); if (!p.ok) return; const d = document.createElement('div'); d.className = 'floater ' + (cls || ''); K.i18n.set(d,"textContent",text); d.style.left = p.x + 'px'; d.style.top = p.y + 'px'; labels.appendChild(d); setTimeout(() => d.remove(), 1100); };
 
 /* ================= CHARACTER FACTORY ================= */
 const SKINS = ['#f6d2b8', '#f1c4a3', '#e0ac80', '#c68a62', '#a86f4c', '#8d5a3b', '#6b4430'];
@@ -890,7 +890,7 @@ function buildCameos() {
   const [dx, dz] = W.free(al.x, al.z, .8); Object.assign(d, { x: dx, z: dz, y: W.terrainH(dx, dz), heading: al.face || -Math.PI / 2, greeted: 0 }); d.place(); d.play('idle');
   d.tag = A.tag(d.root, '???', 'dealer', 3.9, 40); W.addCircle(dx, dz, .7, d.y + 3.6); A.dealer = d; d.face0 = d.heading;
   // the coat opens on MCP cartridges when a customer comes close
-  const lab = K.canvasTex(64, 32, g2 => { g2.fillStyle = '#111018'; g2.fillRect(0, 0, 64, 32); g2.fillStyle = '#fff'; g2.font = 'bold 20px sans-serif'; g2.textAlign = 'center'; g2.fillText('MCP', 32, 23); });
+  const lab = K.canvasTex(64, 32, g2 => { g2.fillStyle = '#111018'; g2.fillRect(0, 0, 64, 32); g2.fillStyle = '#fff'; g2.font = 'bold 20px sans-serif'; g2.textAlign = 'center'; g2.fillText(K.i18n.t('MCP'), 32, 23); });
   d.merch = new T.Group(); d.merch.visible = false;
   [['#2ef2e0', -.34, 2.55], ['#ff4fd8', -.34, 2.22], ['#b6ff3b', -.34, 1.89], ['#ffb02e', .34, 2.55], ['#9d7bff', .34, 2.22], ['#2ef2e0', .34, 1.89]].forEach(([c, x, y], i) => {
     const m = new T.Mesh(new T.BoxGeometry(.2, .26, .05), [K.toon(c), K.toon(c), K.toon(c), K.toon(c), new T.MeshBasicMaterial({ map: lab, color: c }), K.toon(c)]);

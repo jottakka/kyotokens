@@ -399,7 +399,7 @@ function tickCards(dt) {
   }
 }
 
-function updateAlbumButton() { if (albumButton) albumButton.textContent = '✉ FAMILY (J)  ' + countFound() + '/8'; }
+function updateAlbumButton() { if (albumButton) K.i18n.set(albumButton,"textContent",'✉ FAMILY (J)  ' + countFound() + '/8'); }
 async function discoverArt() {
   // The art worker may still be generating. Discover actual files before requesting images.
   // Missing images never break collecting; each later opening retries the local directory.
@@ -415,26 +415,27 @@ function artFor(c) {
   const names = c.secret ? ['family_munich.png'] : [c.id, ...(c.aliases || [])].map(n => 'pc_' + n + '.png');
   const f = imageFiles.find(f => names.includes(f.toLowerCase()) || (!c.secret && [c.id, ...(c.aliases || [])].some(id => f.toLowerCase().startsWith('pc_' + id + '_')))); return f ? 'art/family/' + encodeURIComponent(f) : '';
 }
+K.on('language', () => { if (albumOpen) renderCards(); });
 function renderCards() {
   const grid = album.querySelector('.lf-grid'); grid.replaceChildren();
-  album.querySelector('.lf-progress').textContent = countFound() + ' / 8 LETTERS FROM HOME';
+  K.i18n.set(album.querySelector('.lf-progress'),"textContent",countFound() + ' / 8 LETTERS FROM HOME');
   for (const c of cards) {
     const owned = found.has(c.id), tile = document.createElement('button'); tile.type = 'button'; tile.className = 'lf-card' + (owned ? ' lf-found' : ''); tile.style.setProperty('--paper', c.color);
-    tile.setAttribute('aria-label', owned ? c.who + ', ' + c.city + '. Flip postcard.' : (c.secret ? 'Secret family photograph' : c.city + ', undiscovered')); tile.setAttribute('aria-pressed', 'false');
+    K.i18n.attribute(tile,'aria-label',owned ? c.who + ', ' + c.city + '. Flip postcard.' : (c.secret ? 'Secret family photograph' : c.city + ', undiscovered')); tile.setAttribute('aria-pressed', 'false');
     const inner = document.createElement('span'); inner.className = 'lf-card-inner';
     const front = document.createElement('span'); front.className = 'lf-front';
     const picture = document.createElement('span'); picture.className = 'lf-picture';
-    const crest = document.createElement('span'); crest.className = 'lf-crest'; crest.textContent = owned ? '♥' : '?'; picture.append(crest);
-    const postmark = document.createElement('span'); postmark.className = 'lf-postmark'; postmark.textContent = c.stamp + '\nAIR MAIL'; picture.append(postmark);
+    const crest = document.createElement('span'); crest.className = 'lf-crest'; K.i18n.set(crest,"textContent",owned ? '♥' : '?'); picture.append(crest);
+    const postmark = document.createElement('span'); postmark.className = 'lf-postmark'; K.i18n.set(postmark,"textContent",c.stamp + '\nAIR MAIL'); picture.append(postmark);
     const path = owned && artFor(c);
-    if (path) { const img = document.createElement('img'); img.alt = c.who + ' in ' + c.city; img.loading = 'lazy'; img.src = path; img.onerror = () => { img.remove(); }; picture.prepend(img); }
-    const name = document.createElement('strong'); name.textContent = owned ? c.who : 'NOT YET DELIVERED';
-    const city = document.createElement('small'); city.textContent = c.city;
+    if (path) { const img = document.createElement('img'); K.i18n.set(img,"alt",c.who + ' in ' + c.city); img.loading = 'lazy'; img.src = path; img.onerror = () => { img.remove(); }; picture.prepend(img); }
+    const name = document.createElement('strong'); K.i18n.set(name,"textContent",owned ? c.who : 'NOT YET DELIVERED');
+    const city = document.createElement('small'); K.i18n.set(city,"textContent",c.city);
     front.append(picture, name, city);
     const back = document.createElement('span'); back.className = 'lf-back';
-    const heading = document.createElement('small'); heading.textContent = 'DEAR KYOTO,';
-    const story = document.createElement('span'); story.textContent = owned ? c.story : c.secret ? 'A little piece of home is tucked beside the Mission Rock steps.' : 'Bark near a blue-uniformed mail carrier. Collect the postcard they drop.';
-    const signature = document.createElement('em'); signature.textContent = owned ? 'Love, ' + c.who : 'Sniff you soon.';
+    const heading = document.createElement('small'); K.i18n.set(heading,"textContent",'DEAR KYOTO,');
+    const story = document.createElement('span'); K.i18n.set(story,"textContent",owned ? c.story : c.secret ? 'A little piece of home is tucked beside the Mission Rock steps.' : 'Bark near a blue-uniformed mail carrier. Collect the postcard they drop.');
+    const signature = document.createElement('em'); K.i18n.set(signature,"textContent",owned ? 'Love, ' + c.who : 'Sniff you soon.');
     back.append(heading, story, signature); inner.append(front, back); tile.append(inner);
     tile.onclick = () => { const flip = tile.classList.toggle('lf-flipped'); tile.setAttribute('aria-pressed', String(flip)); sound('click'); }; grid.append(tile);
   }
@@ -463,9 +464,9 @@ function buildUI() {
   @media(max-width:650px){#lf-album{padding:10px}.lf-book{padding:0;max-height:100%}.lf-head{padding:16px 16px 10px}.lf-book>p,.lf-progress{padding:0 16px}.lf-grid{padding:0 16px 16px}.lf-book h2{font-size:29px}.lf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lf-card{height:214px}.lf-picture{height:140px}.lf-back{padding:12px}.lf-back span{font-size:16px}#lf-family-button{left:10px;bottom:190px;font-size:10px;padding:10px}}
   @media(prefers-reduced-motion:reduce){.lf-card-inner{transition:none}}
   `; document.head.append(css);
-  albumButton = document.createElement('button'); albumButton.id = 'lf-family-button'; albumButton.type = 'button'; albumButton.title = 'Family postcards (J)'; albumButton.setAttribute('aria-keyshortcuts', 'J'); albumButton.hidden = true; albumButton.onclick = () => setAlbum(true); document.body.append(albumButton);
+  albumButton = document.createElement('button'); albumButton.id = 'lf-family-button'; albumButton.type = 'button'; K.i18n.set(albumButton,"title",'Family postcards (J)'); albumButton.setAttribute('aria-keyshortcuts', 'J'); albumButton.hidden = true; albumButton.onclick = () => setAlbum(true); document.body.append(albumButton);
   album = document.createElement('div'); album.id = 'lf-album'; album.hidden = true; album.setAttribute('role', 'dialog'); album.setAttribute('aria-modal', 'true'); album.setAttribute('aria-labelledby', 'lf-title');
-  album.innerHTML = '<div class="lf-book"><div class="lf-head"><div><div class="lf-eyebrow">THE NIHON FAMILY · AIR MAIL</div><h2 id="lf-title">Wish you were here.</h2></div><button type="button" class="lf-close" aria-label="Close family album">×</button></div><p>A big world. One very good family. Tap a postcard to turn it over.</p><div class="lf-progress"></div><div class="lf-grid"></div></div>';
+  K.i18n.set(album,"innerHTML",'<div class="lf-book"><div class="lf-head"><div><div class="lf-eyebrow">THE NIHON FAMILY · AIR MAIL</div><h2 id="lf-title">Wish you were here.</h2></div><button type="button" class="lf-close" aria-label="Close family album">×</button></div><p>A big world. One very good family. Tap a postcard to turn it over.</p><div class="lf-progress"></div><div class="lf-grid"></div></div>');
   album.querySelector('.lf-close').onclick = () => setAlbum(false); album.addEventListener('click', e => { if (e.target === album) setAlbum(false); }); document.body.append(album); updateAlbumButton();
   addEventListener('keydown', e => {
     if (albumOpen) {
@@ -618,8 +619,8 @@ K.scenes.lifecheck = h => {
     check(Math.hypot(resetSk.x - resetSk.ox, resetSk.z - resetSk.oz) < .01 && resetSk.chase === 0 && Math.hypot(resetSk.goalX - resetSk.ox, resetSk.goalZ - (resetSk.oz + 12)) < .01, 'API skater resets position and goals twice');
     check(Math.hypot(resetAnimal.x - resetAnimal.ox, resetAnimal.z - resetAnimal.oz) < .01 && resetAnimal.flee === 0, 'animal resets position and flee state twice');
     life.checkResults = results;
-    const panel = document.createElement('div'); panel.id = 'life-check-results'; panel.style.cssText = 'position:fixed;inset:50px auto auto 30px;z-index:5000;padding:24px;border:3px solid #153e4b;border-radius:16px;background:#ecffe9;color:#153e4b;font:16px/1.6 monospace;max-width:85vw'; panel.textContent = 'PASS ' + results.length + ' LIFE CHECKS';
-    for (const result of results) { const row = document.createElement('div'); row.textContent = '✓ ' + result; panel.append(row); } document.body.append(panel);
+    const panel = document.createElement('div'); panel.id = 'life-check-results'; panel.style.cssText = 'position:fixed;inset:50px auto auto 30px;z-index:5000;padding:24px;border:3px solid #153e4b;border-radius:16px;background:#ecffe9;color:#153e4b;font:16px/1.6 monospace;max-width:85vw'; K.i18n.set(panel,"textContent",'PASS ' + results.length + ' LIFE CHECKS');
+    for (const result of results) { const row = document.createElement('div'); K.i18n.set(row,"textContent",'✓ ' + result); panel.append(row); } document.body.append(panel);
   } finally { found.clear(); for (const id of originalFound) found.add(id); save(); updateAlbumButton(); }
 };
 K.scenes.carrier_check = h => {
